@@ -1,0 +1,740 @@
+{% extends "app/base.html" %}
+{% load static %}
+
+{% block title %}Contact Us - Sachin Kalyanshetti{% endblock %}
+
+{% block content %}
+
+<style>
+:root{
+    --lotus:#f37021;
+    --dark:#1f2a33;
+    --light:#f8f9fa;
+}
+
+/* ================= HERO ================= */
+.contact-hero{
+    background:
+    linear-gradient(rgba(31,42,51,.88),rgba(31,42,51,.88)),
+    url("{% static 'images/s8.jpg' %}") center/cover;
+    color:white;
+    padding:100px 0;
+    text-align:center;
+}
+
+.contact-hero h1{
+    font-weight:800;
+}
+
+.contact-hero p{
+    max-width:750px;
+    margin:auto;
+    opacity:0.95;
+}
+
+/* ================= MAIN WRAPPER ================= */
+.contact-wrapper{
+    margin-top:-50px;
+    position:relative;
+    z-index:10;
+}
+
+/* ================= CARD ================= */
+.contact-card,
+.info-card,
+.office-card,
+.staff-card{
+    background:white;
+    border-radius:18px;
+    box-shadow:0 8px 24px rgba(0,0,0,0.08);
+    transition:0.35s;
+}
+
+.contact-card{
+    padding:35px;
+}
+
+.info-card{
+    padding:25px;
+    text-align:center;
+    height:100%;
+}
+
+.office-card{
+    padding:28px;
+    height:100%;
+}
+
+.staff-card{
+    padding:22px;
+    text-align:center;
+}
+
+.contact-card:hover,
+.info-card:hover,
+.office-card:hover,
+.staff-card:hover{
+    transform:translateY(-6px);
+    box-shadow:0 18px 40px rgba(0,0,0,0.14);
+}
+
+/* ================= ICON ================= */
+.info-icon{
+    width:65px;
+    height:65px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    margin:auto auto 15px;
+    border-radius:50%;
+    background:rgba(243,112,33,0.1);
+}
+
+.info-icon i{
+    color:var(--lotus);
+    font-size:28px;
+}
+
+/* ================= TITLES ================= */
+.section-title{
+    font-weight:800;
+    color:var(--dark);
+    margin-bottom:25px;
+}
+
+.contact-card h4{
+    font-weight:800;
+    color:var(--dark);
+}
+
+/* ================= FORM ================= */
+.form-label{
+    font-weight:600;
+    margin-bottom:8px;
+}
+
+.form-control,
+.form-select{
+    border-radius:12px;
+    padding:12px 15px;
+    border:1px solid #ddd;
+}
+
+.form-control:focus,
+.form-select:focus{
+    border-color:var(--lotus);
+    box-shadow:0 0 0 0.2rem rgba(243,112,33,0.18);
+}
+
+/* ================= BUTTON ================= */
+.submit-btn{
+    background:linear-gradient(135deg,#ff9933,#f37021);
+    color:white;
+    border:none;
+    padding:14px;
+    border-radius:12px;
+    font-weight:700;
+    transition:0.3s;
+}
+
+.submit-btn:hover{
+    transform:translateY(-2px);
+    box-shadow:0 12px 25px rgba(243,112,33,0.28);
+    color:white;
+}
+
+/* ================= MAP ================= */
+.map-box{
+    overflow:hidden;
+    border-radius:18px;
+    box-shadow:0 8px 24px rgba(0,0,0,0.08);
+}
+
+/* ================= OFFICE INFO ================= */
+.office-list{
+    list-style:none;
+    padding:0;
+    margin:0;
+}
+
+.office-list li{
+    padding:10px 0;
+    border-bottom:1px solid #eee;
+}
+
+.office-list li:last-child{
+    border-bottom:none;
+}
+
+/* ================= STAFF ================= */
+.staff-card h6{
+    font-weight:700;
+    margin-top:12px;
+}
+
+.staff-role{
+    color:var(--lotus);
+    font-weight:600;
+    font-size:14px;
+}
+
+/* ================= QUICK SUPPORT ================= */
+.support-box{
+    background:#fff8f2;
+    border-left:5px solid var(--lotus);
+    padding:25px;
+    border-radius:14px;
+}
+
+/* ================= RESPONSIVE ================= */
+@media(max-width:768px){
+
+    .contact-hero{
+        padding:80px 0;
+    }
+
+    .contact-wrapper{
+        margin-top:20px;
+    }
+
+}
+</style>
+
+<!-- ================= HERO ================= -->
+<section class="contact-hero">
+    <div class="container">
+
+        <h1 class="display-4 mb-3">
+            Contact Public Office
+        </h1>
+
+        <p class="lead">
+            Share your suggestions, public grievances,
+            development proposals, and constituency issues with our office.
+            We are committed to helping every citizen efficiently.
+        </p>
+
+    </div>
+</section>
+
+<!-- ================= MAIN ================= -->
+<section class="py-5">
+<div class="container contact-wrapper">
+
+    <div class="row g-5 align-items-start">
+
+        <!-- ================= FORM ================= -->
+        <div class="col-lg-7">
+
+            <div class="contact-card">
+
+                <h4 class="mb-2">
+                    Send Your Message
+                </h4>
+
+                <p class="text-muted mb-4">
+                    Fill out the form below and our office team will contact you shortly.
+                </p>
+
+                {% if messages %}
+                    {% for message in messages %}
+                        <div class="alert alert-{{ message.tags }}">
+                            {{ message }}
+                        </div>
+                    {% endfor %}
+                {% endif %}
+
+                <form method="POST">
+                    {% csrf_token %}
+
+                    <div class="row">
+
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label">
+                                Full Name *
+                            </label>
+
+                            <input type="text"
+                                   name="name"
+                                   class="form-control"
+                                   placeholder="Enter your full name"
+                                   required>
+                        </div>
+
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label">
+                                Phone Number *
+                            </label>
+
+                            <input type="text"
+                                   name="phone"
+                                   class="form-control"
+                                   placeholder="Enter mobile number"
+                                   required>
+                        </div>
+
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label">
+                            Email Address *
+                        </label>
+
+                        <input type="email"
+                               name="email"
+                               class="form-control"
+                               placeholder="Enter email address"
+                               required>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label">
+                            Subject *
+                        </label>
+
+                        <input type="text"
+                               name="subject"
+                               class="form-control"
+                               placeholder="Enter subject"
+                               required>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label">
+                            Grievance / Department *
+                        </label>
+
+                        <select name="grievance_type"
+                                class="form-select"
+                                required>
+
+                            <option value="">
+                                Select Category
+                            </option>
+
+                            <option>
+                                Roads & Infrastructure
+                            </option>
+
+                            <option>
+                                Water Supply
+                            </option>
+
+                            <option>
+                                Healthcare Services
+                            </option>
+
+                            <option>
+                                Education & Schools
+                            </option>
+
+                            <option>
+                                Government Schemes
+                            </option>
+
+                            <option>
+                                Electricity Issues
+                            </option>
+
+                            <option>
+                                Sanitation & Cleanliness
+                            </option>
+
+                            <option>
+                                Public Transport
+                            </option>
+
+                            <option>
+                                Agriculture & Farmers
+                            </option>
+
+                            <option>
+                                Women & Child Welfare
+                            </option>
+
+                            <option>
+                                Pension & Senior Citizen
+                            </option>
+
+                            <option>
+                                Law & Order
+                            </option>
+
+                            <option>
+                                Other
+                            </option>
+
+                        </select>
+                    </div>
+
+                    <div class="mb-4">
+                        <label class="form-label">
+                            Your Message *
+                        </label>
+
+                        <textarea
+                        name="message"
+                        rows="5"
+                        class="form-control"
+                        placeholder="Describe your issue, complaint, suggestion, or request in detail..."
+                        required></textarea>
+                    </div>
+
+                    <button type="submit"
+                            class="btn submit-btn w-100">
+
+                        Submit Message
+
+                    </button>
+
+                </form>
+
+            </div>
+
+        </div>
+
+        <!-- ================= RIGHT SIDE ================= -->
+        <div class="col-lg-5">
+
+            <div class="row g-4">
+
+                <!-- ADDRESS -->
+                <div class="col-md-6">
+                    <div class="info-card">
+
+                        <div class="info-icon">
+                            <i class="bi bi-geo-alt-fill"></i>
+                        </div>
+
+                        <h6 class="fw-bold">
+                            Office Address
+                        </h6>
+
+                        <p class="mb-0 text-muted">
+                            Sachin Dada Office,<br>
+                            Akkalkot, Solapur,<br>
+                            Maharashtra – 413216
+                        </p>
+
+                    </div>
+                </div>
+
+                <!-- PHONE -->
+                <div class="col-md-6">
+                    <div class="info-card">
+
+                        <div class="info-icon">
+                            <i class="bi bi-telephone-fill"></i>
+                        </div>
+
+                        <h6 class="fw-bold">
+                            Phone Support
+                        </h6>
+
+                        <p class="mb-0 text-muted">
+                            +91-XXXXXXXXXX
+                        </p>
+
+                    </div>
+                </div>
+
+                <!-- EMAIL -->
+                <div class="col-md-6">
+                    <div class="info-card">
+
+                        <div class="info-icon">
+                            <i class="bi bi-envelope-fill"></i>
+                        </div>
+
+                        <h6 class="fw-bold">
+                            Email Address
+                        </h6>
+
+                        <p class="mb-0 text-muted">
+                            office@akkalkotmla.in
+                        </p>
+
+                    </div>
+                </div>
+
+                <!-- HOURS -->
+                <div class="col-md-6">
+                    <div class="info-card">
+
+                        <div class="info-icon">
+                            <i class="bi bi-clock-fill"></i>
+                        </div>
+
+                        <h6 class="fw-bold">
+                            Office Hours
+                        </h6>
+
+                        <p class="mb-0 text-muted">
+                            Mon – Sat<br>
+                            10:00 AM – 6:00 PM
+                        </p>
+
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- MAP -->
+            <div class="map-box mt-4">
+
+                <iframe
+                src="https://www.google.com/maps?q=Akkalkot,+Maharashtra&output=embed"
+                width="100%"
+                height="300"
+                style="border:0;"
+                allowfullscreen=""
+                loading="lazy">
+                </iframe>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+</section>
+
+<!-- ================= OFFICE INFO ================= -->
+<section class="py-5 bg-light">
+<div class="container">
+
+    <div class="row g-4">
+
+        <!-- OFFICE SERVICES -->
+        <div class="col-lg-4">
+
+            <div class="office-card">
+
+                <h4 class="section-title">
+                    Office Services
+                </h4>
+
+                <ul class="office-list">
+
+                    <li>
+                        Government Scheme Guidance
+                    </li>
+
+                    <li>
+                        Public Grievance Support
+                    </li>
+
+                    <li>
+                        Certificate Assistance
+                    </li>
+
+                    <li>
+                        Farmer & Student Help Desk
+                    </li>
+
+                    <li>
+                        Pension & Welfare Support
+                    </li>
+
+                    <li>
+                        Constituency Development Requests
+                    </li>
+
+                </ul>
+
+            </div>
+
+        </div>
+
+        <!-- VISITING HOURS -->
+        <div class="col-lg-4">
+
+            <div class="office-card">
+
+                <h4 class="section-title">
+                    Visiting Information
+                </h4>
+
+                <ul class="office-list">
+
+                    <li>
+                        Public Meetings:
+                        Mon – Fri (11 AM – 2 PM)
+                    </li>
+
+                    <li>
+                        Appointment Meetings:
+                        By Request
+                    </li>
+
+                    <li>
+                        Emergency Support:
+                        Priority Basis
+                    </li>
+
+                    <li>
+                        Sunday:
+                        Closed
+                    </li>
+
+                </ul>
+
+            </div>
+
+        </div>
+
+        <!-- QUICK HELP -->
+        <div class="col-lg-4">
+
+            <div class="support-box h-100">
+
+                <h4 class="fw-bold mb-3">
+                    Need Immediate Help?
+                </h4>
+
+                <p class="text-muted">
+                    For urgent constituency issues, welfare support,
+                    or scheme assistance, contact our office directly during working hours.
+                </p>
+
+                <a href="tel:+91XXXXXXXXXX"
+                   class="btn submit-btn mt-2">
+
+                    Call Office
+
+                </a>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+</section>
+
+<!-- ================= STAFF DIRECTORY ================= -->
+<section class="py-5">
+<div class="container">
+
+    <div class="text-center mb-5">
+
+        <h2 class="fw-bold">
+            Staff Directory
+        </h2>
+
+        <p class="text-muted">
+            Dedicated team working for citizen support and constituency development
+        </p>
+
+    </div>
+
+    <div class="row g-4">
+
+        <!-- STAFF 1 -->
+        <div class="col-lg-3 col-md-6">
+
+            <div class="staff-card">
+
+                <div class="info-icon">
+                    <i class="bi bi-person-badge-fill"></i>
+                </div>
+
+                <h6>
+                    Office Manager
+                </h6>
+
+                <p class="staff-role">
+                    Administration & Coordination
+                </p>
+
+                <p class="small text-muted mb-0">
+                    +91-XXXXXXXXXX
+                </p>
+
+            </div>
+
+        </div>
+
+        <!-- STAFF 2 -->
+        <div class="col-lg-3 col-md-6">
+
+            <div class="staff-card">
+
+                <div class="info-icon">
+                    <i class="bi bi-people-fill"></i>
+                </div>
+
+                <h6>
+                    Public Relations Officer
+                </h6>
+
+                <p class="staff-role">
+                    Citizen Communication
+                </p>
+
+                <p class="small text-muted mb-0">
+                    +91-XXXXXXXXXX
+                </p>
+
+            </div>
+
+        </div>
+
+        <!-- STAFF 3 -->
+        <div class="col-lg-3 col-md-6">
+
+            <div class="staff-card">
+
+                <div class="info-icon">
+                    <i class="bi bi-journal-check"></i>
+                </div>
+
+                <h6>
+                    Scheme Coordinator
+                </h6>
+
+                <p class="staff-role">
+                    Welfare Scheme Support
+                </p>
+
+                <p class="small text-muted mb-0">
+                    +91-XXXXXXXXXX
+                </p>
+
+            </div>
+
+        </div>
+
+        <!-- STAFF 4 -->
+        <div class="col-lg-3 col-md-6">
+
+            <div class="staff-card">
+
+                <div class="info-icon">
+                    <i class="bi bi-laptop-fill"></i>
+                </div>
+
+                <h6>
+                    Technical Support
+                </h6>
+
+                <p class="staff-role">
+                    Website & Digital Services
+                </p>
+
+                <p class="small text-muted mb-0">
+                    +91-XXXXXXXXXX
+                </p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+</section>
+
+{% endblock %}

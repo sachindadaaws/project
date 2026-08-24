@@ -1,0 +1,1013 @@
+{% extends 'app/base_mr.html' %}
+{% load static %}
+{% load i18n %}
+{% block title %}सचिन कल्याणशेट्टी यांच्याविषयी{% endblock %}
+
+{% block content %}
+
+<style>
+
+/* Lotus Theme */
+:root{
+--lotus:#f37021;
+--dark:#1f2a33;
+}
+
+/* Hero Banner */
+.about-hero{
+background:linear-gradient(rgba(31,42,51,.85),rgba(31,42,51,.85)),
+url("{% static 'images/s8.jpg' %}") center/cover;
+color:white;
+padding:120px 0;
+text-align:center;
+}
+
+/* Scroll reveal */
+.reveal{
+opacity:0;
+transform:translateY(60px);
+transition:1s;
+}
+
+.reveal.active{
+opacity:1;
+transform:translateY(0);
+}
+
+/* Counter */
+.counter{
+font-size:60px;
+font-weight:bold;
+}
+
+/* Timeline */
+.timeline{
+position:relative;
+padding:40px 0;
+}
+
+.timeline::before{
+content:"";
+position:absolute;
+left:50%;
+top:0;
+width:4px;
+height:100%;
+background:var(--lotus);
+}
+
+.timeline-item{
+position:relative;
+width:50%;
+padding:20px 40px;
+}
+
+.timeline-item.left{
+left:0;
+text-align:right;
+}
+
+.timeline-item.right{
+left:50%;
+}
+
+.timeline-item::before{
+content:"";
+position:absolute;
+top:25px;
+width:20px;
+height:20px;
+background:var(--lotus);
+border-radius:50%;
+}
+
+.timeline-item.left::before{
+right:-10px;
+}
+
+.timeline-item.right::before{
+left:-10px;
+}
+
+/* Cards hover */
+.card:hover{
+transform:translateY(-6px);
+transition:.4s;
+}
+
+/* Quote Banner */
+.quote{
+background:linear-gradient(135deg,#ff9933,#f37021);
+color:white;
+padding:80px 0;
+font-size:24px;
+font-style:italic;
+}
+
+/* Achievement Icons */
+.achieve i{
+font-size:40px;
+color:var(--lotus);
+margin-bottom:15px;
+}
+
+</style>
+
+
+<!-- HERO -->
+<section class="about-hero">
+<div class="container">
+
+<h1 class="display-4 fw-bold">
+Sachin Panchappa Kalyanshetti
+</h1>
+
+<p class="lead">
+आमदार – अक्कलकोट विधानसभा मतदारसंघ
+</p>
+
+</div>
+</section>
+
+
+
+<!-- PROFILE -->
+<section class="py-5 reveal">
+<div class="container">
+<div class="row align-items-center">
+
+<div class="col-md-6">
+
+<h2 class="fw-bold mb-4" style="color:#f37021;">
+नेतृत्व परिचय
+</h2>
+
+<ul class="list-group list-group-flush fs-5">
+
+<li class="list-group-item"><strong>भूमिका:</strong> आमदार – अक्कलकोट</li>
+
+<li class="list-group-item"><strong>जिल्हा:</strong> सोलापूर</li>
+
+<li class="list-group-item"><strong>पक्ष:</strong> भारतीय जनता पक्ष</li>
+
+<li class="list-group-item"><strong>प्रथम निवड:</strong> 2019</li>
+
+<li class="list-group-item"><strong>पुनर्निवड:</strong> 2024</li>
+
+</ul>
+
+</div>
+
+<div class="col-md-6 text-center">
+
+<img src="{% static 'images/sachin.jpg' %}"
+class="img-fluid rounded shadow"
+style="max-height:500px">
+
+</div>
+
+</div>
+</div>
+</section>
+
+
+
+
+<!-- BIOGRAPHY -->
+ <!-- ================= PROFESSIONAL BIOGRAPHY ================= -->
+<section class="py-5 biography-section reveal">
+  <div class="container">
+
+    <div class="row align-items-center">
+
+      <!-- LEFT IMAGE -->
+      <div class="col-md-5 text-center mb-4 mb-md-0">
+        <img src="{% static 'images/sachin.jpg' %}" 
+             class="img-fluid rounded shadow-lg bio-img"
+             alt="Sachin Kalyanshetti">
+      </div>
+
+      <!-- RIGHT CONTENT -->
+      <div class="col-md-7">
+
+        <h2 class="fw-bold mb-3 section-title">
+          राजकीय व सामाजिक परिचय
+        </h2>
+
+        <p class="text-muted">
+          या मतदारसंघात जन्म व संगोपन झाल्यामुळे येथील जनतेच्या समस्या, अपेक्षा आणि गरजा यांचा प्रत्यक्ष अनुभव मला आहे. सामाजिक कार्यातून माझ्या सार्वजनिक जीवनाची सुरुवात झाली. जनतेचे प्रश्न ऐकून त्यांचे प्रभावी निराकरण करणे हेच माझे ध्येय राहिले आहे.
+        </p>
+
+        <p class="text-muted">
+          लोकाभिमुख प्रशासन, पारदर्शक कारभार आणि लोकशाही मूल्यांवर विश्वास ठेवून मी राजकारणात प्रवेश केला. गेल्या अनेक वर्षांपासून मतदारसंघाच्या सर्वांगीण विकासासाठी सातत्याने कार्यरत आहे.
+        </p>
+
+        <p class="text-muted">
+          पायाभूत सुविधा, शिक्षण, आरोग्य, शेतकरी कल्याण आणि रोजगारनिर्मिती या क्षेत्रांमध्ये विकास साधण्यावर माझा भर आहे. जनसहभागातून विकास घडवून आणणे हीच माझी कार्यपद्धती आहे.
+        </p>
+
+        <!-- Signature Style -->
+        <div class="mt-4">
+          <img src="{% static 'images/signature.png' %}" height="40">
+          <p class="fw-semibold mt-2 mb-0">Sachin Kalyanshetti</p>
+          <small class="text-muted">आमदार, अक्कलकोट विधानसभा मतदारसंघ</small>
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+</section>
+<style>/* Section title */
+.section-title {
+  color: #f37021;
+}
+
+/* Biography image */
+.bio-img {
+  max-height: 450px;
+  object-fit: cover;
+}
+
+/* Profile card */
+.profile-card {
+  background: white;
+  border-radius: 12px;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+  font-size: 15px;
+}
+
+/* Profile image */
+.profile-img {
+  max-height: 400px;
+  object-fit: cover;
+}
+
+/* Reveal animation */
+.reveal {
+  opacity: 0;
+  transform: translateY(40px);
+  transition: 1s ease;
+}
+
+.reveal.active {
+  opacity: 1;
+  transform: translateY(0);
+}</style>
+
+<!-- COUNTERS -->
+
+<section class="py-5 text-white counter-section reveal"
+style="background:linear-gradient(135deg,#ff9933,#f37021);">
+
+<div class="container text-center">
+
+<h2 class="fw-bold mb-5">विकासाची ठळक कामगिरी</h2>
+
+<div class="row">
+
+<div class="col-md-4">
+<h1 class="counter" data-target="148000">0</h1>
+<p>मिळालेली मते</p>
+</div>
+
+<div class="col-md-4">
+<h1 class="counter" data-target="168">0</h1>
+<p>₹ कोटी रुपयांची विकासकामे</p>
+</div>
+
+<div class="col-md-4">
+<h1 class="counter" data-target="25">0</h1>
+<p>महत्त्वपूर्ण उपक्रम</p>
+</div>
+
+</div>
+
+</div>
+</section>
+
+
+
+<!-- ACHIEVEMENTS -->
+<section class="py-5 reveal">
+
+<div class="container">
+
+<h2 class="text-center fw-bold mb-5" style="color:#f37021;">
+प्रमुख कामगिरी
+</h2>
+
+<div class="row text-center achieve">
+
+<div class="col-md-4">
+<i class="bi bi-building"></i>
+<h5>पायाभूत सुविधा विकास</h5>
+<p>सांडपाणी व्यवस्था आणि रस्ते पायाभूत सुविधांचे मोठ्या प्रमाणावर आधुनिकीकरण.</p>
+</div>
+
+<div class="col-md-4">
+<i class="bi bi-droplet"></i>
+<h5>जल प्रकल्प</h5>
+<p>गावागावांमध्ये पाणीपुरवठा व्यवस्था अधिक सक्षम करण्यात आली.</p>
+</div>
+
+<div class="col-md-4">
+<i class="bi bi-mortarboard"></i>
+<h5>शैक्षणिक सहाय्य</h5>
+<p>शाळांचे आधुनिकीकरण आणि युवकांच्या शिक्षणाला प्रोत्साहन.</p>
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+
+
+<!-- TIMELINE -->
+ <section class="py-5 bg-light reveal">
+  <div class="container">
+
+    <!-- Heading -->
+    <div class="text-center mb-5">
+      <h2 class="fw-bold" style="color:#f37021;">
+        {% trans "राजकीय प्रवास" %}
+      </h2>
+      <p class="text-muted">
+        {% trans "समर्पित सेवा आणि अर्थपूर्ण परिवर्तनाचा दशकभराचा प्रवास" %}
+      </p>
+    </div>
+
+    <!-- Timeline -->
+    <div class="timeline">
+
+      <!-- ITEM 1 -->
+      <div class="timeline-item left">
+        <div class="timeline-content">
+          <span class="timeline-year">2014</span>
+          <h5>विधानसभेवर प्रथम निवड</h5>
+          <p>58.3% मते मिळवून विजय; सार्वजनिक सेवेच्या प्रवासाची सुरुवात</p>
+        </div>
+      </div>
+
+      <!-- ITEM 2 -->
+      <div class="timeline-item right">
+        <div class="timeline-content">
+          <span class="timeline-year">2016</span>
+          <h5>शैक्षणिक सुधारणा उपक्रम</h5>
+          <p>12,400 विद्यार्थ्यांना लाभ देणारा डिजिटल शिक्षण उपक्रम सुरू केला</p>
+        </div>
+      </div>
+
+      <!-- ITEM 3 -->
+      <div class="timeline-item left">
+        <div class="timeline-content">
+          <span class="timeline-year">2018</span>
+          <h5>आरोग्यसेवा विस्तार</h5>
+          <p>गरजू भागांमध्ये तीन नवीन आरोग्य केंद्रांची स्थापना केली</p>
+        </div>
+      </div>
+
+      <!-- ITEM 4 -->
+      <div class="timeline-item right">
+        <div class="timeline-content">
+          <span class="timeline-year">2020</span>
+          <h5>वाढीव जनादेशासह पुनर्निवड</h5>
+          <p>64.7% मते मिळवून जनतेचा विश्वास कायम राखला</p>
+        </div>
+      </div>
+
+      <!-- ITEM 5 -->
+      <div class="timeline-item left">
+        <div class="timeline-content">
+          <span class="timeline-year">2022</span>
+          <h5>पायाभूत सुविधांचे आधुनिकीकरण</h5>
+          <p>47 किमी महामार्ग विस्तार आणि शहरी विकासाची कामे पूर्ण केली</p>
+        </div>
+      </div>
+
+      <!-- ITEM 6 -->
+      <div class="timeline-item right">
+        <div class="timeline-content">
+          <span class="timeline-year">2024</span>
+          <h5>कृषी विकास कार्यक्रम</h5>
+          <p>8,200 शेतकऱ्यांना लाभ देणारे जलसंधारण प्रकल्प राबवले</p>
+        </div>
+      </div>
+
+    </div>
+
+  </div>
+</section>
+<style>/* TIMELINE MAIN */
+.timeline {
+  position: relative;
+  margin: 50px 0;
+  padding: 0;
+}
+
+/* CENTER LINE */
+.timeline::before {
+  content: '';
+  position: absolute;
+  width: 4px;
+  background: linear-gradient(to bottom, #f37021, #ff9933);
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  margin-left: -2px;
+}
+
+/* ITEM */
+.timeline-item {
+  position: relative;
+  width: 50%;
+  padding: 20px 40px;
+}
+
+/* LEFT SIDE */
+.timeline-item.left {
+  left: 0;
+  text-align: right;
+}
+
+/* RIGHT SIDE */
+.timeline-item.right {
+  left: 50%;
+}
+
+/* CONTENT BOX */
+.timeline-content {
+  background: white;
+  padding: 20px;
+  border-radius: 12px;
+  box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+  position: relative;
+  transition: 0.3s;
+}
+
+/* HOVER EFFECT */
+.timeline-content:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 15px 40px rgba(0,0,0,0.2);
+}
+
+/* YEAR BADGE */
+.timeline-year {
+  display: inline-block;
+  background: #f37021;
+  color: white;
+  padding: 6px 14px;
+  border-radius: 6px;
+  font-weight: bold;
+  margin-bottom: 10px;
+}
+
+/* DOT */
+.timeline-item::before {
+  content: '';
+  position: absolute;
+  top: 25px;
+  width: 16px;
+  height: 16px;
+  background: white;
+  border: 4px solid #f37021;
+  border-radius: 50%;
+  z-index: 1;
+}
+
+/* DOT POSITION */
+.timeline-item.left::before {
+  right: -8px;
+}
+
+.timeline-item.right::before {
+  left: -8px;
+}
+
+/* MOBILE RESPONSIVE */
+@media screen and (max-width: 768px) {
+
+  .timeline::before {
+    left: 10px;
+  }
+
+  .timeline-item {
+    width: 100%;
+    padding-left: 30px;
+    padding-right: 15px;
+  }
+
+  .timeline-item.right {
+    left: 0;
+  }
+
+  .timeline-item.left {
+    text-align: left;
+  }
+
+  .timeline-item::before {
+    left: 2px;
+  }
+}</style>
+
+<!-- ================= MISSION & VISION ================= -->
+<section class="py-5 mission-vision-section">
+  <div class="container">
+
+    <!-- Heading -->
+    <div class="text-center mb-5">
+      <h2 class="fw-bold" style="color:#f37021;">
+        आमचे ध्येय आणि दृष्टी
+      </h2>
+      <p class="text-muted">
+        स्पष्ट उद्दिष्ट आणि दीर्घकालीन दृष्टिकोनातून सर्वसमावेशक विकास साधणे
+      </p>
+    </div>
+
+    <div class="row g-4">
+
+      <!-- MISSION -->
+      <div class="col-md-6">
+        <div class="mv-card h-100">
+          
+          <div class="mv-icon">
+            <i class="bi bi-bullseye"></i>
+          </div>
+
+          <h4 class="fw-bold mb-3">आमचे ध्येय</h4>
+
+          <p>
+            जनता आणि शासन यांच्यात प्रभावी दुवा म्हणून काम करणे, प्रत्येक नागरिकाचा आवाज ऐकला जावा आणि प्रत्येक गरजेची दखल घेतली जावी, हे आमचे ध्येय आहे. समाजातील प्रत्येक घटकापर्यंत विकास पोहोचेल असा सर्वसमावेशक, समृद्ध आणि शाश्वत मतदारसंघ घडवण्यासाठी आम्ही कटिबद्ध आहोत.
+          </p>
+
+          <p class="mb-0">
+            पायाभूत सुविधा, शिक्षण, आरोग्य आणि आर्थिक संधी यांवर लक्ष केंद्रित करून, पारदर्शकता आणि उत्तरदायित्वाचे सर्वोच्च निकष कायम ठेवत सर्वांगीण विकासाला चालना देणे हे आमचे ध्येय आहे.
+          </p>
+
+        </div>
+      </div>
+
+      <!-- VISION -->
+      <div class="col-md-6">
+        <div class="mv-card h-100">
+          
+          <div class="mv-icon">
+            <i class="bi bi-eye"></i>
+          </div>
+
+          <h4 class="fw-bold mb-3">आमची दृष्टी</h4>
+
+          <p>
+            प्रत्येक नागरिकाला दर्जेदार शिक्षण, परवडणारी आरोग्यसेवा, आधुनिक पायाभूत सुविधा आणि आर्थिक संधी उपलब्ध असलेला मतदारसंघ घडवण्याची आमची दृष्टी आहे.
+          </p>
+
+          <p>
+            परंपरागत मूल्ये आणि प्रगत विकास यांचा सुंदर समन्वय असलेला, तसेच युवकांना उज्ज्वल भविष्य घडवण्यासाठी आवश्यक साधने व संसाधने उपलब्ध असलेला मतदारसंघ निर्माण करणे हे आमचे ध्येय आहे.
+          </p>
+
+          <p class="mb-0">
+            सहभागी शासनव्यवस्था आणि जनसहभागाच्या माध्यमातून सर्वसमावेशक व शाश्वत विकासाचा आदर्श निर्माण करणारा मतदारसंघ घडवण्याचा आमचा प्रयत्न आहे.
+          </p>
+
+        </div>
+      </div>
+
+    </div>
+
+  </div>
+</section>
+<style>/* SECTION BACKGROUND */
+.mission-vision-section {
+  background: linear-gradient(to right, #fff8f2, #ffffff);
+}
+
+/* CARD DESIGN */
+.mv-card {
+  background: rgba(255, 255, 255, 0.7);
+  backdrop-filter: blur(12px);
+  border-radius: 15px;
+  padding: 30px;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+  transition: 0.4s;
+  border: 1px solid rgba(243,112,33,0.2);
+}
+
+/* HOVER EFFECT */
+.mv-card:hover {
+  transform: translateY(-10px) scale(1.02);
+  box-shadow: 0 20px 50px rgba(0,0,0,0.2);
+}
+
+/* ICON */
+.mv-icon {
+  font-size: 40px;
+  color: #f37021;
+  margin-bottom: 15px;
+}</style>
+
+
+<!-- core values -->
+ <section class="py-5 bg-light">
+  <div class="container">
+
+    <!-- Heading -->
+    <div class="text-center mb-5">
+      <h2 class="fw-bold" style="color:#f37021;">
+        मूल्ये
+      </h2>
+      <p class="text-muted">
+        प्रत्येक निर्णय आणि कृतीला दिशा देणारी तत्त्वे
+      </p>
+    </div>
+
+    <div class="row g-4">
+
+      <!-- CARD 1 -->
+      <div class="col-md-6">
+        <div class="value-card d-flex align-items-start">
+          <div class="icon-box">
+            <i class="bi bi-heart"></i>
+          </div>
+          <div>
+            <h5 class="fw-bold">जनसेवा</h5>
+            <p class="text-muted mb-0">
+              मतदारसंघातील नागरिकांच्या गरजा आणि कल्याणाला सर्वाधिक प्राधान्य देणे
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- CARD 2 -->
+      <div class="col-md-6">
+        <div class="value-card d-flex align-items-start">
+          <div class="icon-box">
+            <i class="bi bi-shield-check"></i>
+          </div>
+          <div>
+            <h5 class="fw-bold">पारदर्शकता</h5>
+            <p class="text-muted mb-0">
+              सर्व कार्यांमध्ये खुले संवाद आणि उत्तरदायित्व कायम ठेवणे
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- CARD 3 -->
+      <div class="col-md-6">
+        <div class="value-card d-flex align-items-start">
+          <div class="icon-box">
+            <i class="bi bi-bullseye"></i>
+          </div>
+          <div>
+            <h5 class="fw-bold">परिणामाभिमुख कार्यपद्धती</h5>
+            <p class="text-muted mb-0">
+              जीवनमान सुधारण्यासाठी मोजता येणाऱ्या परिणामांवर लक्ष केंद्रित करणे
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- CARD 4 -->
+      <div class="col-md-6">
+        <div class="value-card d-flex align-items-start">
+          <div class="icon-box">
+            <i class="bi bi-award"></i>
+          </div>
+          <div>
+            <h5 class="fw-bold">उत्कृष्टता</h5>
+            <p class="text-muted mb-0">
+              शासन आणि विकासामध्ये सर्वोच्च दर्जा साध्य करण्यासाठी प्रयत्नशील राहणे
+            </p>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+  </div>
+<style>.value-card {
+  background: #ffffff;
+  padding: 20px;
+  border-radius: 12px;
+  border: 1px solid #eaeaea;
+  box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+  transition: 0.3s;
+  gap: 15px;
+}
+
+.value-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 15px 30px rgba(0,0,0,0.1);
+}
+
+/* Icon box */
+.icon-box {
+  min-width: 55px;
+  height: 55px;
+  background: #fff4ec;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.icon-box i {
+  font-size: 22px;
+  color: #f37021;
+}</style>
+<!-- QUOTE -->
+
+
+<section class="py-5 bg-light">
+  <div class="container">
+
+    <!-- Heading -->
+    <div class="text-center mb-5">
+      <h2 class="fw-bold" style="color:#f37021;">
+        प्रमुख कामगिरी आणि पुरस्कार
+      </h2>
+      <p class="text-muted">
+        समर्पित कार्य आणि प्रभावी प्रशासनातून मिळालेली मान्यता
+      </p>
+    </div>
+
+    <!-- Center Card -->
+    <div class="row justify-content-center">
+      <div class="col-md-8">
+
+        <div class="award-card">
+
+          <!-- ITEM 1 -->
+          <div class="award-item d-flex align-items-center">
+            <div class="award-icon">
+              <i class="bi bi-award"></i>
+            </div>
+            <p class="mb-0">उत्कृष्ट मतदारसंघ विकासासाठी राज्य पुरस्कार (2019)</p>
+          </div>
+
+          <!-- ITEM 2 -->
+          <div class="award-item d-flex align-items-center">
+            <div class="award-icon">
+              <i class="bi bi-award"></i>
+            </div>
+            <p class="mb-0">डिजिटल साक्षरता उपक्रमासाठी गौरव (2020)</p>
+          </div>
+
+          <!-- ITEM 3 -->
+          <div class="award-item d-flex align-items-center">
+            <div class="award-icon">
+              <i class="bi bi-award"></i>
+            </div>
+            <p class="mb-0">ग्रामीण आरोग्यसेवेसाठी उल्लेखनीय योगदान (2021)</p>
+          </div>
+
+          <!-- ITEM 4 -->
+          <div class="award-item d-flex align-items-center">
+            <div class="award-icon">
+              <i class="bi bi-award"></i>
+            </div>
+            <p class="mb-0">पायाभूत सुविधा विकासातील उत्कृष्ट कार्य (2023)</p>
+          </div>
+
+          <!-- ITEM 5 -->
+          <div class="award-item d-flex align-items-center">
+            <div class="award-icon">
+              <i class="bi bi-award"></i>
+            </div>
+            <p class="mb-0">समाजसेवा पुरस्कार (2024)</p>
+          </div>
+
+        </div>
+
+      </div>
+    </div>
+
+  </div>
+</section>
+<style>/* Main card */
+.award-card {
+  background: #ffffff;
+  border-radius: 14px;
+  padding: 25px 30px;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+}
+
+/* Each item */
+.award-item {
+  padding: 15px 0;
+  border-bottom: 1px solid #eee;
+  gap: 15px;
+}
+
+/* Remove last border */
+.award-item:last-child {
+  border-bottom: none;
+}
+
+/* Icon */
+.award-icon {
+  min-width: 45px;
+  height: 45px;
+  background: #fff4ec;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.award-icon i {
+  color: #f37021;
+  font-size: 20px;
+}
+
+/* Hover effect */
+.award-item:hover {
+  transform: translateX(5px);
+  transition: 0.3s;
+}</style>
+
+<section class="py-5">
+  <div class="container">
+
+    <div class="row align-items-center">
+
+      <!-- LEFT CONTENT -->
+      <div class="col-md-6">
+
+        <h2 class="fw-bold mb-3" style="color:#f37021;">
+          मतदारसंघ विकासाचा अजेंडा
+        </h2>
+
+        <p class="text-muted">
+          आमच्या सर्वसमावेशक विकास आराखड्यात शाश्वत पायाभूत सुविधा, दर्जेदार शिक्षण, सुलभ आरोग्यसेवा, आर्थिक विकास आणि पर्यावरण संवर्धन यांवर भर देण्यात आला आहे. प्रत्येक उपक्रम हा समाजातील विविध घटकांच्या सहभागातून त्यांच्या वास्तविक गरजा पूर्ण करण्यासाठी आणि दीर्घकालीन परिणाम साधण्यासाठी आखला जातो.
+        </p>
+
+        <p class="text-muted">
+          शिस्तबद्ध नियोजन, कार्यक्षम अंमलबजावणी आणि सातत्यपूर्ण देखरेखीच्या माध्यमातून सर्व नागरिकांना संधी आणि समृद्धी उपलब्ध करून देणारा मतदारसंघ घडवण्याचे कार्य सुरू आहे.
+        </p>
+
+      </div>
+
+      <!-- RIGHT VISUAL / ICON BLOCKS -->
+      <div class="col-md-6">
+
+        <div class="row g-3">
+
+          <div class="col-6">
+            <div class="agenda-box text-center">
+              <i class="bi bi-building"></i>
+              <p>पायाभूत सुविधा</p>
+            </div>
+          </div>
+
+          <div class="col-6">
+            <div class="agenda-box text-center">
+              <i class="bi bi-mortarboard"></i>
+              <p>शिक्षण</p>
+            </div>
+          </div>
+
+          <div class="col-6">
+            <div class="agenda-box text-center">
+              <i class="bi bi-heart-pulse"></i>
+              <p>आरोग्यसेवा</p>
+            </div>
+          </div>
+
+          <div class="col-6">
+            <div class="agenda-box text-center">
+              <i class="bi bi-graph-up"></i>
+              <p>आर्थिक विकास</p>
+            </div>
+          </div>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+</section>
+<style>.agenda-box {
+  background: #fff;
+  padding: 25px;
+  border-radius: 12px;
+  border: 1px solid #eee;
+  transition: 0.3s;
+}
+
+.agenda-box i {
+  font-size: 30px;
+  color: #f37021;
+  margin-bottom: 10px;
+}
+
+.agenda-box:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+}</style>
+
+<section class="quote-section text-center">
+
+  <div class="container">
+
+    <div class="quote-box">
+
+      <!-- Quote Icon -->
+      <div class="quote-icon">
+        <i class="bi bi-quote"></i>
+      </div>
+
+      <!-- Quote Text -->
+      <p class="quote-text">
+        “Development with transparency and service to people 
+        is the foundation of true leadership.”
+      </p>
+
+      <!-- Signature -->
+      <div class="quote-author">
+        <img src="{% static 'images/signature.png' %}" alt="Signature">
+        <h6 class="mt-2 mb-0 fw-bold">Sachin Kalyanshetti</h6>
+        <small>आमदार, अक्कलकोट विधानसभा मतदारसंघ</small>
+      </div>
+
+    </div>
+
+  </div>
+
+</section>
+<style>.quote-section {
+  background: linear-gradient(135deg, #ff9933, #f37021);
+  padding: 80px 0;
+  color: white;
+}
+
+.quote-box {
+  max-width: 800px;
+  margin: auto;
+}
+
+.quote-icon i {
+  font-size: 40px;
+  opacity: 0.8;
+  margin-bottom: 20px;
+}
+
+.quote-text {
+  font-size: 24px;
+  font-style: italic;
+  line-height: 1.6;
+}
+
+.quote-author img {
+  height: 40px;
+  margin-top: 20px;
+}</style>
+<script>
+
+/* Reveal animation */
+
+function reveal(){
+document.querySelectorAll(".reveal").forEach(el=>{
+const top=el.getBoundingClientRect().top;
+if(top<window.innerHeight-100){
+el.classList.add("active");
+}
+});
+}
+
+window.addEventListener("scroll",reveal);
+reveal();
+
+
+/* Counter animation */
+
+const counters=document.querySelectorAll(".counter");
+
+counters.forEach(counter=>{
+
+const update=()=>{
+const target=+counter.getAttribute("data-target");
+const count=+counter.innerText;
+const inc=target/200;
+
+if(count<target){
+counter.innerText=Math.ceil(count+inc);
+setTimeout(update,10);
+}
+else{
+counter.innerText=target.toLocaleString();
+}
+}
+
+update();
+
+});
+
+</script>
+
+{% endblock %}

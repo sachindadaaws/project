@@ -1,0 +1,615 @@
+{% extends 'app/base_mr.html' %}
+{% load static %}
+
+{% block title %}सार्वजनिक समस्या व अभिप्राय{% endblock %}
+
+{% block content %}
+
+<style>
+:root{
+  --lotus:#f37021;
+  --dark:#1f2a33;
+  --light:#f8f9fa;
+}
+
+/* ================= HERO ================= */
+.issue-hero{
+  background:
+    linear-gradient(rgba(31,42,51,.88),rgba(31,42,51,.88)),
+    url("{% static 'images/s8.jpg' %}") center/cover;
+  color:white;
+  padding:90px 0;
+  text-align:center;
+}
+
+.issue-hero h1{
+  font-size:42px;
+  font-weight:800;
+  margin-bottom:15px;
+}
+
+.issue-hero p{
+  font-size:18px;
+  opacity:.95;
+}
+
+/* ================= LAYOUT ================= */
+.survey-wrapper{
+  display:flex;
+  gap:30px;
+  margin-top:40px;
+  align-items:flex-start;
+}
+
+/* ================= LEFT CARD ================= */
+.left-card{
+  flex:1;
+  background:#fff;
+  padding:30px;
+  border-radius:18px;
+  box-shadow:0 10px 30px rgba(0,0,0,0.08);
+  position:sticky;
+  top:20px;
+  align-self:flex-start;
+  transition:0.3s ease;
+}
+
+.left-card:hover{
+  transform:translateY(-5px);
+  box-shadow:0 15px 35px rgba(0,0,0,0.12);
+}
+
+.left-card h3{
+  color:var(--lotus);
+  font-weight:700;
+  margin-bottom:18px;
+}
+
+.left-card p{
+  color:#555;
+  line-height:1.8;
+  margin-bottom:14px;
+  font-size:15px;
+}
+
+.info-box{
+  background:#fff7f1;
+  border-left:4px solid var(--lotus);
+  padding:15px;
+  border-radius:10px;
+  margin-top:20px;
+}
+
+.info-box h6{
+  color:var(--lotus);
+  font-weight:700;
+}
+
+/* ================= RIGHT CARD ================= */
+.right-card{
+  flex:2;
+  background:#fff;
+  padding:35px;
+  border-radius:18px;
+  box-shadow:0 10px 30px rgba(0,0,0,0.08);
+  transition:0.3s ease;
+}
+
+.right-card:hover{
+  box-shadow:0 15px 40px rgba(0,0,0,0.12);
+}
+
+/* ================= HEADINGS ================= */
+.form-title{
+  color:var(--dark);
+  font-weight:800;
+  margin-bottom:5px;
+}
+
+.form-subtitle{
+  color:#666;
+  margin-bottom:30px;
+}
+
+.section-heading{
+  color:var(--lotus);
+  font-weight:700;
+  margin-top:25px;
+  margin-bottom:20px;
+  border-left:5px solid var(--lotus);
+  padding-left:12px;
+}
+
+/* ================= LABELS ================= */
+label{
+  font-weight:700;
+  margin-top:14px;
+  color:var(--dark);
+}
+
+/* ================= INPUTS ================= */
+.form-control,
+.form-select{
+  border-radius:12px;
+  padding:12px 14px;
+  border:1px solid #ddd;
+  margin-top:8px;
+  transition:0.3s ease;
+  box-shadow:none;
+}
+
+.form-control:hover,
+.form-select:hover{
+  border-color:var(--lotus);
+}
+
+.form-control:focus,
+.form-select:focus{
+  border-color:var(--lotus);
+  box-shadow:0 0 0 0.20rem rgba(243,112,33,0.18);
+}
+
+/* ================= QUESTION BLOCK ================= */
+.question-block{
+  background:#fafafa;
+  border-radius:14px;
+  padding:20px;
+  margin-top:20px;
+  border:1px solid #eee;
+  transition:0.3s ease;
+}
+
+.question-block:hover{
+  border-color:#ffd5bb;
+  background:#fffdfc;
+  transform:translateY(-2px);
+}
+
+/* ================= RADIO BUTTONS ================= */
+.form-check{
+  margin-bottom:10px;
+  padding-left:5px;
+}
+
+.form-check input[type="radio"]{
+  accent-color:var(--lotus);
+  width:18px;
+  height:18px;
+  margin-right:10px;
+  cursor:pointer;
+}
+
+.form-check label{
+  font-weight:500;
+  cursor:pointer;
+  margin:0;
+  color:#444;
+}
+
+/* ================= HR ================= */
+.custom-divider{
+  border:none;
+  height:1px;
+  background:linear-gradient(to right,transparent,#ddd,transparent);
+  margin:30px 0;
+}
+
+/* ================= BUTTON ================= */
+.submit-btn{
+  background:linear-gradient(135deg,#ff9933,#f37021);
+  border:none;
+  color:white;
+  padding:14px;
+  border-radius:12px;
+  font-weight:700;
+  font-size:16px;
+  transition:0.3s ease;
+  width:100%;
+}
+
+.submit-btn:hover{
+  transform:translateY(-2px);
+  opacity:0.95;
+  box-shadow:0 10px 20px rgba(243,112,33,0.25);
+}
+
+/* ================= RESPONSIVE ================= */
+@media(max-width:992px){
+
+  .survey-wrapper{
+    flex-direction:column;
+  }
+
+  .left-card,
+  .right-card{
+    width:100%;
+  }
+
+  .left-card{
+    position:relative;
+    top:0;
+  }
+
+}
+
+@media(max-width:768px){
+
+  .issue-hero{
+    padding:70px 0;
+  }
+
+  .issue-hero h1{
+    font-size:32px;
+  }
+
+  .right-card{
+    padding:25px;
+  }
+
+}
+</style>
+
+<!-- ================= HERO ================= -->
+<section class="issue-hero">
+  <div class="container">
+    <h1>सार्वजनिक समस्या व विकास सर्वेक्षण</h1>
+    <p>
+      आपल्या चिंता, सूचना आणि विकासाचे प्राधान्य सांगून मतदारसंघाचा विकास सुधारण्यात मदत करा
+    </p>
+  </div>
+</section>
+
+<!-- ================= MAIN SECTION ================= -->
+<section class="container py-5">
+
+<div class="survey-wrapper">
+
+  <!-- ================= LEFT SIDE ================= -->
+  <div class="left-card">
+
+    <h3>📢 हे सर्वेक्षण का महत्त्वाचे आहे?</h3>
+
+    <p>
+      आपल्या अभिप्रायामुळे मतदारसंघातील गावे, शहरे आणि नागरी भागांमधील वास्तववादी सार्वजनिक समस्या ओळखता येतात.
+    </p>
+
+    <p>
+      संकलित झालेल्या प्रतिसादांच्या आधारे विकासनियोजन, धोरण-प्राधान्यक्रम, पायाभूत सुविधा सुधारणा आणि जनकल्याण उपक्रमांना दिशा मिळते.
+    </p>
+    <p>
+      नागरिक रस्ते, आरोग्यसेवा, शिक्षण, पाणीपुरवठा, रोजगार, शेती आणि शासकीय सेवांसंदर्भात तक्रारी मांडू शकतात.
+    </p>
+
+    <p>
+      प्रत्येक प्रतिसादामुळे चांगले प्रशासन, पारदर्शकता आणि अधिक प्रभावी नागरिक सहभागाला बळ मिळते.
+    </p>
+
+    <div class="info-box">
+      <h6>🔒 गोपनीय आणि सुरक्षित</h6>
+      <p class="mb-0">
+        आपली माहिती गोपनीय ठेवली जाते आणि तिचा वापर केवळ विकासकामे आणि सार्वजनिक सेवा सुधारण्यासाठी केला जातो.
+      </p>
+    </div>
+
+  </div>
+
+  <!-- ================= RIGHT SIDE ================= -->
+  <div class="right-card">
+
+    <h2 class="form-title">📝 सार्वजनिक सर्वेक्षण फॉर्म</h2>
+    <p class="form-subtitle">
+      आपल्या भागातील समस्या आणि सूचना शेअर करण्यासाठी खालील माहिती भरा
+    </p>
+
+    <form method="POST">
+      {% csrf_token %}
+
+      <!-- ================= PERSONAL INFO ================= -->
+      <h5 class="section-heading">👤 वैयक्तिक माहिती</h5>
+
+      <label>पूर्ण नाव *</label>
+      <input type="text" name="name" class="form-control" placeholder="आपले पूर्ण नाव प्रविष्ट करा" required>
+
+      <label>परिसर / गाव / शहर *</label>
+      <input type="text" name="area" class="form-control" placeholder="आपला परिसर किंवा गाव प्रविष्ट करा" required>
+
+      <label>पत्ता *</label>
+      <textarea name="address" class="form-control" rows="3" placeholder="आपला संपूर्ण पत्ता प्रविष्ट करा"></textarea>
+
+      <label>दूरध्वनी क्रमांक *</label>
+      <input type="tel" name="phone" class="form-control" placeholder="दूरध्वनी क्रमांक प्रविष्ट करा" required>
+
+      <hr class="custom-divider">
+
+      <!-- ================= QUESTIONS ================= -->
+      <h5 class="section-heading">📊 सर्वेक्षण प्रश्न</h5>
+
+      <!-- Q1 -->
+      <div class="question-block">
+        <label>१. आपल्या परिसरातील सर्वात मोठी समस्या कोणती आहे?</label>
+        <select name="main_issue" class="form-select">
+          <option selected disabled>पर्याय निवडा</option>
+          <option>रस्ते व पायाभूत सुविधा</option>
+          <option>पाणीपुरवठा</option>
+          <option>रोजगार</option>
+          <option>वीज</option>
+          <option>आरोग्यसेवा</option>
+          <option>शिक्षण</option>
+          <option>स्वच्छता</option>
+          <option>सार्वजनिक वाहतूक</option>
+          <option>सुरक्षितता व सुरक्षा</option>
+          <option>शेतीविषयक समस्या</option>
+          <option>इतर</option>
+        </select>
+      </div>
+
+      <!-- Q2 -->
+      <div class="question-block">
+        <label>२. ही समस्या किती गंभीर आहे?</label>
+
+        <div class="form-check">
+          <input type="radio" name="severity" value="Low"> कमी
+        </div>
+
+        <div class="form-check">
+          <input type="radio" name="severity" value="Medium"> मध्यम
+        </div>
+
+        <div class="form-check">
+          <input type="radio" name="severity" value="High"> जास्त
+        </div>
+
+        <div class="form-check">
+          <input type="radio" name="severity" value="Very Critical"> अत्यंत गंभीर
+        </div>
+      </div>
+
+      <!-- Q3 -->
+      <div class="question-block">
+        <label>३. ही समस्या किती काळापासून आहे?</label>
+
+        <div class="form-check">
+          <input type="radio" name="duration" value="Less than 1 year"> १ वर्षापेक्षा कमी
+        </div>
+
+        <div class="form-check">
+          <input type="radio" name="duration" value="1 to 3 years"> १ ते ३ वर्षे
+        </div>
+
+        <div class="form-check">
+          <input type="radio" name="duration" value="3 to 5 years"> ३ ते ५ वर्षे
+        </div>
+
+        <div class="form-check">
+          <input type="radio" name="duration" value="More than 5 years"> ५ वर्षांपेक्षा जास्त
+        </div>
+      </div>
+
+      <!-- Q4 -->
+      <div class="question-block">
+        <label>४. या समस्येमुळे किती लोक प्रभावित झाले आहेत?</label>
+
+        <div class="form-check">
+          <input type="radio" name="impact" value="Few"> केवळ काही लोक
+        </div>
+
+        <div class="form-check">
+          <input type="radio" name="impact" value="Some households"> काही कुटुंबे
+        </div>
+
+        <div class="form-check">
+          <input type="radio" name="impact" value="Many households"> अनेक कुटुंबे
+        </div>
+
+        <div class="form-check">
+          <input type="radio" name="impact" value="Entire area"> संपूर्ण परिसर
+        </div>
+      </div>
+
+      <!-- Q5 -->
+      <div class="question-block">
+        <label>५. कोणत्या क्षेत्रात तातडीने विकासाची गरज आहे?</label>
+
+        <select name="priority" class="form-select">
+          <option selected disabled>पर्याय निवडा</option>
+          <option>रस्ते व पायाभूत सुविधा</option>
+          <option>रोजगार व कौशल्य विकास</option>
+          <option>पाणी व स्वच्छता</option>
+          <option>शिक्षण</option>
+          <option>आरोग्यसेवा</option>
+          <option>वीज</option>
+          <option>सार्वजनिक वाहतूक</option>
+          <option>कृषी सहाय्य</option>
+          <option>डिजिटल व इंटरनेट सुविधा</option>
+          <option>इतर</option>
+        </select>
+      </div>
+
+      <!-- Q6 -->
+      <div class="question-block">
+        <label>६. शासकीय योजना नागरिकांपर्यंत योग्य प्रकारे पोहोचत आहेत का?</label>
+
+        <div class="form-check">
+          <input type="radio" name="scheme" value="Yes fully"> होय, पूर्णपणे
+        </div>
+
+        <div class="form-check">
+          <input type="radio" name="scheme" value="Partially"> अंशतः
+        </div>
+
+        <div class="form-check">
+          <input type="radio" name="scheme" value="No"> नाही
+        </div>
+
+        <div class="form-check">
+          <input type="radio" name="scheme" value="Not aware"> माहिती नाही
+        </div>
+      </div>
+
+      <!-- Q7 -->
+      <div class="question-block">
+        <label>७. आपण यापूर्वी ही समस्या नोंदवली आहे का?</label>
+
+        <div class="form-check">
+          <input type="radio" name="reported" value="Yes"> होय
+        </div>
+
+        <div class="form-check">
+          <input type="radio" name="reported" value="No"> नाही
+        </div>
+      </div>
+
+      <!-- Q8 -->
+      <div class="question-block">
+        <label>८. आपल्या परिसरातील रस्त्यांची स्थिती कशी आहे?</label>
+
+        <div class="form-check">
+          <input type="radio" name="roads" value="Good"> चांगली
+        </div>
+
+        <div class="form-check">
+          <input type="radio" name="roads" value="Average"> सरासरी
+        </div>
+
+        <div class="form-check">
+          <input type="radio" name="roads" value="Poor"> खराब
+        </div>
+
+        <div class="form-check">
+          <input type="radio" name="roads" value="Very Poor"> अत्यंत खराब
+        </div>
+      </div>
+
+      <!-- Q9 -->
+      <div class="question-block">
+        <label>९. पिण्याच्या पाण्याची उपलब्धता</label>
+
+        <div class="form-check">
+          <input type="radio" name="water" value="Daily"> दररोज
+        </div>
+
+        <div class="form-check">
+          <input type="radio" name="water" value="Sometimes"> कधीकधी
+        </div>
+
+        <div class="form-check">
+          <input type="radio" name="water" value="Rarely"> क्वचितच
+        </div>
+
+        <div class="form-check">
+          <input type="radio" name="water" value="Not available"> उपलब्ध नाही
+        </div>
+      </div>
+
+      <!-- Q10 -->
+      <div class="question-block">
+        <label>१०. आपल्या परिसरातील रोजगाराच्या संधी कशा आहेत?</label>
+
+        <div class="form-check">
+          <input type="radio" name="jobs" value="Good"> चांगल्या
+        </div>
+
+        <div class="form-check">
+          <input type="radio" name="jobs" value="Average"> सरासरी
+        </div>
+
+        <div class="form-check">
+          <input type="radio" name="jobs" value="Poor"> खराब
+        </div>
+
+        <div class="form-check">
+          <input type="radio" name="jobs" value="Very Poor"> अत्यंत खराब
+        </div>
+
+        <div class="form-check">
+          <input type="radio" name="jobs" value="No opportunities"> कोणत्याही संधी नाहीत
+        </div>
+      </div>
+
+      <!-- Q11 -->
+      <div class="question-block">
+        <label>११. कोणत्या शासकीय सेवेत सर्वाधिक सुधारणा आवश्यक आहे?</label>
+
+        <select name="service" class="form-select">
+          <option selected disabled>पर्याय निवडा</option>
+          <option>आरोग्यसेवा</option>
+          <option>शिक्षण</option>
+          <option>पाणीपुरवठा</option>
+          <option>वीज</option>
+          <option>रस्ते</option>
+          <option>सार्वजनिक वाहतूक</option>
+          <option>रेशन सेवा</option>
+          <option>पेन्शन सेवा</option>
+          <option>डिजिटल सेवा</option>
+          <option>इतर</option>
+        </select>
+      </div>
+
+      <!-- Q12 -->
+      <div class="question-block">
+        <label>१२. स्थानिक प्रशासनाबद्दल आपले समाधान किती आहे?</label>
+
+        <div class="form-check">
+          <input type="radio" name="satisfaction" value="Very satisfied"> पूर्णपणे समाधानी
+        </div>
+
+        <div class="form-check">
+          <input type="radio" name="satisfaction" value="Satisfied"> समाधानी
+        </div>
+
+        <div class="form-check">
+          <input type="radio" name="satisfaction" value="Neutral"> तटस्थ
+        </div>
+
+        <div class="form-check">
+          <input type="radio" name="satisfaction" value="Unsatisfied"> असमाधानी
+        </div>
+
+        <div class="form-check">
+          <input type="radio" name="satisfaction" value="Very unsatisfied"> अत्यंत असमाधानी
+        </div>
+      </div>
+
+      <!-- Q13 -->
+      <div class="question-block">
+        <label>१३. आपल्या परिसराचा प्रकार</label>
+
+        <div class="form-check">
+          <input type="radio" name="area_type" value="Rural"> ग्रामीण (गाव)
+        </div>
+
+        <div class="form-check">
+          <input type="radio" name="area_type" value="Semi Urban"> निमशहरी (नगर)
+        </div>
+
+        <div class="form-check">
+          <input type="radio" name="area_type" value="Urban"> शहरी (शहर)
+        </div>
+      </div>
+
+      <!-- Q14 -->
+      <div class="question-block">
+        <label>१४. आपली सूचना</label>
+
+        <textarea
+          name="suggestion"
+          rows="4"
+          class="form-control"
+          placeholder="आपली मौल्यवान सूचना येथे लिहा..."
+        ></textarea>
+      </div>
+
+      <div class="mt-4">
+        <button type="submit" class="submit-btn">
+          सर्वेक्षण सादर करा
+        </button>
+      </div>
+
+    </form>
+
+  </div>
+
+</div>
+</section>
+
+{% endblock %}

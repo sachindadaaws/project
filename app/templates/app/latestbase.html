@@ -1,0 +1,1034 @@
+<!DOCTYPE html>
+<html lang="en">
+{% load static %}
+{% load i18n %}
+
+<head>
+    <meta charset="UTF-8">
+    <title>{% block title %}Official Website | Sachin Kalyanshetti{% endblock %}</title>
+
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description"
+        content="Official Website of Sachin Kalyanshetti | Serving Akkalkot Constituency with Development, Transparency and Public Welfare">
+
+    <link rel="icon" href="{% static 'images/sachin.png' %}" type="image/png">
+
+    <!-- Bootstrap -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Bootstrap Icons -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+
+    <!-- AOS -->
+    <link rel="stylesheet"
+        href="https://unpkg.com/aos@2.3.4/dist/aos.css">
+
+<style>
+
+:root{
+
+    --primary:#f37021;
+    --secondary:#138808;
+    --dark:#1f2a33;
+    --light:#f8f9fa;
+    --white:#ffffff;
+
+}
+
+html{
+scroll-behavior:smooth;
+}
+
+body{
+
+font-family:'Segoe UI',sans-serif;
+background:#f5f7fb;
+overflow-x:hidden;
+
+}
+
+a{
+text-decoration:none;
+transition:.3s;
+}
+
+img{
+max-width:100%;
+}
+
+/*============================
+TOP BAR
+============================*/
+
+.top-bar{
+
+background:#101820;
+color:white;
+font-size:14px;
+padding:8px 0;
+
+}
+
+.top-bar a{
+
+color:white;
+margin-right:18px;
+
+}
+
+.top-bar i{
+
+color:var(--primary);
+margin-right:6px;
+
+}
+
+.language-btn{
+
+border:1px solid rgba(255,255,255,.25);
+background:transparent;
+color:white;
+padding:5px 14px;
+border-radius:30px;
+
+}
+
+.language-btn:hover{
+
+background:var(--primary);
+
+}
+
+/*============================
+NEWS TICKER
+============================*/
+
+.news-strip{
+
+background:var(--primary);
+color:white;
+padding:7px 0;
+font-size:15px;
+font-weight:500;
+
+}
+
+.news-strip strong{
+
+margin-right:20px;
+
+}
+
+/*============================
+NAVBAR
+============================*/
+
+.navbar{
+
+background:rgba(31,42,51,.96);
+backdrop-filter:blur(15px);
+padding:14px 0;
+position:sticky;
+top:0;
+z-index:999;
+
+}
+
+.navbar-brand{
+
+display:flex;
+align-items:center;
+gap:15px;
+color:white !important;
+font-weight:700;
+font-size:24px;
+
+}
+
+.profile-img{
+
+width:58px;
+height:58px;
+border-radius:50%;
+object-fit:cover;
+border:3px solid var(--primary);
+
+}
+
+.lotus{
+
+width:40px;
+
+}
+
+.nav-link{
+
+color:#ddd !important;
+font-weight:500;
+margin:0 8px;
+position:relative;
+
+}
+
+.nav-link::after{
+
+content:'';
+position:absolute;
+left:0;
+bottom:-8px;
+width:0;
+height:2px;
+background:var(--primary);
+transition:.3s;
+
+}
+
+.nav-link:hover{
+
+color:white !important;
+
+}
+
+.nav-link:hover::after{
+
+width:100%;
+
+}
+
+.btn-join{
+
+background:var(--primary);
+color:white;
+padding:10px 24px;
+border-radius:40px;
+font-weight:600;
+
+}
+
+.btn-join:hover{
+
+background:#d95f10;
+color:white;
+transform:translateY(-2px);
+
+}
+
+/*============================
+SOCIAL ICONS
+============================*/
+
+.social-top a{
+
+width:34px;
+height:34px;
+display:inline-flex;
+align-items:center;
+justify-content:center;
+background:rgba(255,255,255,.12);
+border-radius:50%;
+margin-left:8px;
+color:white;
+
+}
+
+.social-top a:hover{
+
+background:var(--primary);
+
+}
+
+.dropdown-menu{
+
+border:none;
+box-shadow:0 10px 25px rgba(0,0,0,.12);
+
+}
+
+/*============================
+RESPONSIVE
+============================*/
+
+@media(max-width:991px){
+
+.top-bar{
+
+display:none;
+
+}
+
+.navbar-brand{
+
+font-size:18px;
+
+}
+
+.profile-img{
+
+width:46px;
+height:46px;
+
+}
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<!-- ================= TOP BAR ================= -->
+
+<div class="top-bar">
+
+<div class="container">
+
+<div class="row align-items-center">
+
+<div class="col-lg-8">
+
+<a href="#">
+<i class="fas fa-map-marker-alt"></i>
+Akkalkot, Solapur
+</a>
+
+<a href="tel:+919876543210">
+<i class="fas fa-phone"></i>
++91 98765 43210
+</a>
+
+<a href="mailto:office@mla.gov.in">
+<i class="fas fa-envelope"></i>
+office@mla.gov.in
+</a>
+
+<a href="#">
+<i class="fas fa-clock"></i>
+Mon–Sat : 10 AM – 6 PM
+</a>
+
+</div>
+
+<div class="col-lg-4 text-end">
+
+<div class="d-inline-block me-3">
+
+<form action="{% url 'set_language' %}" method="post">
+
+{% csrf_token %}
+
+<input type="hidden" name="next" value="{{ request.path }}">
+
+<select
+name="language"
+class="language-btn"
+onchange="this.form.submit()">
+
+<option value="en"
+{% if LANGUAGE_CODE == 'en' %}selected{% endif %}>
+English
+</option>
+
+<option value="mr"
+{% if LANGUAGE_CODE == 'mr' %}selected{% endif %}>
+मराठी
+</option>
+
+</select>
+
+</form>
+
+</div>
+
+<div class="social-top d-inline">
+
+<a href="#"><i class="fab fa-facebook-f"></i></a>
+
+<a href="#"><i class="fab fa-instagram"></i></a>
+
+<a href="#"><i class="fab fa-youtube"></i></a>
+
+<a href="#"><i class="fab fa-x-twitter"></i></a>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+<!-- ================= NEWS TICKER ================= -->
+
+<div class="news-strip">
+
+<div class="container">
+
+<marquee behavior="scroll" direction="left">
+
+<strong>Latest Updates :</strong>
+
+Development works • Citizen Services • Government Schemes • Public Meetings • Welfare Programs • Youth Empowerment
+
+</marquee>
+
+</div>
+
+</div>
+<!-- ================= NAVBAR ================= -->
+
+<nav class="navbar navbar-expand-lg shadow-lg">
+
+    <div class="container">
+
+        <a class="navbar-brand" href="{% url 'home' %}">
+
+            <img src="{% static 'images/sachin.jpg' %}"
+                 class="profile-img"
+                 alt="Sachin Kalyanshetti">
+
+            <div>
+
+                <div class="d-flex align-items-center">
+
+                    <img src="{% static 'images/lotus.png' %}"
+                         class="lotus me-2">
+
+                    <span>Sachin Kalyanshetti</span>
+
+                </div>
+
+                <small class="text-warning">
+                    MLA • Akkalkot Constituency
+                </small>
+
+            </div>
+
+        </a>
+
+        <button class="navbar-toggler bg-light"
+                data-bs-toggle="collapse"
+                data-bs-target="#mainNavbar">
+
+            <span class="navbar-toggler-icon"></span>
+
+        </button>
+
+        <div class="collapse navbar-collapse"
+             id="mainNavbar">
+
+            <ul class="navbar-nav ms-auto align-items-lg-center">
+
+                <li class="nav-item">
+                    <a class="nav-link"
+                       href="{% url 'home' %}">
+                        {% trans "Home" %}
+                    </a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link"
+                       href="{% url 'about' %}">
+                        {% trans "About" %}
+                    </a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link"
+                       href="{% url 'news' %}">
+                        {% trans "News" %}
+                    </a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link"
+                       href="{% url 'stock' %}">
+                        {% trans "Gallery" %}
+                    </a>
+                </li>
+
+                <li class="nav-item dropdown">
+
+                    <a class="nav-link dropdown-toggle"
+                       href="#"
+                       data-bs-toggle="dropdown">
+
+                        {% trans "Development" %}
+
+                    </a>
+
+                    <ul class="dropdown-menu">
+
+                        <li>
+
+                            <a class="dropdown-item"
+                               href="#projects">
+
+                                Road Projects
+
+                            </a>
+
+                        </li>
+
+                        <li>
+
+                            <a class="dropdown-item"
+                               href="#schemes">
+
+                                Government Schemes
+
+                            </a>
+
+                        </li>
+
+                        <li>
+
+                            <a class="dropdown-item"
+                               href="#services">
+
+                                Citizen Services
+
+                            </a>
+
+                        </li>
+
+                        <li>
+
+                            <a class="dropdown-item"
+                               href="#gallery">
+
+                                Development Gallery
+
+                            </a>
+
+                        </li>
+
+                    </ul>
+
+                </li>
+
+                <li class="nav-item">
+
+                    <a class="nav-link"
+                       href="{% url 'public_issues' %}">
+
+                        {% trans "Public Issues" %}
+
+                    </a>
+
+                </li>
+
+                <li class="nav-item">
+
+                    <a class="nav-link"
+                       href="{% url 'services' %}">
+
+                        {% trans "Services" %}
+
+                    </a>
+
+                </li>
+
+                <li class="nav-item">
+
+                    <a class="nav-link"
+                       href="{% url 'contact' %}">
+
+                        {% trans "Contact" %}
+
+                    </a>
+
+                </li>
+
+                <li class="nav-item ms-lg-2">
+
+                    <button class="btn btn-outline-light rounded-circle"
+                            data-bs-toggle="modal"
+                            data-bs-target="#searchModal">
+
+                        <i class="fas fa-search"></i>
+
+                    </button>
+
+                </li>
+
+                <li class="nav-item ms-lg-3">
+
+                    <a href="{% url 'join' %}"
+                       class="btn btn-join">
+
+                        <i class="fas fa-users me-2"></i>
+
+                        {% trans "Join Campaign" %}
+
+                    </a>
+
+                </li>
+
+            </ul>
+
+        </div>
+
+    </div>
+
+</nav>
+
+<!-- ================= SEARCH MODAL ================= -->
+
+<div class="modal fade"
+     id="searchModal"
+     tabindex="-1">
+
+    <div class="modal-dialog modal-dialog-centered">
+
+        <div class="modal-content border-0 shadow">
+
+            <div class="modal-header">
+
+                <h5 class="modal-title">
+
+                    Search Website
+
+                </h5>
+
+                <button class="btn-close"
+                        data-bs-dismiss="modal">
+
+                </button>
+
+            </div>
+
+            <div class="modal-body">
+
+                <form>
+
+                    <div class="input-group">
+
+                        <input type="text"
+                               class="form-control form-control-lg"
+                               placeholder="Search...">
+
+                        <button class="btn btn-warning">
+
+                            <i class="fas fa-search"></i>
+
+                        </button>
+
+                    </div>
+
+                </form>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+<!-- ================= PAGE CONTENT ================= -->
+
+<main>
+
+{% block content %}
+
+{% endblock %}
+
+</main>
+<!-- ================= MODERN FOOTER ================= -->
+
+<footer class="main-footer text-white">
+
+    <div class="container py-5">
+
+        <div class="row gy-4">
+
+            <!-- ABOUT -->
+            <div class="col-lg-4">
+
+                <div class="d-flex align-items-center mb-3">
+
+                    <img src="{% static 'images/sachin.jpg' %}"
+                         class="rounded-circle me-3"
+                         width="70"
+                         height="70">
+
+                    <div>
+
+                        <h4 class="mb-0 fw-bold">
+                            Sachin Kalyanshetti
+                        </h4>
+
+                        <small class="text-warning">
+                            MLA • Akkalkot Constituency
+                        </small>
+
+                    </div>
+
+                </div>
+
+                <p class="text-light opacity-75">
+
+                    {% trans "Dedicated to transparent governance, sustainable development and public welfare. Together we can build a stronger Akkalkot." %}
+
+                </p>
+
+                <div class="footer-social mt-4">
+
+                    <a href="#"><i class="fab fa-facebook-f"></i></a>
+
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+
+                    <a href="#"><i class="fab fa-youtube"></i></a>
+
+                    <a href="#"><i class="fab fa-x-twitter"></i></a>
+
+                    <a href="#"><i class="fab fa-linkedin-in"></i></a>
+
+                </div>
+
+            </div>
+
+            <!-- QUICK LINKS -->
+
+            <div class="col-lg-2">
+
+                <h5 class="footer-heading">
+                    {% trans "Quick Links" %}
+                </h5>
+
+                <ul class="footer-links">
+
+                    <li><a href="{% url 'home' %}">Home</a></li>
+
+                    <li><a href="{% url 'about' %}">About</a></li>
+
+                    <li><a href="{% url 'news' %}">News</a></li>
+
+                    <li><a href="{% url 'services' %}">Services</a></li>
+
+                    <li><a href="{% url 'contact' %}">Contact</a></li>
+
+                    <li><a href="{% url 'join' %}">Join</a></li>
+
+                </ul>
+
+            </div>
+
+            <!-- SERVICES -->
+
+            <div class="col-lg-3">
+
+                <h5 class="footer-heading">
+
+                    Citizen Services
+
+                </h5>
+
+                <ul class="footer-links">
+
+                    <li>Public Grievance</li>
+
+                    <li>Government Schemes</li>
+
+                    <li>Employment Support</li>
+
+                    <li>Education Assistance</li>
+
+                    <li>Farmer Welfare</li>
+
+                    <li>Women's Empowerment</li>
+
+                </ul>
+
+            </div>
+
+            <!-- CONTACT -->
+
+            <div class="col-lg-3">
+
+                <h5 class="footer-heading">
+
+                    Contact Office
+
+                </h5>
+
+                <p>
+
+                    <i class="fas fa-map-marker-alt text-warning me-2"></i>
+
+                    Akkalkot, Solapur, Maharashtra
+
+                </p>
+
+                <p>
+
+                    <i class="fas fa-phone text-warning me-2"></i>
+
+                    +91 98765 43210
+
+                </p>
+
+                <p>
+
+                    <i class="fas fa-envelope text-warning me-2"></i>
+
+                    office@mla.gov.in
+
+                </p>
+
+                <p>
+
+                    <i class="fas fa-clock text-warning me-2"></i>
+
+                    Mon - Sat : 10 AM - 6 PM
+
+                </p>
+
+            </div>
+
+        </div>
+
+        <hr class="border-secondary my-4">
+
+        <div class="row align-items-center">
+
+            <div class="col-md-6">
+
+                <small>
+
+                    © 2026 Sachin Kalyanshetti. All Rights Reserved.
+
+                </small>
+
+            </div>
+
+            <div class="col-md-6 text-md-end">
+
+                <small>
+
+                    Designed with ❤️ for Public Service
+
+                </small>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</footer>
+
+<!-- Floating WhatsApp -->
+
+<a href="https://wa.me/919999999999"
+
+class="whatsapp-btn"
+
+target="_blank">
+
+<i class="fab fa-whatsapp"></i>
+
+</a>
+
+<!-- Back To Top -->
+
+<button id="topBtn">
+
+<i class="fas fa-arrow-up"></i>
+
+</button>
+
+<style>
+
+.main-footer{
+
+background:#1f2a33;
+
+}
+
+.footer-heading{
+
+color:#f37021;
+
+margin-bottom:20px;
+
+}
+
+.footer-links{
+
+list-style:none;
+
+padding:0;
+
+}
+
+.footer-links li{
+
+margin-bottom:10px;
+
+color:#ddd;
+
+}
+
+.footer-links a{
+
+color:#ddd;
+
+text-decoration:none;
+
+}
+
+.footer-links a:hover{
+
+color:#f37021;
+
+padding-left:5px;
+
+}
+
+.footer-social a{
+
+display:inline-flex;
+
+align-items:center;
+
+justify-content:center;
+
+width:42px;
+
+height:42px;
+
+background:#2d3943;
+
+border-radius:50%;
+
+margin-right:10px;
+
+color:white;
+
+transition:.3s;
+
+}
+
+.footer-social a:hover{
+
+background:#f37021;
+
+transform:translateY(-5px);
+
+}
+
+.whatsapp-btn{
+
+position:fixed;
+
+bottom:25px;
+
+right:25px;
+
+width:60px;
+
+height:60px;
+
+background:#25d366;
+
+border-radius:50%;
+
+display:flex;
+
+align-items:center;
+
+justify-content:center;
+
+font-size:30px;
+
+color:white;
+
+z-index:9999;
+
+box-shadow:0 10px 25px rgba(0,0,0,.3);
+
+}
+
+#topBtn{
+
+position:fixed;
+
+bottom:100px;
+
+right:25px;
+
+width:50px;
+
+height:50px;
+
+border:none;
+
+background:#f37021;
+
+color:white;
+
+border-radius:50%;
+
+display:none;
+
+z-index:9999;
+
+}
+
+</style>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+<script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
+
+<script>
+
+AOS.init({
+
+duration:1000,
+
+once:true
+
+});
+
+const topBtn=document.getElementById("topBtn");
+
+window.onscroll=function(){
+
+if(document.body.scrollTop>300||document.documentElement.scrollTop>300){
+
+topBtn.style.display="block";
+
+}else{
+
+topBtn.style.display="none";
+
+}
+
+};
+
+topBtn.onclick=function(){
+
+window.scrollTo({
+
+top:0,
+
+behavior:"smooth"
+
+});
+
+};
+
+</script>
+
+</body>
+
+</html>

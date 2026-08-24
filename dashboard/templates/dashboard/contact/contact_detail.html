@@ -1,0 +1,80 @@
+{% extends 'dashboard/base.html' %}
+
+{% block title %}Contact Details{% endblock %}
+
+{% block page_title %}Contact Details{% endblock %}
+
+{% block page_subtitle %}
+View Contact Message
+{% endblock %}
+
+{% block content %}
+
+<div class="card shadow border-0 rounded-4">
+
+<div class="card-header bg-white">
+
+<h4>Message Details</h4>
+
+</div>
+
+<div class="card-body">
+
+<table class="table table-bordered">
+
+<tr>
+<th width="220">Name</th>
+<td>{{ contact.name }}</td>
+</tr>
+
+<tr>
+<th>Email</th>
+<td>{{ contact.email }}</td>
+</tr>
+
+<tr>
+<th>Mobile</th>
+<td>{{ contact.mobile }}</td>
+</tr>
+
+<tr>
+<th>Subject</th>
+<td>{{ contact.subject }}</td>
+</tr>
+
+<tr>
+<th>Message</th>
+<td>{{ contact.message }}</td>
+</tr>
+
+<tr>
+<th>Status</th>
+<td>{{ contact.status }}</td>
+</tr>
+
+<tr>
+<th>Date</th>
+<td>{{ contact.created_at }}</td>
+</tr>
+
+</table>
+
+<a href="{% url 'contact_edit' contact.id %}"
+class="btn btn-warning">
+
+Edit
+
+</a>
+
+<a href="{% url 'contact_list' %}"
+class="btn btn-secondary">
+
+Back
+
+</a>
+
+</div>
+
+</div>
+
+{% endblock %}

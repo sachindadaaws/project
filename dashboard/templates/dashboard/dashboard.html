@@ -1,0 +1,1587 @@
+{% extends 'dashboard/base.html' %}
+
+{% block title %}Dashboard{% endblock %}
+
+{% block page_title %}
+Dashboard
+{% endblock %}
+
+{% block page_subtitle %}
+Welcome back, {{ request.user.username }}
+{% endblock %}
+
+{% block content %}
+
+
+<!-- =========================================
+            DASHBOARD HERO
+========================================== -->
+
+<div class="page-header mb-4">
+
+    <div>
+
+        <h2 class="fw-bold mb-2">
+            Welcome back,
+            <span class="text-warning">
+                {{ request.user.username }}
+            </span>
+        </h2>
+
+        <p class="text-muted mb-0">
+            Monitor your website, public issues, gallery updates and citizen engagement from one place.
+        </p>
+
+    </div>
+
+    <div class="text-end">
+
+        <h6 class="text-muted mb-1">
+            Today
+        </h6>
+
+        <h5 id="currentDate" class="fw-bold"></h5>
+
+    </div>
+
+</div>
+
+<!-- =========================================
+                LIVE STATISTICS
+========================================== -->
+
+<div class="row g-4 mb-5">
+
+    <div class="col-xl-3 col-md-6">
+
+        <div class="dashboard-card">
+
+            <div class="icon bg-warning">
+
+                <i class="fas fa-images"></i>
+
+            </div>
+
+            <div>
+
+                <h3>
+
+                    {{ gallery_count }}
+
+                </h3>
+
+                <p class="mb-2">
+
+                    Gallery Images
+
+                </p>
+
+                <small class="text-success">
+
+                    <i class="fas fa-arrow-up"></i>
+
+                    Live Data
+
+                </small>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <div class="col-xl-3 col-md-6">
+
+        <div class="dashboard-card">
+
+            <div class="icon bg-primary">
+
+                <i class="fas fa-comments"></i>
+
+            </div>
+
+            <div>
+
+                <h3>
+
+                    {{ issue_count }}
+
+                </h3>
+
+                <p class="mb-2">
+
+                    Public Issues
+
+                </p>
+
+                <small class="text-danger">
+
+                    <i class="fas fa-exclamation-circle"></i>
+
+                    Pending Review
+
+                </small>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <div class="col-xl-3 col-md-6">
+
+        <div class="dashboard-card">
+
+            <div class="icon bg-success">
+
+                <i class="fas fa-envelope"></i>
+
+            </div>
+
+            <div>
+
+                <h3>
+
+                    {{ contact_count }}
+
+                </h3>
+
+                <p class="mb-2">
+
+                    Contact Messages
+
+                </p>
+
+                <small class="text-success">
+
+                    <i class="fas fa-check-circle"></i>
+
+                    New Messages
+
+                </small>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <div class="col-xl-3 col-md-6">
+
+        <div class="dashboard-card">
+
+            <div class="icon bg-danger">
+
+                <i class="fas fa-users"></i>
+
+            </div>
+
+            <div>
+
+                <h3>
+
+                    {{ volunteer_count }}
+
+                </h3>
+
+                <p class="mb-2">
+
+                    Volunteers
+
+                </p>
+
+                <small class="text-primary">
+
+                    <i class="fas fa-user-plus"></i>
+
+                    Active Members
+
+                </small>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+<!-- =========================================
+            QUICK ACTIONS
+========================================== -->
+
+<div class="card mb-5">
+
+    <div class="card-header bg-white">
+
+        <h5 class="fw-bold mb-0">
+
+            <i class="fas fa-bolt text-warning me-2"></i>
+
+            Quick Actions
+
+        </h5>
+
+    </div>
+
+    <div class="card-body">
+
+        <div class="row g-3">
+
+            <div class="col-lg-3 col-md-6">
+
+                <a href="{% url 'gallery_list' %}"
+
+                   class="btn btn-warning w-100 py-3 rounded-4">
+
+                    <i class="fas fa-images fa-2x mb-2 d-block"></i>
+
+                    Manage Gallery
+
+                </a>
+
+            </div>
+
+            <div class="col-lg-3 col-md-6">
+
+                <a href="{% url 'issue_list' %}"
+
+                   class="btn btn-primary w-100 py-3 rounded-4">
+
+                    <i class="fas fa-comments fa-2x mb-2 d-block"></i>
+
+                    Public Issues
+
+                </a>
+
+            </div>
+
+            <div class="col-lg-3 col-md-6">
+
+                <a href="{% url 'contact_list' %}"
+
+                   class="btn btn-success w-100 py-3 rounded-4">
+
+                    <i class="fas fa-envelope fa-2x mb-2 d-block"></i>
+
+                    Messages
+
+                </a>
+
+            </div>
+
+            <div class="col-lg-3 col-md-6">
+
+                <a href="{% url 'service_list' %}"
+
+                   class="btn btn-dark w-100 py-3 rounded-4">
+
+                    <i class="fas fa-cogs fa-2x mb-2 d-block"></i>
+
+                    Services
+
+                </a>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+<!-- =========================================
+        NEXT SECTION STARTS HERE
+========================================== -->
+
+<div class="row g-4">
+
+<!-- =========================================
+            LATEST GALLERY
+========================================== -->
+
+<div class="col-lg-7">
+
+    <div class="card h-100">
+
+        <div class="card-header bg-white d-flex justify-content-between align-items-center">
+
+            <h5 class="fw-bold mb-0">
+
+                <i class="fas fa-images text-warning me-2"></i>
+
+                Latest Gallery Images
+
+            </h5>
+
+            <a href="{% url 'gallery_list' %}"
+               class="btn btn-sm btn-outline-warning">
+
+                View All
+
+            </a>
+
+        </div>
+
+        <div class="card-body">
+
+            <div class="row g-3">
+
+                {% for image in latest_gallery %}
+
+                <div class="col-lg-4 col-md-6">
+
+                    <div class="card border-0 shadow-sm h-100">
+
+                        <img src="{{ image.image.url }}"
+                             class="card-img-top"
+                             style="height:180px;object-fit:cover;">
+
+                        <div class="card-body">
+
+                            <h6 class="fw-bold mb-1">
+
+                                {{ image.title|truncatechars:25 }}
+
+                            </h6>
+
+                            <small class="text-muted">
+
+                                {{ image.category }}
+
+                            </small>
+
+                            <br>
+
+                            <small class="text-secondary">
+
+                                {{ image.created_at|date:"d M Y" }}
+
+                            </small>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+                {% empty %}
+
+                <div class="col-12 text-center py-5">
+
+                    <i class="fas fa-images fa-4x text-warning mb-3"></i>
+
+                    <h5>No Gallery Images</h5>
+
+                    <p class="text-muted">
+
+                        Upload images from Dashboard.
+
+                    </p>
+
+                </div>
+
+                {% endfor %}
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+<!-- =========================================
+            RECENT PUBLIC ISSUES
+========================================== -->
+
+<div class="col-lg-5">
+
+    <div class="card h-100">
+
+        <div class="card-header bg-white d-flex justify-content-between align-items-center">
+
+            <h5 class="fw-bold mb-0">
+
+                <i class="fas fa-comments text-danger me-2"></i>
+
+                Recent Public Issues
+
+            </h5>
+
+            <a href="{% url 'issue_list' %}"
+               class="btn btn-sm btn-outline-danger">
+
+                View All
+
+            </a>
+
+        </div>
+
+        <div class="card-body">
+
+            <div class="table-responsive">
+
+                <table class="table table-hover align-middle">
+
+                    <thead>
+
+                        <tr>
+
+                            <th>Village</th>
+
+                            <th>Issue</th>
+
+                            <th>Status</th>
+
+                        </tr>
+
+                    </thead>
+
+                    <tbody>
+
+                        {% for issue in latest_issues %}
+
+                        <tr>
+
+                            <td>
+
+                                {{ issue.village }}
+
+                            </td>
+
+                            <td>
+
+                                {{ issue.main_issue|truncatechars:18 }}
+
+                            </td>
+
+                            <td>
+
+                                {% if issue.severity == "High" %}
+
+                                <span class="badge bg-danger">
+
+                                    High
+
+                                </span>
+
+                                {% elif issue.severity == "Medium" %}
+
+                                <span class="badge bg-warning text-dark">
+
+                                    Medium
+
+                                </span>
+
+                                {% else %}
+
+                                <span class="badge bg-success">
+
+                                    Low
+
+                                </span>
+
+                                {% endif %}
+
+                            </td>
+
+                        </tr>
+
+                        {% empty %}
+
+                        <tr>
+
+                            <td colspan="3" class="text-center py-4">
+
+                                No Issues Found
+
+                            </td>
+
+                        </tr>
+
+                        {% endfor %}
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+</div>
+
+<!-- =========================================
+        WEBSITE PERFORMANCE
+========================================== -->
+
+<div class="row mt-4">
+
+    <div class="col-lg-4">
+
+        <div class="card">
+
+            <div class="card-body">
+
+                <h6 class="fw-bold">
+
+                    Gallery Progress
+
+                </h6>
+
+                <div class="progress mt-3" style="height:12px;">
+
+                    <div class="progress-bar bg-warning"
+
+                         style="width:85%;">
+
+                    </div>
+
+                </div>
+
+                <small class="text-muted">
+
+                    Images uploaded successfully
+
+                </small>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <div class="col-lg-4">
+
+        <div class="card">
+
+            <div class="card-body">
+
+                <h6 class="fw-bold">
+
+                    Citizen Engagement
+
+                </h6>
+
+                <div class="progress mt-3" style="height:12px;">
+
+                    <div class="progress-bar bg-success"
+
+                         style="width:72%;">
+
+                    </div>
+
+                </div>
+
+                <small class="text-muted">
+
+                    Overall response rate
+
+                </small>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <div class="col-lg-4">
+
+        <div class="card">
+
+            <div class="card-body">
+
+                <h6 class="fw-bold">
+
+                    Website Updates
+
+                </h6>
+
+                <div class="progress mt-3" style="height:12px;">
+
+                    <div class="progress-bar bg-primary"
+
+                         style="width:91%;">
+
+                    </div>
+
+                </div>
+
+                <small class="text-muted">
+
+                    Dashboard completion
+
+                </small>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+<!-- =========================================
+        RECENT CONTACT MESSAGES
+========================================== -->
+
+<div class="row mt-5">
+
+    <div class="col-lg-7">
+
+        <div class="card">
+
+            <div class="card-header bg-white d-flex justify-content-between align-items-center">
+
+                <h5 class="fw-bold mb-0">
+
+                    <i class="fas fa-envelope text-success me-2"></i>
+
+                    Recent Contact Messages
+
+                </h5>
+
+                <a href="{% url 'contact_list' %}"
+                   class="btn btn-sm btn-outline-success">
+
+                    View All
+
+                </a>
+
+            </div>
+
+            <div class="card-body p-0">
+
+                <div class="table-responsive">
+
+                    <table class="table table-hover align-middle mb-0">
+
+                        <thead class="table-light">
+
+                            <tr>
+
+                                <th>Name</th>
+
+                                <th>Subject</th>
+
+                                <th>Status</th>
+
+                                <th>Date</th>
+
+                            </tr>
+
+                        </thead>
+
+                        <tbody>
+
+                            {% for contact in latest_contacts %}
+
+                            <tr>
+
+                                <td>
+
+                                    <strong>
+
+                                        {{ contact.name }}
+
+                                    </strong>
+
+                                </td>
+
+                                <td>
+
+                                    {{ contact.subject|truncatechars:30 }}
+
+                                </td>
+
+                                <td>
+
+                                    {% if contact.is_read %}
+
+                                    <span class="badge bg-success">
+
+                                        Read
+
+                                    </span>
+
+                                    {% else %}
+
+                                    <span class="badge bg-danger">
+
+                                        New
+
+                                    </span>
+
+                                    {% endif %}
+
+                                </td>
+
+                                <td>
+
+                                    {{ contact.created_at|date:"d M Y" }}
+
+                                </td>
+
+                            </tr>
+
+                            {% empty %}
+
+                            <tr>
+
+                                <td colspan="4" class="text-center py-4">
+
+                                    No Contact Messages
+
+                                </td>
+
+                            </tr>
+
+                            {% endfor %}
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+
+
+
+    <!-- =========================================
+            ADMIN PROFILE
+    ========================================== -->
+
+    <div class="col-lg-5">
+
+        <div class="card h-100">
+
+            <div class="card-body text-center">
+
+                <img src="https://ui-avatars.com/api/?name={{ request.user.username }}&background=f37021&color=ffffff&size=220"
+                     class="rounded-circle shadow mb-3"
+                     width="120"
+                     height="120">
+
+                <h4 class="fw-bold">
+
+                    {{ request.user.username }}
+
+                </h4>
+
+                <p class="text-muted">
+
+                    Super Administrator
+
+                </p>
+
+                <hr>
+
+                <div class="text-start">
+
+                    <p>
+
+                        <i class="fas fa-envelope text-warning me-2"></i>
+
+                        {{ request.user.email }}
+
+                    </p>
+
+                    <p>
+
+                        <i class="fas fa-calendar-check text-success me-2"></i>
+
+                        Last Login
+
+                        <br>
+
+                        <small>
+
+                            {{ request.user.last_login|date:"d M Y H:i" }}
+
+                        </small>
+
+                    </p>
+
+                    <p>
+
+                        <i class="fas fa-user-shield text-primary me-2"></i>
+
+                        Full Access
+
+                    </p>
+
+                </div>
+
+                <a href="{% url 'logout' %}"
+
+                   class="btn btn-danger w-100 mt-3 rounded-pill">
+
+                    <i class="fas fa-sign-out-alt me-2"></i>
+
+                    Logout
+
+                </a>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+
+
+
+<!-- =========================================
+        RECENT VOLUNTEERS
+========================================== -->
+
+<div class="row mt-5">
+
+    <div class="col-lg-6">
+
+        <div class="card">
+
+            <div class="card-header bg-white">
+
+                <h5 class="fw-bold mb-0">
+
+                    <i class="fas fa-users text-primary me-2"></i>
+
+                    Recent Volunteers
+
+                </h5>
+
+            </div>
+
+            <div class="card-body">
+
+                {% for volunteer in latest_volunteers %}
+
+                <div class="d-flex justify-content-between align-items-center border-bottom py-3">
+
+                    <div>
+
+                        <h6 class="mb-1">
+
+                            {{ volunteer.name }}
+
+                        </h6>
+
+                        <small class="text-muted">
+
+                            {{ volunteer.email }}
+
+                        </small>
+
+                    </div>
+
+                    <span class="badge bg-success">
+
+                        New
+
+                    </span>
+
+                </div>
+
+                {% empty %}
+
+                <div class="text-center py-5">
+
+                    <i class="fas fa-users fa-3x text-muted mb-3"></i>
+
+                    <h6>
+
+                        No Volunteers Yet
+
+                    </h6>
+
+                </div>
+
+                {% endfor %}
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+
+
+
+<!-- =========================================
+        LIVE ACTIVITY
+========================================== -->
+
+<div class="col-lg-6">
+
+    <div class="card">
+
+        <div class="card-header bg-white">
+
+            <h5 class="fw-bold mb-0">
+
+                <i class="fas fa-history text-warning me-2"></i>
+
+                Live Activity
+
+            </h5>
+
+        </div>
+
+        <div class="card-body">
+
+            <div class="mb-4">
+
+                <span class="badge bg-success">
+
+                    Gallery
+
+                </span>
+
+                <p class="mt-2 mb-0">
+
+                    {{ gallery_count }} Gallery Images Available
+
+                </p>
+
+            </div>
+
+            <div class="mb-4">
+
+                <span class="badge bg-danger">
+
+                    Issues
+
+                </span>
+
+                <p class="mt-2 mb-0">
+
+                    {{ issue_count }} Public Issues Received
+
+                </p>
+
+            </div>
+
+            <div class="mb-4">
+
+                <span class="badge bg-primary">
+
+                    Messages
+
+                </span>
+
+                <p class="mt-2 mb-0">
+
+                    {{ contact_count }} Contact Messages
+
+                </p>
+
+            </div>
+
+            <div>
+
+                <span class="badge bg-warning text-dark">
+
+                    Volunteers
+
+                </span>
+
+                <p class="mt-2 mb-0">
+
+                    {{ volunteer_count }} Volunteers Registered
+
+                </p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+</div>
+<!-- =========================================
+        WEBSITE ANALYTICS
+========================================== -->
+
+<div class="row mt-5">
+
+<div class="col-lg-8">
+
+<div class="card">
+
+<div class="card-header bg-white d-flex justify-content-between align-items-center">
+
+<h5 class="fw-bold mb-0">
+
+<i class="fas fa-chart-line text-warning me-2"></i>
+
+Website Analytics
+
+</h5>
+
+<span class="badge bg-success">
+
+Live
+
+</span>
+
+</div>
+
+<div class="card-body">
+
+<canvas id="analyticsChart" height="110"></canvas>
+
+</div>
+
+</div>
+
+</div>
+
+
+
+
+
+<div class="col-lg-4">
+
+<div class="card h-100">
+
+<div class="card-header bg-white">
+
+<h5 class="fw-bold mb-0">
+
+<i class="fas fa-chart-pie text-primary me-2"></i>
+
+Quick Statistics
+
+</h5>
+
+</div>
+
+<div class="card-body">
+
+<div class="mb-4">
+
+<div class="d-flex justify-content-between">
+
+<span>Gallery Usage</span>
+
+<strong>85%</strong>
+
+</div>
+
+<div class="progress mt-2" style="height:8px">
+
+<div class="progress-bar bg-warning" style="width:85%"></div>
+
+</div>
+
+</div>
+
+<div class="mb-4">
+
+<div class="d-flex justify-content-between">
+
+<span>Citizen Response</span>
+
+<strong>72%</strong>
+
+</div>
+
+<div class="progress mt-2" style="height:8px">
+
+<div class="progress-bar bg-success" style="width:72%"></div>
+
+</div>
+
+</div>
+
+<div class="mb-4">
+
+<div class="d-flex justify-content-between">
+
+<span>Issues Solved</span>
+
+<strong>61%</strong>
+
+</div>
+
+<div class="progress mt-2" style="height:8px">
+
+<div class="progress-bar bg-danger" style="width:61%"></div>
+
+</div>
+
+</div>
+
+<div>
+
+<div class="d-flex justify-content-between">
+
+<span>Website Health</span>
+
+<strong>99%</strong>
+
+</div>
+
+<div class="progress mt-2" style="height:8px">
+
+<div class="progress-bar bg-primary" style="width:99%"></div>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+
+
+
+
+<!-- =========================================
+        WEBSITE PERFORMANCE
+========================================== -->
+
+<div class="row mt-5">
+
+<div class="col-lg-3">
+
+<div class="card text-center p-4">
+
+<i class="fas fa-server fa-3x text-primary mb-3"></i>
+
+<h3>99.9%</h3>
+
+<p class="text-muted mb-0">
+
+Server Uptime
+
+</p>
+
+</div>
+
+</div>
+
+
+
+
+
+<div class="col-lg-3">
+
+<div class="card text-center p-4">
+
+<i class="fas fa-database fa-3x text-success mb-3"></i>
+
+<h3>2.6 GB</h3>
+
+<p class="text-muted mb-0">
+
+Database Size
+
+</p>
+
+</div>
+
+</div>
+
+
+
+
+
+<div class="col-lg-3">
+
+<div class="card text-center p-4">
+
+<i class="fas fa-users fa-3x text-warning mb-3"></i>
+
+<h3>1,254</h3>
+
+<p class="text-muted mb-0">
+
+Monthly Visitors
+
+</p>
+
+</div>
+
+</div>
+
+
+
+
+
+<div class="col-lg-3">
+
+<div class="card text-center p-4">
+
+<i class="fas fa-globe fa-3x text-danger mb-3"></i>
+
+<h3>24/7</h3>
+
+<p class="text-muted mb-0">
+
+Website Online
+
+</p>
+
+</div>
+
+</div>
+
+</div>
+
+
+
+
+
+<!-- =========================================
+        SYSTEM INFORMATION
+========================================== -->
+
+<div class="card mt-5">
+
+<div class="card-header bg-white">
+
+<h5 class="fw-bold mb-0">
+
+<i class="fas fa-microchip text-secondary me-2"></i>
+
+System Information
+
+</h5>
+
+</div>
+
+<div class="card-body">
+
+<div class="row">
+
+<div class="col-md-3">
+
+<h6>Django Version</h6>
+
+<p class="text-muted">
+
+5.2
+
+</p>
+
+</div>
+
+<div class="col-md-3">
+
+<h6>Python</h6>
+
+<p class="text-muted">
+
+3.13
+
+</p>
+
+</div>
+
+<div class="col-md-3">
+
+<h6>Database</h6>
+
+<p class="text-muted">
+
+SQLite / PostgreSQL
+
+</p>
+
+</div>
+
+<div class="col-md-3">
+
+<h6>Status</h6>
+
+<span class="badge bg-success">
+
+Running
+
+</span>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+
+
+
+
+<!-- =========================================
+        DASHBOARD FOOTER
+========================================== -->
+
+<div class="text-center mt-5 mb-4">
+
+<p class="text-muted">
+
+© 2026 Sachin Kalyanshetti Dashboard
+
+|
+
+Developed using Django 5
+
+|
+
+Admin CMS
+
+</p>
+
+</div>
+<!-- =========================================
+        CHART JS
+========================================= -->
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<script>
+
+document.addEventListener("DOMContentLoaded", function(){
+
+    /* =====================================
+            LIVE DATE
+    ===================================== */
+
+    const dateElement = document.getElementById("currentDate");
+
+    if(dateElement){
+
+        const today = new Date();
+
+        dateElement.innerHTML = today.toLocaleDateString(
+            "en-IN",
+            {
+                weekday:"long",
+                day:"numeric",
+                month:"long",
+                year:"numeric"
+            }
+        );
+
+    }
+
+
+    /* =====================================
+            ANALYTICS CHART
+    ===================================== */
+
+    const chartCanvas = document.getElementById("analyticsChart");
+
+    if(chartCanvas){
+
+        new Chart(chartCanvas,{
+
+            type:"line",
+
+            data:{
+
+                labels:[
+                    "Jan",
+                    "Feb",
+                    "Mar",
+                    "Apr",
+                    "May",
+                    "Jun",
+                    "Jul"
+                ],
+
+                datasets:[
+
+                    {
+
+                        label:"Gallery",
+
+                        data:[12,19,15,28,36,41,48],
+
+                        borderColor:"#f37021",
+
+                        backgroundColor:"rgba(243,112,33,.12)",
+
+                        fill:true,
+
+                        tension:.4
+
+                    },
+
+                    {
+
+                        label:"Issues",
+
+                        data:[5,8,11,13,17,20,24],
+
+                        borderColor:"#0d6efd",
+
+                        backgroundColor:"rgba(13,110,253,.08)",
+
+                        fill:true,
+
+                        tension:.4
+
+                    }
+
+                ]
+
+            },
+
+            options:{
+
+                responsive:true,
+
+                plugins:{
+
+                    legend:{
+
+                        position:"top"
+
+                    }
+
+                },
+
+                scales:{
+
+                    y:{
+
+                        beginAtZero:true
+
+                    }
+
+                }
+
+            }
+
+        });
+
+    }
+
+
+    /* =====================================
+            COUNTER ANIMATION
+    ===================================== */
+
+    const counters = document.querySelectorAll(".dashboard-card h3");
+
+    counters.forEach(counter=>{
+
+        const target = parseInt(counter.innerText);
+
+        if(isNaN(target)) return;
+
+        let count = 0;
+
+        const speed = Math.max(1, Math.ceil(target/60));
+
+        counter.innerHTML="0";
+
+        const update=()=>{
+
+            count += speed;
+
+            if(count >= target){
+
+                counter.innerHTML = target;
+
+            }
+
+            else{
+
+                counter.innerHTML = count;
+
+                requestAnimationFrame(update);
+
+            }
+
+        };
+
+        update();
+
+    });
+
+
+    /* =====================================
+            CARD ANIMATION
+    ===================================== */
+
+    const cards=document.querySelectorAll(".card,.dashboard-card");
+
+    cards.forEach((card,index)=>{
+
+        card.style.opacity="0";
+
+        card.style.transform="translateY(25px)";
+
+        setTimeout(()=>{
+
+            card.style.transition=".6s";
+
+            card.style.opacity="1";
+
+            card.style.transform="translateY(0)";
+
+        },index*70);
+
+    });
+
+
+    /* =====================================
+            HOVER EFFECT
+    ===================================== */
+
+    cards.forEach(card=>{
+
+        card.addEventListener("mouseenter",function(){
+
+            this.style.transform="translateY(-6px)";
+
+            this.style.transition=".3s";
+
+        });
+
+        card.addEventListener("mouseleave",function(){
+
+            this.style.transform="translateY(0px)";
+
+        });
+
+    });
+
+
+    /* =====================================
+            AUTO REFRESH TIMER
+    ===================================== */
+
+    console.log("Dashboard Loaded Successfully");
+
+});
+
+</script>
+
+{% endblock %}

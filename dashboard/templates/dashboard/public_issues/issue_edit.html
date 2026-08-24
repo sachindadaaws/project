@@ -1,0 +1,76 @@
+{% extends 'dashboard/base.html' %}
+
+{% block title %}Edit Public Issue{% endblock %}
+
+{% block page_title %}
+Edit Public Issue
+{% endblock %}
+
+{% block page_subtitle %}
+Update complaint details
+{% endblock %}
+
+{% block content %}
+
+<div class="card shadow border-0 rounded-4">
+
+    <div class="card-header bg-white">
+
+        <h4>
+
+            Edit Complaint
+
+        </h4>
+
+    </div>
+
+    <div class="card-body">
+
+        <form method="POST" enctype="multipart/form-data">
+
+            {% csrf_token %}
+
+            <div class="row">
+
+                {% for field in form %}
+
+                <div class="col-md-6 mb-3">
+
+                    <label class="form-label">
+
+                        {{ field.label }}
+
+                    </label>
+
+                    {{ field }}
+
+                </div>
+
+                {% endfor %}
+
+            </div>
+
+            <hr>
+
+            <button class="btn btn-warning">
+
+                <i class="fas fa-edit"></i>
+
+                Update
+
+            </button>
+
+            <a href="{% url 'issue_list' %}"
+               class="btn btn-secondary">
+
+                Cancel
+
+            </a>
+
+        </form>
+
+    </div>
+
+</div>
+
+{% endblock %}

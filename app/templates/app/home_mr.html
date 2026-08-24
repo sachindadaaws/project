@@ -1,0 +1,1858 @@
+{% extends 'app/base_mr.html' %}
+{% load static %}
+
+{% block title %}मुख्यपृष्ठ | सचिन कल्याणशेट्टी{% endblock %}
+
+{% block content %}
+
+<!-- ================= HERO CAROUSEL ================= -->
+
+<section class="hero-section">
+  <div class="top-bar">
+    <a href="/" class="lang-btn">🌐 English</a>
+  </div>
+
+  <div id="heroCarousel" class="carousel slide carousel-fade" data-bs-ride="carousel" data-bs-interval="6000">
+
+    <div class="carousel-indicators">
+      <button type="button" data-bs-target="#heroCarousel" data-bs-slide-to="0" class="active" aria-current="true" aria-label="Slide 1"></button>
+      <button type="button" data-bs-target="#heroCarousel" data-bs-slide-to="1" aria-label="Slide 2"></button>
+      <button type="button" data-bs-target="#heroCarousel" data-bs-slide-to="2" aria-label="Slide 3"></button>
+    </div>
+
+    <div class="carousel-inner">
+
+      <!-- ===== SLIDE 1 ===== -->
+
+      <div class="carousel-item active">
+
+        <div class="hero-slide"
+             style="background-image:url('{% static "images/s8.jpg" %}');background-size:cover;background-position:center;background-repeat:no-repeat;">
+
+          <div class="overlay"></div>
+
+          <div class="container text-center text-white content">
+
+            <h1 class="display-4 fw-bold">
+              आपल्या मतदारसंघाचा उज्ज्वल भविष्य घडविण्याचा संकल्प
+            </h1>
+
+            <p class="lead mt-3">
+              सर्वांच्या सहकार्याने विकास, समृद्धी आणि प्रगतीचा नवा अध्याय
+            </p>
+
+            <a href="{% url 'contact' %}"
+               class="btn btn-warning btn-lg mt-4 px-5">
+
+              आमच्याशी संपर्क साधा
+
+            </a>
+
+          </div>
+
+        </div>
+
+      </div>
+
+      <!-- ===== SLIDE 2 ===== -->
+
+      <div class="carousel-item">
+
+        <div class="hero-slide"
+             style="background-image:url('{% static "images/s3.jpg" %}');background-size:cover;background-position:center;background-repeat:no-repeat;">
+
+          <div class="overlay"></div>
+
+          <div class="container text-center text-white content">
+
+            <h1 class="display-4 fw-bold">
+              जनतेच्या सेवेसाठी सदैव कटिबद्ध
+            </h1>
+
+            <p class="lead mt-3">
+              आपल्या प्रत्येक प्रश्नाला विधानसभेत प्रभावी आवाज
+            </p>
+
+            <a href="{% url 'contact' %}"
+               class="btn btn-warning btn-lg mt-4 px-5">
+
+              आमच्याशी संपर्क साधा
+
+            </a>
+
+          </div>
+
+        </div>
+
+      </div>
+
+      <!-- ===== SLIDE 3 ===== -->
+
+      <div class="carousel-item">
+
+        <div class="hero-slide"
+             style="background-image:url('{% static "images/s6.jpg" %}');background-size:cover;background-position:center;background-repeat:no-repeat;">
+
+          <div class="overlay"></div>
+
+          <div class="container text-center text-white content">
+
+            <h1 class="display-4 fw-bold">
+              विकासासाठी भक्कम पायाभूत सुविधा
+            </h1>
+
+            <p class="lead mt-3">
+              आधुनिक रस्ते, दर्जेदार शिक्षण आणि सर्वांसाठी आरोग्य सुविधा
+            </p>
+
+            <a href="{% url 'contact' %}"
+               class="btn btn-warning btn-lg mt-4 px-5">
+
+              आमच्याशी संपर्क साधा
+
+            </a>
+
+          </div>
+
+        </div>
+
+      </div>
+
+    </div>
+
+    <!-- ===== CONTROLS ===== -->
+
+    <button class="carousel-control-prev"
+            type="button"
+            data-bs-target="#heroCarousel"
+            data-bs-slide="prev">
+
+      <span class="carousel-control-prev-icon"></span>
+
+    </button>
+
+    <button class="carousel-control-next"
+            type="button"
+            data-bs-target="#heroCarousel"
+            data-bs-slide="next">
+
+      <span class="carousel-control-next-icon"></span>
+
+    </button>
+
+  </div>
+</section>
+
+<style>
+
+/* HERO CAROUSEL */
+
+.hero-slide{
+    position:relative;
+    height:70vh;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+}
+
+.hero-slide .overlay{
+    position:absolute;
+    width:100%;
+    height:100%;
+    background:rgba(0,0,0,.6);
+    top:0;
+    left:0;
+}
+
+.hero-slide .content{
+    position:relative;
+    z-index:2;
+    animation:fadeInUp 1s ease;
+}
+
+@keyframes fadeInUp{
+    from{
+        opacity:0;
+        transform:translateY(30px);
+    }
+    to{
+        opacity:1;
+        transform:translateY(0);
+    }
+}
+
+</style>
+
+<!-- ================= MAIN IMPACT COUNTERS ================= -->
+ <!-- ================= MAIN IMPACT COUNTERS ================= -->
+
+<section class="py-5 section-surface" style="background: linear-gradient(135deg, #f8f9fa, #eef2f3);">
+  <div class="container">
+
+    <div class="row g-4 text-center">
+
+      <!-- CARD 1 -->
+      <div class="col-sm-6 col-lg-3">
+        <div class="impact-card p-4">
+          <i class="fas fa-road icon"></i>
+          <h2 class="counter" data-target="150">0</h2>
+          <p class="fw-bold">विकासकामे</p>
+        </div>
+      </div>
+
+      <!-- CARD 2 -->
+      <div class="col-sm-6 col-lg-3">
+        <div class="impact-card p-4">
+          <i class="fas fa-users icon"></i>
+          <h2 class="counter" data-target="50000">0</h2>
+          <p class="fw-bold">लाभार्थी कुटुंबे</p>
+        </div>
+      </div>
+
+      <!-- CARD 3 -->
+      <div class="col-sm-6 col-lg-3">
+        <div class="impact-card p-4">
+          <i class="fas fa-handshake icon"></i>
+          <h2 class="counter" data-target="200">0</h2>
+          <p class="fw-bold">जनसंवाद सभा</p>
+        </div>
+      </div>
+
+      <!-- CARD 4 -->
+      <div class="col-sm-6 col-lg-3">
+        <div class="impact-card p-4">
+          <i class="fas fa-chart-line icon"></i>
+          <h2 class="counter" data-target="100">0</h2>
+          <p class="fw-bold">जनतेचा विश्वास (%)</p>
+        </div>
+      </div>
+
+    </div>
+
+  </div>
+</section>
+<style>
+  /* GLASS CARD */
+.impact-card {
+  background: rgba(255, 255, 255, 0.25);
+  backdrop-filter: blur(12px);
+  border-radius: 15px;
+  padding: 30px;
+  position: relative;
+  overflow: hidden;
+  transition: 0.4s;
+  border: 1px solid rgba(255,255,255,0.3);
+}
+
+/* GRADIENT BORDER EFFECT */
+.impact-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 15px;
+  padding: 2px;
+  background: linear-gradient(45deg, #f37021, #ffcc00, #138808);
+  -webkit-mask:
+    linear-gradient(#fff 0 0) content-box,
+    linear-gradient(#fff 0 0);
+  mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+}
+
+/* ICON ANIMATION */
+.icon {
+  font-size: 35px;
+  color: #f37021;
+  margin-bottom: 10px;
+  display: inline-block;
+  animation: floatIcon 3s ease-in-out infinite;
+}
+
+/* FLOATING ICON EFFECT */
+@keyframes floatIcon {
+  0% { transform: translateY(0px); }
+  50% { transform: translateY(-8px); }
+  100% { transform: translateY(0px); }
+}
+
+/* NUMBER STYLE */
+.impact-card h2 {
+  font-size: 34px;
+  font-weight: 300;
+  color: #333;
+}
+
+/* TITLE */
+.impact-card p {
+  font-size: 16px;
+  margin-top: 8px;
+}
+
+/* HOVER EFFECT */
+.impact-card:hover {
+  transform: translateY(-10px) scale(1.03);
+  box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+}
+</style>
+
+<!-- ================= ABOUT SECTION ================= -->
+
+<section class="py-5 about-section" style="background: linear-gradient(to right, #fff8f2, #ffffff);">
+
+  <div class="container">
+
+    <div class="row align-items-center">
+
+      <!-- LEFT IMAGE -->
+
+      <div class="col-md-5 mb-4 mb-md-0 text-center" data-aos="fade-right">
+
+        <img src="{% static 'images/sachin-about.jpg' %}"
+             class="img-fluid rounded shadow-lg about-img"
+             alt="Sachin Kalyanshetti">
+
+      </div>
+
+      <!-- RIGHT CONTENT -->
+
+      <div class="col-md-7" data-aos="fade-left">
+
+        <h2 class="fw-bold mb-3">
+          आपल्या लोकप्रतिनिधींची ओळख
+        </h2>
+
+        <p class="text-muted">
+          गेल्या १२ वर्षांहून अधिक काळ मी जनतेची निःस्वार्थ सेवा करण्यासाठी कार्यरत आहे.
+          अक्कलकोट मतदारसंघातील प्रत्येक नागरिकाचा आवाज विधानसभेत प्रभावीपणे पोहोचवणे,
+          पारदर्शक प्रशासन देणे आणि सर्वांगीण विकास साधणे हेच माझे जनसेवेचे जनसेवेचे ध्येय आहे.
+        </p>
+
+        <p class="text-muted">
+          ग्रामीण विकास, आधुनिक पायाभूत सुविधा, गुणवत्तापूर्ण शिक्षण,
+          सर्वांसाठी आरोग्य सेवा आणि युवकांना रोजगाराच्या संधी उपलब्ध करून देण्यासाठी
+          मी सातत्याने प्रयत्नशील आहे.
+          माझ्यासाठी जनतेचे हित हेच सर्वोच्च प्राधान्य आहे.
+        </p>
+
+        <!-- SIGNATURE -->
+
+        <div class="mt-3 signature">
+
+          <img src="{% static 'images/signature.png' %}"
+               alt="Signature"
+               height="50">
+
+          <p class="fw-bold mt-2 mb-0">
+            सचिन कल्याणशेट्टी
+          </p>
+
+          <small class="text-muted">
+            आमदार, अक्कलकोट विधानसभा मतदारसंघ
+          </small>
+
+        </div>
+
+        <a href="{% url 'about' %}"
+           class="btn btn-warning mt-4 px-4 fw-semibold">
+
+          संपूर्ण परिचय वाचा
+
+        </a>
+
+      </div>
+
+    </div>
+
+    <!-- MESSAGE CARD -->
+
+    <div class="row mt-5">
+
+      <div class="col-md-10 mx-auto" data-aos="fade-up">
+
+        <div class="leader-card p-4 text-center">
+
+          <h4 class="fw-bold mb-3" style="color:#f37021;">
+            जनतेसाठी माझा संदेश
+          </h4>
+
+          <p class="text-muted">
+            अक्कलकोट मतदारसंघातील प्रत्येक नागरिकाचे जीवनमान उंचावणे,
+            युवकांना सक्षम बनवणे, महिलांचे सक्षमीकरण करणे,
+            शेतकऱ्यांच्या प्रगतीसाठी कार्य करणे आणि
+            प्रत्येक गावापर्यंत विकास पोहोचवणे हीच माझी बांधिलकी आहे.
+
+            आपल्या सर्वांच्या सहकार्याने आपण अक्कलकोटचा
+            सर्वांगीण, सक्षम आणि समृद्ध विकास निश्चितच घडवू.
+          </p>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</section>
+<style>.about-img {
+  transition: 0.4s;
+}
+.about-img:hover {
+  transform: scale(1.05);
+}
+
+/* SIGNATURE */
+.signature img {
+  filter: contrast(120%);
+}
+
+/* MESSAGE CARD */
+.leader-card {
+  background: rgba(255,255,255,0.6);
+  backdrop-filter: blur(10px);
+  border-radius: 12px;
+  border: 1px solid #eee;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+  transition: 0.3s;
+}
+
+.leader-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 15px 35px rgba(0,0,0,0.2);
+}</style>
+
+
+<!-- ================= DEVELOPMENT IMPACT ================= -->
+
+<section class="py-5 section-surface position-relative"
+         style="background: linear-gradient(135deg, #eef2f3, #ffffff);">
+
+  <div class="container text-center">
+
+    <div class="text-center mb-5 section-heading">
+      <h2 class="fw-bold" style="color:#1f2a33;">
+        विकासाचा प्रभाव
+      </h2>
+    </div>
+
+    <div class="row g-4">
+
+      <!-- ROAD -->
+
+      <div class="col-sm-6 col-lg-3" data-aos="zoom-in">
+
+        <div class="impact-card p-4">
+
+          <i class="fas fa-road icon"></i>
+
+          <h2 class="counter" data-target="125">0</h2>
+
+          <p class="fw-bold">
+            पूर्ण झालेले रस्ते प्रकल्प
+          </p>
+
+        </div>
+
+      </div>
+
+      <!-- SCHOOL -->
+
+      <div class="col-sm-6 col-lg-3" data-aos="zoom-in">
+
+        <div class="impact-card p-4">
+
+          <i class="fas fa-school icon"></i>
+
+          <h2 class="counter" data-target="48">0</h2>
+
+          <p class="fw-bold">
+            सुधारित शाळा
+          </p>
+
+        </div>
+
+      </div>
+
+      <!-- WATER -->
+
+      <div class="col-sm-6 col-lg-3" data-aos="zoom-in">
+
+        <div class="impact-card p-4">
+
+          <i class="fas fa-tint icon"></i>
+
+          <h2 class="counter" data-target="32">0</h2>
+
+          <p class="fw-bold">
+            पूर्ण झालेल्या पाणीपुरवठा योजना
+          </p>
+
+        </div>
+
+      </div>
+
+      <!-- PEOPLE -->
+
+      <div class="col-sm-6 col-lg-3" data-aos="zoom-in">
+
+        <div class="impact-card p-4">
+
+          <i class="fas fa-users icon"></i>
+
+          <h2 class="counter" data-target="15000">0</h2>
+
+          <p class="fw-bold">
+            लाभ घेतलेले नागरिक
+          </p>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</section>
+
+<!-- ================= GALLERY SECTION STARTS NEXT ================= -->
+ <!-- ================= GALLERY PREVIEW ================= -->
+
+<section class="py-5 section-surface">
+    <div class="container">
+
+        <div class="text-center mb-5 section-heading">
+            <h2 class="fw-bold">विकासाची झलक</h2>
+            <p class="text-muted">
+                अक्कलकोट मतदारसंघातील विविध विकासकामे व जनसंपर्क उपक्रमांची काही क्षणचित्रे
+            </p>
+        </div>
+
+        <div class="row">
+
+            <div class="col-md-4 mb-4">
+                <img src="{% static 'images/g1.jpg' %}"
+                     class="img-fluid rounded shadow"
+                     alt="Gallery Image">
+            </div>
+
+            <div class="col-md-4 mb-4">
+                <img src="{% static 'images/g2.jpg' %}"
+                     class="img-fluid rounded shadow"
+                     alt="Gallery Image">
+            </div>
+
+            <div class="col-md-4 mb-4">
+                <img src="{% static 'images/g3.jpg' %}"
+                     class="img-fluid rounded shadow"
+                     alt="Gallery Image">
+            </div>
+
+        </div>
+
+        <div class="text-center mt-4">
+
+            <a href="{% url 'stock' %}"
+               class="btn btn-warning px-4">
+
+                संपूर्ण गॅलरी पहा
+
+            </a>
+
+        </div>
+
+    </div>
+</section>
+
+
+<!-- ================= DEVELOPMENT WORKS ================= -->
+
+<section class="py-5 section-surface" style="background:#f9fafc;">
+
+    <div class="container">
+
+        <div class="text-center mb-5 section-heading">
+
+            <h2 class="fw-bold" style="color:#f37021;">
+                विकासकामे
+            </h2>
+
+            <p class="text-muted">
+                अक्कलकोट मतदारसंघातील महत्त्वपूर्ण पायाभूत सुविधा आणि लोककल्याणकारी प्रकल्प
+            </p>
+
+        </div>
+
+        <div class="row g-4">
+
+            <!-- PROJECT 1 -->
+
+            <div class="col-md-4">
+
+                <div class="project-card h-100">
+
+                    <div class="project-img">
+
+                        <img src="{% static 'images/project1.jpg' %}"
+                             class="img-fluid rounded">
+
+                        <span class="status-badge completed">
+                            पूर्ण
+                        </span>
+
+                    </div>
+
+                    <div class="p-3">
+
+                        <h5 class="fw-bold">
+                            महामार्ग विस्तार प्रकल्प
+                        </h5>
+
+                        <p class="text-muted small">
+                            चार पदरी महामार्गामुळे वाहतूक सुलभ झाली असून
+                            उद्योग, व्यापार आणि नागरिकांच्या प्रवासाला मोठी गती मिळाली आहे.
+                        </p>
+
+                        <p class="mb-1 small">
+                            <i class="fas fa-map-marker-alt text-warning"></i>
+                            जिल्हा महामार्ग ४७
+                        </p>
+
+                        <p class="small">
+                            <i class="fas fa-calendar-alt text-warning"></i>
+                            मार्च २०२६
+                        </p>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <!-- PROJECT 2 -->
+
+            <div class="col-md-4">
+
+                <div class="project-card h-100">
+
+                    <div class="project-img">
+
+                        <img src="{% static 'images/project2.jpg' %}"
+                             class="img-fluid rounded">
+
+                        <span class="status-badge ongoing">
+                            सुरू
+                        </span>
+
+                    </div>
+
+                    <div class="p-3">
+
+                        <h5 class="fw-bold">
+                            आधुनिक ग्रामीण आरोग्य केंद्र
+                        </h5>
+
+                        <p class="text-muted small">
+                            २४x७ आपत्कालीन सेवा,
+                            तज्ज्ञ डॉक्टर आणि आधुनिक वैद्यकीय सुविधा
+                            नागरिकांसाठी उपलब्ध करण्यात येत आहेत.
+                        </p>
+
+                        <p class="mb-1 small">
+                            <i class="fas fa-map-marker-alt text-warning"></i>
+                            अक्कलकोट शहर
+                        </p>
+
+                        <p class="small">
+                            <i class="fas fa-calendar-alt text-warning"></i>
+                            अपेक्षित पूर्णता : ऑगस्ट २०२६
+                        </p>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <!-- PROJECT 3 -->
+
+            <div class="col-md-4">
+
+                <div class="project-card h-100">
+
+                    <div class="project-img">
+
+                        <img src="{% static 'images/project3.jpg' %}"
+                             class="img-fluid rounded">
+
+                        <span class="status-badge completed">
+                            पूर्ण
+                        </span>
+
+                    </div>
+
+                    <div class="p-3">
+
+                        <h5 class="fw-bold">
+                            डिजिटल साक्षरता अभियान
+                        </h5>
+
+                        <p class="text-muted small">
+                            युवक, महिला आणि विद्यार्थ्यांना
+                            मोफत संगणक शिक्षण व डिजिटल कौशल्य प्रशिक्षण देण्यासाठी
+                            विविध केंद्रांची स्थापना.
+                        </p>
+
+                        <p class="mb-1 small">
+                            <i class="fas fa-map-marker-alt text-warning"></i>
+                            अक्कलकोट मतदारसंघातील विविध ठिकाणी
+                        </p>
+
+                        <p class="small">
+                            <i class="fas fa-calendar-alt text-warning"></i>
+                            जानेवारी २०२६
+                        </p>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+<style>.project-card {
+  background: #fff;
+  border-radius: 12px;
+  overflow: hidden;
+  transition: 0.3s;
+  box-shadow: 0 5px 20px rgba(0,0,0,0.05);
+}
+
+.project-card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 15px 35px rgba(0,0,0,0.15);
+}
+
+/* Image wrapper */
+.project-img {
+  position: relative;
+}
+
+/* Status badge */
+.status-badge {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  padding: 5px 12px;
+  font-size: 12px;
+  font-weight: bold;
+  border-radius: 20px;
+  color: #fff;
+}
+
+.status-badge.completed {
+  background: #28a745;
+}
+
+.status-badge.ongoing {
+  background: #ffc107;
+  color: #000;
+}</style>
+
+<!-- ================= CITIZEN SERVICES STARTS NEXT ================= -->
+ <!-- ================= CITIZEN SERVICES ================= -->
+
+<section class="py-5 section-surface" style="background:#f4f7fb;">
+
+    <div class="container">
+
+        <div class="text-center mb-5 section-heading">
+
+            <h2 class="fw-bold" style="color:#f37021;">
+                नागरिक सेवा
+            </h2>
+
+            <p class="text-muted">
+                नागरिकांसाठी आवश्यक शासकीय सेवा एका क्लिकवर
+            </p>
+
+        </div>
+
+        <div class="row g-4">
+
+            <!-- SERVICE 1 -->
+
+            <div class="col-md-3">
+
+                <div class="service-card text-center h-100">
+
+                    <div class="icon-box">
+                        <i class="fas fa-file-alt"></i>
+                    </div>
+
+                    <h5 class="fw-bold mt-3">
+                        दाखला सेवा
+                    </h5>
+
+                    <p class="small text-muted">
+                        उत्पन्न, जात, रहिवासी, नॉन-क्रीमीलेयर तसेच इतर आवश्यक दाखल्यांसाठी ऑनलाइन अर्ज करा.
+                    </p>
+
+                    <a href="#" class="btn btn-sm btn-outline-warning mt-2">
+                        सेवा सुरू करा →
+                    </a>
+
+                </div>
+
+            </div>
+
+            <!-- SERVICE 2 -->
+
+            <div class="col-md-3">
+
+                <div class="service-card text-center h-100">
+
+                    <div class="icon-box">
+                        <i class="fas fa-comments"></i>
+                    </div>
+
+                    <h5 class="fw-bold mt-3">
+                        तक्रार निवारण
+                    </h5>
+
+                    <p class="small text-muted">
+                        आपल्या समस्या, सूचना किंवा तक्रारी ऑनलाइन नोंदवा आणि त्यांची स्थिती तपासा.
+                    </p>
+
+                    <a href="#" class="btn btn-sm btn-outline-warning mt-2">
+                        तक्रार नोंदवा →
+                    </a>
+
+                </div>
+
+            </div>
+
+            <!-- SERVICE 3 -->
+
+            <div class="col-md-3">
+
+                <div class="service-card text-center h-100">
+
+                    <div class="icon-box">
+                        <i class="fas fa-hand-holding-heart"></i>
+                    </div>
+
+                    <h5 class="fw-bold mt-3">
+                        शासनाच्या योजना
+                    </h5>
+
+                    <p class="small text-muted">
+                        शेतकरी, महिला, विद्यार्थी, ज्येष्ठ नागरिक आणि युवकांसाठी विविध योजनांची माहिती.
+                    </p>
+
+                    <a href="#" class="btn btn-sm btn-outline-warning mt-2">
+                        योजना पहा →
+                    </a>
+
+                </div>
+
+            </div>
+
+            <!-- SERVICE 4 -->
+
+            <div class="col-md-3">
+
+                <div class="service-card text-center h-100">
+
+                    <div class="icon-box">
+                        <i class="fas fa-briefcase"></i>
+                    </div>
+
+                    <h5 class="fw-bold mt-3">
+                        रोजगार मार्गदर्शन
+                    </h5>
+
+                    <p class="small text-muted">
+                        रोजगार, कौशल्य विकास, प्रशिक्षण आणि करिअर संधींबाबत माहिती.
+                    </p>
+
+                    <a href="#" class="btn btn-sm btn-outline-warning mt-2">
+                        अधिक जाणून घ्या →
+                    </a>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+<style>.service-card {
+  background: rgba(255,255,255,0.7);
+  backdrop-filter: blur(10px);
+  border-radius: 15px;
+  padding: 25px 15px;
+  transition: 0.4s;
+  border: 1px solid rgba(255,255,255,0.3);
+  position: relative;
+  overflow: hidden;
+}
+
+/* Gradient border effect */
+.service-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 15px;
+  padding: 1px;
+  background: linear-gradient(45deg, #f37021, #ffcc00);
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+          mask-composite: exclude;
+}
+
+/* Hover */
+.service-card:hover {
+  transform: translateY(-10px) scale(1.03);
+  box-shadow: 0 15px 40px rgba(0,0,0,0.15);
+}
+
+/* Icon */
+.icon-box {
+  width: 70px;
+  height: 70px;
+  background: linear-gradient(45deg, #f37021, #ffb347);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: auto;
+  color: white;
+  font-size: 28px;
+  transition: 0.3s;
+}
+
+/* Icon animation */
+.service-card:hover .icon-box {
+  transform: rotate(10deg) scale(1.1);
+}</style>
+
+<!-- ================= PEOPLE'S OPINION ================= -->
+
+<section class="py-5 section-surface" style="background:#ffffff;">
+
+    <div class="container">
+
+        <div class="text-center mb-5 section-heading">
+
+            <h2 class="fw-bold" style="color:#f37021;">
+                जनतेचे मनोगत
+            </h2>
+
+            <p class="text-muted">
+                अक्कलकोट मतदारसंघातील नागरिकांचे अनुभव
+            </p>
+
+        </div>
+
+        <div class="row g-4">
+
+            <!-- CARD 1 -->
+
+            <div class="col-md-6 col-lg-3">
+
+                <div class="testimonial-card h-100">
+
+                    <div class="quote-icon">
+                        <i class="fas fa-quote-left"></i>
+                    </div>
+
+                    <p class="testimonial-text">
+                        "रस्त्यांच्या विकासामुळे आमच्या गावातील वाहतूक खूप सोपी झाली असून व्यवसायालाही मोठी चालना मिळाली आहे."
+                    </p>
+
+                    <div class="d-flex align-items-center mt-4">
+
+                        <div class="avatar">पी</div>
+
+                        <div class="ms-3">
+                            <h6 class="mb-0 fw-bold">
+                                प्रिया शर्मा
+                            </h6>
+                            <small class="text-muted">
+                                व्यावसायिक
+                            </small>
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <!-- CARD 2 -->
+
+            <div class="col-md-6 col-lg-3">
+
+                <div class="testimonial-card h-100">
+
+                    <div class="quote-icon">
+                        <i class="fas fa-quote-left"></i>
+                    </div>
+
+                    <p class="testimonial-text">
+                        "शाळेत नवीन संगणक प्रयोगशाळा सुरू झाल्यामुळे विद्यार्थ्यांना आधुनिक शिक्षणाची संधी मिळाली."
+                    </p>
+
+                    <div class="d-flex align-items-center mt-4">
+
+                        <div class="avatar">रा</div>
+
+                        <div class="ms-3">
+                            <h6 class="mb-0 fw-bold">
+                                राजेश पाटील
+                            </h6>
+                            <small class="text-muted">
+                                शिक्षक
+                            </small>
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <!-- CARD 3 -->
+
+            <div class="col-md-6 col-lg-3">
+
+                <div class="testimonial-card h-100">
+
+                    <div class="quote-icon">
+                        <i class="fas fa-quote-left"></i>
+                    </div>
+
+                    <p class="testimonial-text">
+                        "आरोग्य केंद्रामुळे आता गावातील नागरिकांना वेळेवर आणि दर्जेदार उपचार मिळत आहेत."
+                    </p>
+
+                    <div class="d-flex align-items-center mt-4">
+
+                        <div class="avatar">अ</div>
+
+                        <div class="ms-3">
+                            <h6 class="mb-0 fw-bold">
+                                अनीता पाटील
+                            </h6>
+                            <small class="text-muted">
+                                आरोग्य कर्मचारी
+                            </small>
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <!-- CARD 4 -->
+
+            <div class="col-md-6 col-lg-3">
+
+                <div class="testimonial-card h-100">
+
+                    <div class="quote-icon">
+                        <i class="fas fa-quote-left"></i>
+                    </div>
+
+                    <p class="testimonial-text">
+                        "शेतकऱ्यांसाठी राबविण्यात आलेल्या विविध योजनांमुळे शेती उत्पादनात वाढ झाली आहे."
+                    </p>
+
+                    <div class="d-flex align-items-center mt-4">
+
+                        <div class="avatar">वि</div>
+
+                        <div class="ms-3">
+                            <h6 class="mb-0 fw-bold">
+                                विक्रम शिंदे
+                            </h6>
+                            <small class="text-muted">
+                                शेतकरी
+                            </small>
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+<style>.testimonial-card {
+  background: #f9fafc;
+  padding: 25px;
+  border-radius: 15px;
+  position: relative;
+  transition: 0.3s;
+  height: 100%;
+  border: 1px solid #eee;
+}
+
+.testimonial-card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 15px 40px rgba(0,0,0,0.1);
+}
+
+/* Quote icon */
+.quote-icon {
+  font-size: 28px;
+  color: #f37021;
+  margin-bottom: 10px;
+}
+
+/* Text */
+.testimonial-text {
+  font-size: 14px;
+  color: #555;
+  line-height: 1.6;
+}
+
+/* Avatar initials */
+.avatar {
+  width: 45px;
+  height: 45px;
+  background: linear-gradient(45deg, #f37021, #ffb347);
+  color: white;
+  font-weight: bold;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}</style>
+
+<!-- ================= SOCIAL MEDIA SECTION STARTS NEXT ================= -->
+ <!-- ================= SOCIAL MEDIA ================= -->
+
+<section class="py-5 section-surface" style="background:linear-gradient(135deg,#f4f7fb,#ffffff);">
+
+    <div class="container">
+
+        <div class="text-center mb-5 section-heading">
+
+            <h2 class="fw-bold" style="color:#f37021;">
+                सचिन कल्याणशेट्टी यांच्याशी जोडलेले रहा
+            </h2>
+
+            <p class="text-muted">
+                सोशल मीडियाद्वारे विकासकामे, कार्यक्रम आणि नवीन उपक्रमांची माहिती मिळवा.
+            </p>
+
+        </div>
+
+        <div class="row g-4">
+
+            <!-- FACEBOOK -->
+
+            <div class="col-md-4">
+
+                <div class="social-card facebook text-center h-100">
+
+                    <div class="social-icon">
+                        <i class="fab fa-facebook-f"></i>
+                    </div>
+
+                    <h5 class="fw-bold mt-3">
+                        Facebook
+                    </h5>
+
+                    <p class="small">
+                        नवीन कार्यक्रम, विकासकामे आणि जनतेशी संवाद.
+                    </p>
+
+                    <a href="https://facebook.com"
+                       target="_blank"
+                       class="btn btn-light mt-2">
+
+                        Follow →
+
+                    </a>
+
+                </div>
+
+            </div>
+
+            <!-- INSTAGRAM -->
+
+            <div class="col-md-4">
+
+                <div class="social-card instagram text-center h-100">
+
+                    <div class="social-icon">
+                        <i class="fab fa-instagram"></i>
+                    </div>
+
+                    <h5 class="fw-bold mt-3">
+                        Instagram
+                    </h5>
+
+                    <p class="small">
+                        छायाचित्रे, रील्स आणि विकासाच्या विशेष क्षणांची झलक.
+                    </p>
+
+                    <a href="https://instagram.com"
+                       target="_blank"
+                       class="btn btn-light mt-2">
+
+                        Follow →
+
+                    </a>
+
+                </div>
+
+            </div>
+
+            <!-- YOUTUBE -->
+
+            <div class="col-md-4">
+
+                <div class="social-card youtube text-center h-100">
+
+                    <div class="social-icon">
+                        <i class="fab fa-youtube"></i>
+                    </div>
+
+                    <h5 class="fw-bold mt-3">
+                        YouTube
+                    </h5>
+
+                    <p class="small">
+                        भाषणे, मुलाखती, विकासकामे आणि विशेष व्हिडिओ.
+                    </p>
+
+                    <a href="https://youtube.com"
+                       target="_blank"
+                       class="btn btn-light mt-2">
+
+                        Subscribe →
+
+                    </a>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+<style>.social-card {
+  padding: 40px 20px;
+  border-radius: 20px;
+  color: white;
+  transition: 0.4s;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Backgrounds */
+.social-card.facebook {
+  background: linear-gradient(135deg, #1877f2, #3b5998);
+}
+
+.social-card.twitter {
+  background: linear-gradient(135deg, #1da1f2, #0d8ddb);
+}
+
+.social-card.youtube {
+  background: linear-gradient(135deg, #ff0000, #cc0000);
+}
+
+/* Hover Effect */
+.social-card:hover {
+  transform: translateY(-10px) scale(1.03);
+  box-shadow: 0 20px 50px rgba(0,0,0,0.25);
+}
+
+/* Icon */
+.social-icon {
+  font-size: 40px;
+  width: 80px;
+  height: 80px;
+  background: rgba(255,255,255,0.2);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: auto;
+  transition: 0.3s;
+}
+
+.social-card:hover .social-icon {
+  transform: rotate(10deg) scale(1.1);
+}
+
+/* Button */
+.social-card .btn {
+  border-radius: 30px;
+  font-weight: 600;
+}</style>
+
+<!-- ================= VIDEO SECTION ================= -->
+
+<section class="py-5 section-surface" style="background:#f9fafc;">
+
+    <div class="container">
+
+        <div class="text-center mb-5 section-heading">
+
+            <h2 class="fw-bold" style="color:#f37021;">
+                ताज्या व्हिडिओ अपडेट्स
+            </h2>
+
+            <p class="text-muted">
+                भाषणे, विकासकामे आणि जनसंपर्क कार्यक्रम पाहा.
+            </p>
+
+        </div>
+
+        <div class="row justify-content-center">
+          <div class="col-12 col-lg-10">
+            <div id="videoNewsCarousel"
+                 class="carousel slide"
+                 data-bs-ride="carousel">
+
+                <div class="carousel-inner">
+
+                    <!-- VIDEO 1 -->
+
+                    <div class="carousel-item active">
+
+                        <div class="video-card">
+
+                            <div class="ratio ratio-16x9">
+
+                                <iframe src="https://www.youtube.com/embed/VIDEO_ID_1"
+                                        allowfullscreen></iframe>
+
+                            </div>
+
+                            <div class="video-info">
+
+                                <h6>
+                                    पंतप्रधान किसान सन्मान निधी योजना
+                                </h6>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                    <!-- VIDEO 2 -->
+
+                    <div class="carousel-item">
+
+                        <div class="video-card">
+
+                            <div class="ratio ratio-16x9">
+
+                                <iframe src="https://www.youtube.com/embed/VIDEO_ID_2"
+                                        allowfullscreen></iframe>
+
+                            </div>
+
+                            <div class="video-info">
+
+                                <h6>
+                                    विकासकामांचा आढावा
+                                </h6>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                    <!-- VIDEO 3 -->
+
+                    <div class="carousel-item">
+
+                        <div class="video-card">
+
+                            <div class="ratio ratio-16x9">
+
+                                <iframe src="https://www.youtube.com/embed/VIDEO_ID_3"
+                                        allowfullscreen></iframe>
+
+                            </div>
+
+                            <div class="video-info">
+
+                                <h6>
+                                    महाराष्ट्र विधानसभेतील कामकाज
+                                </h6>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <button class="carousel-control-prev"
+                        type="button"
+                        data-bs-target="#videoNewsCarousel"
+                        data-bs-slide="prev">
+
+                    <span class="carousel-control-prev-icon custom-control"></span>
+
+                </button>
+
+                <button class="carousel-control-next"
+                        type="button"
+                        data-bs-target="#videoNewsCarousel"
+                        data-bs-slide="next">
+
+                    <span class="carousel-control-next-icon custom-control"></span>
+
+                </button>
+
+            </div>
+          </div>
+        </div>
+
+    </div>
+
+</section>
+<style>.video-card {
+  background: #fff;
+  border-radius: 15px;
+  overflow: hidden;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+  transition: 0.3s;
+  max-width: 100%;
+  margin: 0 auto;
+}
+
+.video-card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 20px 50px rgba(0,0,0,0.15);
+}
+
+.ratio iframe {
+  width: 100%;
+  height: 100%;
+}
+
+/* Video text */
+.video-info {
+  padding: 15px;
+  text-align: center;
+}
+
+.video-info h6 {
+  font-weight: 600;
+  color: #333;
+}
+
+.carousel-control-prev,
+.carousel-control-next {
+  width: 3rem;
+  height: 3rem;
+}
+
+/* Custom controls */
+.custom-control {
+  background-color: rgba(0,0,0,0.6);
+  border-radius: 50%;
+  padding: 15px;
+}</style>
+<!-- ================= STYLES ================= -->
+<style>
+/* Social card hover effect */
+.social-card {
+  transition: transform 0.3s, box-shadow 0.3s;
+}
+.social-card:hover {
+  transform: translateY(-8px) scale(1.03);
+  box-shadow: 0 15px 30px rgba(0,0,0,0.25);
+}
+
+/* Buttons hover */
+.social-btn {
+  transition: transform 0.3s;
+}
+.social-btn:hover {
+  transform: scale(1.1);
+}
+
+/* Carousel captions */
+.carousel-caption h6 {
+  font-size: 1rem;
+  text-align: center;
+}
+</style>
+
+<!-- ================= CALL TO ACTION ================= -->
+
+<section class="cta-section text-white text-center position-relative">
+
+    <div class="container position-relative">
+
+        <h2 class="fw-bold display-5 mb-3">
+
+            चला, अक्कलकोटच्या उज्ज्वल भविष्यासाठी एकत्र येऊया
+
+        </h2>
+
+        <p class="lead mb-4">
+
+            विकास, पारदर्शक प्रशासन आणि जनसेवा या प्रवासात आपले सहकार्य महत्त्वाचे आहे.
+
+        </p>
+
+        <a href="{% url 'join' %}"
+           class="btn btn-light btn-lg px-5 fw-semibold cta-btn">
+
+            अभियानात सहभागी व्हा
+
+        </a>
+
+    </div>
+
+</section>
+<style>/* CTA Section */
+.cta-section {
+  padding: 80px 0;
+  background: linear-gradient(135deg, #f37021, #ff8c42);
+  position: relative;
+  overflow: hidden;
+}
+
+/* subtle pattern overlay */
+.cta-section::before {
+  content: "";
+  position: absolute;
+  width: 200%;
+  height: 200%;
+  top: -50%;
+  left: -50%;
+  background: radial-gradient(circle, rgba(255,255,255,0.1) 10%, transparent 10%);
+  background-size: 40px 40px;
+  animation: moveBg 20s linear infinite;
+}
+
+@keyframes moveBg {
+  from { transform: translate(0,0); }
+  to { transform: translate(40px,40px); }
+}
+
+/* Button styling */
+.cta-btn {
+  border-radius: 50px;
+  transition: 0.3s;
+}
+
+.cta-btn:hover {
+  transform: translateY(-3px) scale(1.05);
+  box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+}
+</style>
+
+
+<!-- ================= COUNTER SCRIPT ================= -->
+<style>
+body {
+  background: #fff;
+  color: #1f2a33;
+  line-height: 1.6;
+  font-family: 'Segoe UI', Arial, sans-serif;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+.top-bar {
+  position: absolute;
+  top: 24px;
+  right: 24px;
+  z-index: 12;
+  background: transparent;
+  padding: 0;
+}
+
+.lang-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(243, 112, 33, 0.95);
+  color: #fff;
+  text-decoration: none;
+  padding: 10px 18px;
+  border-radius: 25px;
+  font-size: 14px;
+  font-weight: 600;
+  transition: transform 0.2s ease, background 0.2s ease;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+}
+
+.lang-btn:hover {
+  background: #d85f15;
+  color: #fff;
+  transform: translateY(-1px);
+}
+
+.hero-section {
+  position: relative;
+}
+
+.hero-slide {
+  position: relative;
+  height: 78vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.hero-slide .overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, rgba(0,0,0,0.8), rgba(0,0,0,0.3));
+}
+
+.hero-slide .content {
+  position: relative;
+  z-index: 2;
+  animation: fadeInUp 1s ease;
+}
+
+.carousel-indicators {
+  margin-bottom: 1rem;
+}
+
+.carousel-indicators [data-bs-target] {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background-color: #fff;
+  opacity: 0.8;
+}
+
+.carousel-control-prev,
+.carousel-control-next {
+  width: 48px;
+  height: 48px;
+  top: 50%;
+  transform: translateY(-50%);
+  border-radius: 50%;
+  background: rgba(255,255,255,0.16);
+  backdrop-filter: blur(6px);
+}
+
+.section-surface {
+  position: relative;
+}
+
+.section-heading {
+  max-width: 760px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.section-heading h2 {
+  color: #1f2a33;
+  margin-bottom: 10px;
+}
+
+.section-heading p {
+  color: #6b7280;
+  margin-bottom: 0;
+}
+
+.impact-card {
+  background: rgba(255,255,255,0.9);
+  backdrop-filter: blur(10px);
+  border-radius: 15px;
+  padding: 30px;
+  position: relative;
+  overflow: hidden;
+  transition: 0.4s;
+  border: 1px solid rgba(255,255,255,0.3);
+  min-height: 100%;
+}
+
+.impact-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 15px;
+  padding: 2px;
+  background: linear-gradient(45deg, #f37021, #ffcc00, #138808);
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+}
+
+.impact-card:hover {
+  transform: translateY(-8px) scale(1.02);
+  box-shadow: 0 16px 32px rgba(0,0,0,0.12);
+}
+
+.service-card {
+  background: rgba(255,255,255,0.9);
+  border-radius: 15px;
+  padding: 25px 15px;
+  transition: 0.4s;
+  border: 1px solid rgba(255,255,255,0.3);
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  height: 100%;
+}
+
+.service-card:hover {
+  transform: translateY(-8px) scale(1.02);
+  box-shadow: 0 15px 40px rgba(0,0,0,0.15);
+}
+
+.testimonial-card {
+  background: #f9fafc;
+  padding: 25px;
+  border-radius: 15px;
+  transition: 0.3s;
+  height: 100%;
+  border: 1px solid #eee;
+}
+
+.testimonial-card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 15px 40px rgba(0,0,0,0.1);
+}
+
+.social-card {
+  padding: 40px 20px;
+  border-radius: 20px;
+  color: white;
+  transition: 0.4s;
+  position: relative;
+  overflow: hidden;
+}
+
+.social-card.facebook {
+  background: linear-gradient(135deg, #1877f2, #3b5998);
+}
+
+.social-card.instagram {
+  background: linear-gradient(135deg, #833ab4, #fd1d1d, #fcb045);
+}
+
+.social-card.youtube {
+  background: linear-gradient(135deg, #ff0000, #cc0000);
+}
+
+.social-card:hover {
+  transform: translateY(-8px) scale(1.03);
+  box-shadow: 0 20px 50px rgba(0,0,0,0.25);
+}
+
+.video-card {
+  background: #fff;
+  border-radius: 15px;
+  overflow: hidden;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+  transition: 0.3s;
+}
+
+.video-card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 20px 50px rgba(0,0,0,0.15);
+}
+
+.cta-section {
+  padding: 80px 0;
+  background: linear-gradient(135deg, #f37021, #ff8c42);
+  position: relative;
+  overflow: hidden;
+}
+
+.cta-section::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at top right, rgba(255,255,255,0.2), transparent 35%);
+  pointer-events: none;
+}
+
+@media (max-width: 991px) {
+  .hero-slide { height: 72vh; }
+}
+
+@media (max-width: 768px) {
+  .hero-slide { height: 70vh; }
+  .hero-slide .content { padding: 0 20px; }
+  .service-card, .impact-card, .testimonial-card {
+    margin-bottom: 8px;
+  }
+}
+</style>
+
+<script>
+
+document.addEventListener("DOMContentLoaded", function () {
+
+    const counters = document.querySelectorAll(".counter");
+
+    counters.forEach(counter => {
+
+        const updateCounter = () => {
+
+            const target = +counter.dataset.target;
+
+            const count = +counter.innerText.replace(/,/g,'');
+
+            const increment = target / 200;
+
+            if(count < target){
+
+                counter.innerText = Math.ceil(count + increment);
+
+                setTimeout(updateCounter,10);
+
+            }else{
+
+                counter.innerText = target.toLocaleString('en-IN');
+
+            }
+
+        };
+
+        updateCounter();
+
+    });
+
+});
+
+</script>
+
+{% endblock %}

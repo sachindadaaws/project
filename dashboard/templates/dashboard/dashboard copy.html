@@ -1,0 +1,427 @@
+{% extends 'dashboard/base.html' %}
+
+{% block title %}Dashboard{% endblock %}
+
+{% block page_title %}
+Dashboard
+{% endblock %}
+
+{% block page_subtitle %}
+Welcome back, {{ request.user.username }}
+{% endblock %}
+
+{% block content %}
+
+<!-- ===========================
+        DASHBOARD STYLES
+=========================== -->
+
+<style>
+
+.dashboard-card{
+    background:#fff;
+    border:none;
+    border-radius:18px;
+    padding:25px;
+    display:flex;
+    align-items:center;
+    gap:20px;
+    box-shadow:0 10px 30px rgba(0,0,0,.08);
+    transition:.35s;
+    height:100%;
+}
+
+.dashboard-card:hover{
+    transform:translateY(-8px);
+    box-shadow:0 20px 40px rgba(0,0,0,.12);
+}
+
+.card-icon{
+    width:70px;
+    height:70px;
+    border-radius:18px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    color:#fff;
+    font-size:28px;
+}
+
+.card-content h2{
+    margin:0;
+    font-size:34px;
+    font-weight:700;
+}
+
+.card-content p{
+    margin:4px 0 0;
+    color:#777;
+}
+
+.quick-btn{
+    border-radius:14px;
+    padding:16px;
+    font-weight:600;
+}
+
+.card{
+    border:none;
+    border-radius:20px;
+    box-shadow:0 8px 25px rgba(0,0,0,.08);
+}
+
+.card-header{
+    background:#fff;
+    border:none;
+    padding:20px;
+}
+
+.table th{
+    font-weight:600;
+}
+
+.table td,
+.table th{
+    vertical-align:middle;
+    padding:16px;
+}
+
+.profile-image{
+    width:110px;
+    height:110px;
+    border-radius:50%;
+    border:4px solid #f37021;
+    object-fit:cover;
+}
+
+.activity-badge{
+    border-radius:30px;
+    padding:8px 15px;
+    font-size:12px;
+}
+
+</style>
+
+<!-- ===========================
+        STATISTICS
+=========================== -->
+
+<div class="row g-4">
+
+<div class="col-lg-3 col-md-6">
+
+<div class="dashboard-card">
+
+<div class="card-icon bg-primary">
+<i class="fas fa-images"></i>
+</div>
+
+<div class="card-content">
+<h2>120</h2>
+<p>Gallery Images</p>
+</div>
+
+</div>
+
+</div>
+
+<div class="col-lg-3 col-md-6">
+
+<div class="dashboard-card">
+
+<div class="card-icon bg-success">
+<i class="fas fa-bullhorn"></i>
+</div>
+
+<div class="card-content">
+<h2>48</h2>
+<p>Public Issues</p>
+</div>
+
+</div>
+
+</div>
+
+<div class="col-lg-3 col-md-6">
+
+<div class="dashboard-card">
+
+<div class="card-icon bg-warning">
+<i class="fas fa-envelope"></i>
+</div>
+
+<div class="card-content">
+<h2>17</h2>
+<p>Contact Messages</p>
+</div>
+
+</div>
+
+</div>
+
+<div class="col-lg-3 col-md-6">
+
+<div class="dashboard-card">
+
+<div class="card-icon bg-danger">
+<i class="fas fa-user-plus"></i>
+</div>
+
+<div class="card-content">
+<h2>34</h2>
+<p>Join Requests</p>
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+<!-- ===========================
+        QUICK ACTIONS
+=========================== -->
+
+<div class="row mt-5">
+
+<div class="col-lg-8">
+
+<div class="card">
+
+<div class="card-header">
+<h5 class="mb-0 fw-bold">Quick Actions</h5>
+</div>
+
+<div class="card-body">
+
+<div class="row g-3">
+
+<div class="col-md-4">
+<a href="#" class="btn btn-warning quick-btn w-100">
+<i class="fas fa-images me-2"></i>
+Add Gallery
+</a>
+</div>
+
+<div class="col-md-4">
+<a href="#" class="btn btn-success quick-btn w-100">
+<i class="fas fa-newspaper me-2"></i>
+Add News
+</a>
+</div>
+
+<div class="col-md-4">
+<a href="#" class="btn btn-primary quick-btn w-100">
+<i class="fas fa-road me-2"></i>
+Development Work
+</a>
+</div>
+
+<div class="col-md-4">
+<a href="#" class="btn btn-dark quick-btn w-100">
+<i class="fas fa-hand-holding-heart me-2"></i>
+Citizen Service
+</a>
+</div>
+
+<div class="col-md-4">
+<a href="#" class="btn btn-info quick-btn w-100 text-white">
+<i class="fas fa-users me-2"></i>
+Manage Team
+</a>
+</div>
+
+<div class="col-md-4">
+<a href="#" class="btn btn-danger quick-btn w-100">
+<i class="fas fa-cogs me-2"></i>
+Settings
+</a>
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+<div class="col-lg-4">
+
+<div class="card">
+
+<div class="card-header">
+<h5 class="mb-0 fw-bold">Administrator</h5>
+</div>
+
+<div class="card-body text-center">
+
+<img
+src="https://ui-avatars.com/api/?name={{request.user.username}}&background=f37021&color=fff"
+class="profile-image">
+
+<h5 class="mt-3 fw-bold">
+{{ request.user.username }}
+</h5>
+
+<p class="text-muted mb-3">
+Administrator
+</p>
+
+<hr>
+
+<p class="mb-2">
+<i class="fas fa-envelope text-warning me-2"></i>
+{{ request.user.email }}
+</p>
+
+<p class="mb-0">
+<i class="fas fa-calendar text-success me-2"></i>
+Last Login : Today
+</p>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+<!-- ===========================
+        RECENT ACTIVITIES
+=========================== -->
+
+<div class="card mt-5">
+
+<div class="card-header">
+
+<div class="d-flex justify-content-between align-items-center">
+
+<h5 class="mb-0 fw-bold">
+Recent Activities
+</h5>
+
+<a href="#" class="btn btn-sm btn-outline-warning">
+View All
+</a>
+
+</div>
+
+</div>
+
+<div class="card-body">
+
+<div class="table-responsive">
+
+<table class="table table-hover align-middle">
+
+<thead>
+
+<tr>
+
+<th>#</th>
+
+<th>Activity</th>
+
+<th>Status</th>
+
+<th>Date</th>
+
+</tr>
+
+</thead>
+
+<tbody>
+
+<tr>
+
+<td>001</td>
+
+<td>New Gallery Image Uploaded</td>
+
+<td>
+<span class="badge bg-success activity-badge">
+Completed
+</span>
+</td>
+
+<td>Today</td>
+
+</tr>
+
+<tr>
+
+<td>002</td>
+
+<td>Citizen Issue Submitted</td>
+
+<td>
+<span class="badge bg-warning text-dark activity-badge">
+Pending
+</span>
+</td>
+
+<td>Today</td>
+
+</tr>
+
+<tr>
+
+<td>003</td>
+
+<td>Contact Message Received</td>
+
+<td>
+<span class="badge bg-info activity-badge">
+Unread
+</span>
+</td>
+
+<td>Yesterday</td>
+
+</tr>
+
+<tr>
+
+<td>004</td>
+
+<td>Volunteer Registration</td>
+
+<td>
+<span class="badge bg-primary activity-badge">
+New
+</span>
+</td>
+
+<td>Yesterday</td>
+
+</tr>
+
+<tr>
+
+<td>005</td>
+
+<td>Website Settings Updated</td>
+
+<td>
+<span class="badge bg-success activity-badge">
+Saved
+</span>
+</td>
+
+<td>2 Days Ago</td>
+
+</tr>
+
+</tbody>
+
+</table>
+
+</div>
+
+</div>
+
+</div>
+
+{% endblock %}

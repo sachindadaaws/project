@@ -1,0 +1,64 @@
+{% extends 'dashboard/base.html' %}
+
+{% block title %}Delete Issue{% endblock %}
+
+{% block page_title %}
+Delete Public Issue
+{% endblock %}
+
+{% block page_subtitle %}
+Confirm deletion
+{% endblock %}
+
+{% block content %}
+
+<div class="card border-0 shadow rounded-4">
+
+    <div class="card-body text-center p-5">
+
+        <i class="fas fa-trash fa-4x text-danger mb-4"></i>
+
+        <h3>
+
+            Delete Complaint?
+
+        </h3>
+
+        <p>
+
+            Are you sure you want to delete
+
+            <strong>
+
+                {{ issue.subject }}
+
+            </strong>
+
+            ?
+
+        </p>
+
+        <form method="POST">
+
+            {% csrf_token %}
+
+            <button class="btn btn-danger">
+
+                Yes Delete
+
+            </button>
+
+            <a href="{% url 'issue_list' %}"
+               class="btn btn-secondary">
+
+                Cancel
+
+            </a>
+
+        </form>
+
+    </div>
+
+</div>
+
+{% endblock %}

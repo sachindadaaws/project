@@ -1,0 +1,716 @@
+{% extends 'dashboard/base.html' %}
+
+{% block title %}Add Public Issue{% endblock %}
+
+{% block page_title %}Add Public Issue{% endblock %}
+
+{% block page_subtitle %}
+Create a new citizen complaint
+{% endblock %}
+{% block content %}
+
+<style>
+
+.issue-wrapper{
+    max-width:1500px;
+    margin:auto;
+}
+
+.issue-card{
+    border:none;
+    border-radius:22px;
+    overflow:hidden;
+    background:#fff;
+    box-shadow:0 15px 40px rgba(0,0,0,.08);
+}
+
+.issue-header{
+    background:linear-gradient(135deg,#f37021,#ff9800);
+    color:#fff;
+    padding:35px;
+    position:relative;
+    overflow:hidden;
+}
+
+.issue-header::after{
+    content:"";
+    position:absolute;
+    width:220px;
+    height:220px;
+    border-radius:50%;
+    background:rgba(255,255,255,.08);
+    right:-60px;
+    top:-60px;
+}
+
+.issue-header h2{
+    font-size:32px;
+    font-weight:700;
+    margin-bottom:8px;
+}
+
+.issue-header p{
+    margin:0;
+    opacity:.95;
+}
+
+.issue-body{
+    padding:35px;
+}
+
+.form-section{
+    background:#fafbfd;
+    border:1px solid #ececec;
+    border-radius:18px;
+    padding:30px;
+    margin-bottom:30px;
+}
+
+.section-title{
+    display:flex;
+    align-items:center;
+    margin-bottom:25px;
+}
+
+.section-icon{
+    width:55px;
+    height:55px;
+    border-radius:15px;
+    background:#fff4eb;
+    color:#f37021;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size:22px;
+    margin-right:15px;
+}
+
+.section-title h4{
+    margin:0;
+    font-weight:700;
+}
+
+.section-title p{
+    margin:3px 0 0;
+    color:#777;
+    font-size:14px;
+}
+
+.form-label{
+    font-weight:600;
+}
+
+.required{
+    color:red;
+}
+
+.form-control,
+.form-select,
+textarea{
+    border-radius:12px !important;
+    min-height:48px;
+    border:1px solid #ddd;
+    box-shadow:none!important;
+}
+
+.form-control:focus,
+.form-select:focus,
+textarea:focus{
+    border-color:#f37021;
+    box-shadow:0 0 0 .18rem rgba(243,112,33,.15)!important;
+}
+
+.progress{
+    height:10px;
+    border-radius:30px;
+}
+
+.progress-bar{
+    background:linear-gradient(90deg,#f37021,#ff9800);
+}
+
+.upload-box{
+    border:2px dashed #f37021;
+    border-radius:15px;
+    padding:40px;
+    text-align:center;
+    background:#fffaf6;
+}
+
+.upload-box i{
+    font-size:45px;
+    color:#f37021;
+    margin-bottom:15px;
+}
+
+.preview-image{
+    max-height:250px;
+    border-radius:15px;
+    display:none;
+    margin-top:20px;
+    box-shadow:0 10px 30px rgba(0,0,0,.12);
+}
+
+</style>
+
+<div class="issue-wrapper">
+
+<div class="issue-card">
+
+<div class="issue-header">
+
+<h2>
+
+<i class="fas fa-clipboard-list me-2"></i>
+
+Register Public Issue
+
+</h2>
+
+<p>
+
+Create a new citizen complaint with complete details.
+
+</p>
+
+</div>
+
+<div class="issue-body">
+
+<div class="mb-4">
+
+<div class="d-flex justify-content-between mb-2">
+
+<strong>Complaint Registration</strong>
+
+<span>25% Completed</span>
+
+</div>
+
+<div class="progress">
+
+<div class="progress-bar" style="width:25%"></div>
+
+</div>
+
+</div>
+
+<form method="POST" enctype="multipart/form-data">
+
+{% csrf_token %}
+<!-- ============================
+     Citizen Information
+============================= -->
+
+<div class="form-section">
+
+    <div class="section-title">
+
+        <div class="section-icon">
+
+            <i class="fas fa-user"></i>
+
+        </div>
+
+        <div>
+
+            <h4>Citizen Information</h4>
+
+            <p>Basic details of the complainant</p>
+
+        </div>
+
+    </div>
+
+    <div class="row">
+
+        <!-- Name -->
+
+        <div class="col-lg-6 mb-4">
+
+            <label class="form-label">
+
+                Full Name
+
+                <span class="required">*</span>
+
+            </label>
+
+            {{ form.name }}
+
+            {% if form.name.errors %}
+                <small class="text-danger">
+                    {{ form.name.errors }}
+                </small>
+            {% endif %}
+
+        </div>
+
+        <!-- Mobile -->
+
+        <div class="col-lg-6 mb-4">
+
+            <label class="form-label">
+
+                Mobile Number
+
+                <span class="required">*</span>
+
+            </label>
+
+            {{ form.mobile }}
+
+            {% if form.mobile.errors %}
+                <small class="text-danger">
+                    {{ form.mobile.errors }}
+                </small>
+            {% endif %}
+
+        </div>
+
+        <!-- Email -->
+
+        <div class="col-lg-6 mb-4">
+
+            <label class="form-label">
+
+                Email Address
+
+            </label>
+
+            {{ form.email }}
+
+            {% if form.email.errors %}
+                <small class="text-danger">
+                    {{ form.email.errors }}
+                </small>
+            {% endif %}
+
+        </div>
+
+        <!-- Village -->
+
+        <div class="col-lg-6 mb-4">
+
+            <label class="form-label">
+
+                Village / City
+
+                <span class="required">*</span>
+
+            </label>
+
+            {{ form.village }}
+
+            {% if form.village.errors %}
+                <small class="text-danger">
+                    {{ form.village.errors }}
+                </small>
+            {% endif %}
+
+        </div>
+
+        <!-- Address -->
+
+        <div class="col-12 mb-2">
+
+            <label class="form-label">
+
+                Complete Address
+
+            </label>
+
+            {{ form.address }}
+
+            {% if form.address.errors %}
+                <small class="text-danger">
+                    {{ form.address.errors }}
+                </small>
+            {% endif %}
+
+        </div>
+
+    </div>
+
+</div>
+
+<!-- ============================
+     Issue Details Starts Next
+============================= -->
+<!-- ===========================================
+        ISSUE DETAILS
+=========================================== -->
+
+<div class="form-section">
+
+    <div class="section-title">
+
+        <div class="section-icon">
+
+            <i class="fas fa-clipboard-list"></i>
+
+        </div>
+
+        <div>
+
+            <h4>Issue Details</h4>
+
+            <p>Complaint information and classification</p>
+
+        </div>
+
+    </div>
+
+    <div class="row">
+
+        <!-- Subject -->
+
+        <div class="col-lg-6 mb-4">
+
+            <label class="form-label">
+
+                Subject
+
+                <span class="required">*</span>
+
+            </label>
+
+            {{ form.subject }}
+
+            {% if form.subject.errors %}
+
+                <small class="text-danger">
+
+                    {{ form.subject.errors }}
+
+                </small>
+
+            {% endif %}
+
+        </div>
+
+        <!-- Department -->
+
+        <div class="col-lg-6 mb-4">
+
+            <label class="form-label">
+
+                Department
+
+            </label>
+
+            {{ form.department }}
+
+            {% if form.department.errors %}
+
+                <small class="text-danger">
+
+                    {{ form.department.errors }}
+
+                </small>
+
+            {% endif %}
+
+        </div>
+
+        <!-- Priority -->
+
+        <div class="col-lg-6 mb-4">
+
+            <label class="form-label">
+
+                Priority Level
+
+            </label>
+
+            {{ form.priority }}
+
+            {% if form.priority.errors %}
+
+                <small class="text-danger">
+
+                    {{ form.priority.errors }}
+
+                </small>
+
+            {% endif %}
+
+        </div>
+
+        <!-- Status -->
+
+        <div class="col-lg-6 mb-4">
+
+            <label class="form-label">
+
+                Current Status
+
+            </label>
+
+            {{ form.status }}
+
+            {% if form.status.errors %}
+
+                <small class="text-danger">
+
+                    {{ form.status.errors }}
+
+                </small>
+
+            {% endif %}
+
+        </div>
+
+        <!-- Description -->
+
+        <div class="col-12 mb-4">
+
+            <label class="form-label">
+
+                Detailed Complaint
+
+                <span class="required">*</span>
+
+            </label>
+
+            {{ form.description }}
+
+            {% if form.description.errors %}
+
+                <small class="text-danger">
+
+                    {{ form.description.errors }}
+
+                </small>
+
+            {% endif %}
+
+        </div>
+
+    </div>
+
+</div>
+
+<!-- ===========================================
+        DOCUMENT / IMAGE UPLOAD
+=========================================== -->
+
+<div class="form-section">
+
+    <div class="section-title">
+
+        <div class="section-icon">
+
+            <i class="fas fa-camera"></i>
+
+        </div>
+
+        <div>
+
+            <h4>Supporting Image / Document</h4>
+
+            <p>Upload complaint photo or related proof (Optional)</p>
+
+        </div>
+
+    </div>
+
+    <div class="upload-box">
+
+        <i class="fas fa-cloud-upload-alt"></i>
+
+        <h5 class="fw-bold mb-2">
+
+            Upload Supporting Image
+
+        </h5>
+
+        <p class="text-muted mb-4">
+
+            JPG, PNG or JPEG files supported
+
+        </p>
+
+        {{ form.image }}
+
+        <img id="previewImage"
+
+             class="preview-image img-fluid"
+             alt="Preview">
+
+    </div>
+
+</div>
+<!-- ===========================================
+        ACTION BUTTONS
+=========================================== -->
+
+<div class="form-footer">
+
+    <div class="d-flex justify-content-between flex-wrap gap-3">
+
+        <a href="{% url 'issue_list' %}"
+           class="btn btn-light btn-lg px-4">
+
+            <i class="fas fa-arrow-left me-2"></i>
+
+            Back to Issues
+
+        </a>
+
+        <button type="submit"
+                class="btn btn-primary btn-lg px-5">
+
+            <i class="fas fa-save me-2"></i>
+
+            Save Public Issue
+
+        </button>
+
+    </div>
+
+</div>
+
+</form>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+<style>
+
+/*=========================================
+        BUTTONS
+=========================================*/
+
+.btn{
+
+    border-radius:14px;
+
+    padding:12px 28px;
+
+    font-weight:600;
+
+    transition:.35s;
+
+}
+
+.btn-primary{
+
+    background:linear-gradient(135deg,#f37021,#ff9800);
+
+    border:none;
+
+    box-shadow:0 12px 30px rgba(243,112,33,.25);
+
+}
+
+.btn-primary:hover{
+
+    transform:translateY(-3px);
+
+    box-shadow:0 18px 35px rgba(243,112,33,.35);
+
+}
+
+.btn-light{
+
+    background:#f8f9fa;
+
+    border:1px solid #dee2e6;
+
+}
+
+.btn-light:hover{
+
+    background:#fff3e9;
+
+    border-color:#f37021;
+
+    color:#f37021;
+
+}
+
+.form-footer{
+
+    border-top:1px solid #ececec;
+
+    margin-top:40px;
+
+    padding-top:30px;
+
+}
+
+/*=========================================
+        IMAGE PREVIEW
+=========================================*/
+
+.preview-image{
+
+    display:none;
+
+    width:100%;
+
+    max-width:500px;
+
+    margin:25px auto 0;
+
+    border-radius:18px;
+
+    border:5px solid #fff;
+
+    box-shadow:0 15px 35px rgba(0,0,0,.12);
+
+}
+
+/*=========================================
+        MOBILE
+=========================================*/
+
+@media(max-width:768px){
+
+    .btn{
+
+        width:100%;
+
+    }
+
+}
+
+</style>
+
+<script>
+
+/*=========================================
+        IMAGE PREVIEW
+=========================================*/
+
+const imageInput=document.querySelector("input[type='file']");
+
+const preview=document.getElementById("previewImage");
+
+if(imageInput){
+
+    imageInput.addEventListener("change",function(){
+
+        const file=this.files[0];
+
+        if(file){
+
+            preview.src=URL.createObjectURL(file);
+
+            preview.style.display="block";
+
+        }
+
+    });
+
+}
+
+</script>
+
+{% endblock %}

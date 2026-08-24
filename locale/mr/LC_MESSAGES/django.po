@@ -1,0 +1,331 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) YEAR THE PACKAGE'S COPYRIGHT HOLDER
+# This file is distributed under the same license as the PACKAGE package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: PACKAGE VERSION\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-07-11 16:02+0530\n"
+"Language: mr\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: .\app\templates\app\about.html:336
+msgid "Political Journey"
+msgstr ""
+
+#: .\app\templates\app\about.html:339
+msgid "A decade of dedicated service and meaningful change"
+msgstr ""
+
+#: .\app\templates\app\base copy 4.html:438 .\app\templates\app\base.html:179
+#: .\app\templates\app\home.html:5 .\app\templates\app\latestbase.html:431
+msgid "Home"
+msgstr "मुख्यपृष्ठ"
+
+#: .\app\templates\app\base copy 4.html:444 .\app\templates\app\base.html:180
+#: .\app\templates\app\latestbase.html:438
+msgid "About"
+msgstr "माहिती"
+
+#: .\app\templates\app\base copy 4.html:450 .\app\templates\app\base.html:181
+#: .\app\templates\app\latestbase.html:445
+msgid "News"
+msgstr ""
+
+#: .\app\templates\app\base copy 4.html:456
+#: .\app\templates\app\latestbase.html:452
+msgid "Gallery"
+msgstr "छायाचित्रे"
+
+#: .\app\templates\app\base copy 4.html:462 .\app\templates\app\base.html:183
+#: .\app\templates\app\latestbase.html:521
+#, fuzzy
+#| msgid "Public Meetings"
+msgid "Public Issues"
+msgstr "जनसभा"
+
+#: .\app\templates\app\base copy 4.html:468
+#: .\app\templates\app\latestbase.html:532
+msgid "Services"
+msgstr ""
+
+#: .\app\templates\app\base copy 4.html:474 .\app\templates\app\base.html:188
+#: .\app\templates\app\latestbase.html:543
+msgid "Contact"
+msgstr "संपर्क"
+
+#: .\app\templates\app\base copy 4.html:493 .\app\templates\app\base.html:202
+#: .\app\templates\app\home 3.html:521 .\app\templates\app\latestbase
+#: copy.html:262 .\app\templates\app\latestbase.html:568
+msgid "Join Campaign"
+msgstr "अभियानात सहभागी व्हा"
+
+#: .\app\templates\app\base.html:182
+#, fuzzy
+#| msgid "Gallery"
+msgid "Gallary"
+msgstr "छायाचित्रे"
+
+#: .\app\templates\app\base.html:184
+msgid " Services"
+msgstr ""
+
+#: .\app\templates\app\home copy 2.html:12 .\app\templates\app\home.html:12
+msgid "Committed to Progress. Dedicated to People."
+msgstr "प्रगतीसाठी कटिबद्ध. जनतेसाठी समर्पित."
+
+#: .\app\templates\app\home copy 2.html:13 .\app\templates\app\home.html:13
+#, fuzzy
+#| msgid ""
+#| "Serving Akkalkot Vidhansabha Constituency with transparency and "
+#| "development."
+msgid ""
+"Serving Akkalkot Vidhansabha Constituency with transparency, development and "
+"vision."
+msgstr "अक्कलकोट विधानसभा मतदारसंघाची पारदर्शकता आणि विकासासह सेवा."
+
+#: .\app\templates\app\home copy 2.html:15 3.html:459
+#: .\app\templates\app\home.html:15 .\app\templates\app\home.html:61
+#: .\app\templates\app\home.html:79 .\app\templates\app\home.html:97
+msgid "Connect With Us"
+msgstr ""
+
+#: .\app\templates\app\home copy 2.html:27 .\app\templates\app\home.html:164
+msgid "Development Projects"
+msgstr "विकास प्रकल्प"
+
+#: .\app\templates\app\home copy 2.html:32 .\app\templates\app\home.html:173
+msgid "Beneficiary Families"
+msgstr "लाभार्थी कुटुंबे"
+
+#: .\app\templates\app\home copy 2.html:37 .\app\templates\app\home.html:182
+msgid "Public Meetings"
+msgstr "जनसभा"
+
+#: .\app\templates\app\home copy 2.html:42 .\app\templates\app\home.html:191
+#, python-format
+msgid "Commitment %%"
+msgstr "वचनबद्धता %%"
+
+#: .\app\templates\app\home copy 2.html:59
+msgid "About Sachin Kalyanshetti"
+msgstr ""
+
+#: .\app\templates\app\home copy 2.html:61
+msgid ""
+"Dedicated public servant working tirelessly for infrastructure, education, "
+"and rural empowerment."
+msgstr ""
+
+#: .\app\templates\app\home copy 2.html:64
+msgid "Read Full Profile"
+msgstr ""
+
+#: .\app\templates\app\home copy 2.html:75 .\app\templates\app\home.html:357
+#, fuzzy
+#| msgid "Development Projects"
+msgid "Development Impact"
+msgstr "विकास प्रकल्प"
+
+#: .\app\templates\app\home copy 2.html:80 .\app\templates\app\home.html:367
+msgid "Road Projects Completed"
+msgstr ""
+
+#: .\app\templates\app\home copy 2.html:85 .\app\templates\app\home.html:376
+msgid "Schools Improved"
+msgstr ""
+
+#: .\app\templates\app\home copy 2.html:90 .\app\templates\app\home.html:385
+msgid "Water Schemes Implemented"
+msgstr ""
+
+#: .\app\templates\app\home copy 2.html:95 .\app\templates\app\home.html:394
+msgid "Citizens Benefited"
+msgstr ""
+
+#: .\app\templates\app\home copy 2.html:104 .\app\templates\app\home.html:407
+#, fuzzy
+#| msgid "Development Projects"
+msgid "Development Gallery"
+msgstr "विकास प्रकल्प"
+
+#: .\app\templates\app\home copy 2.html:118 .\app\templates\app\home.html:424
+msgid "View Full Gallery"
+msgstr ""
+
+#: .\app\templates\app\home copy 2.html:192 .\app\templates\app\home.html:1208
+msgid "Together, Let’s Build a Stronger Akkalkot"
+msgstr ""
+
+#: .\app\templates\app\home copy 2.html:194 .\app\templates\app\home.html:1216
+#, fuzzy
+#| msgid "Join Campaign"
+msgid "Join the Campaign"
+msgstr "अभियानात सहभागी व्हा"
+
+#: .\app\templates\app\home copy 3.html:451
+msgid "Building a Better Future for Akkalkot"
+msgstr ""
+
+#: .\app\templates\app\home copy 3.html:455
+msgid "Committed to development, transparency, and empowering every citizen."
+msgstr ""
+
+#: .\app\templates\app\home copy 3.html:491
+msgid "Dedicated Service to the Community"
+msgstr ""
+
+#: .\app\templates\app\home copy 3.html:495
+msgid "Working for progress, welfare and sustainable development."
+msgstr ""
+
+#: .\app\templates\app\home copy 3.html:499 .\app\templates\app\latestbase
+#: copy.html:255
+msgid "Know More"
+msgstr ""
+
+#: .\app\templates\app\home copy 3.html:513
+msgid "Infrastructure Development for Progress"
+msgstr ""
+
+#: .\app\templates\app\home copy 3.html:517
+msgid "Modern roads, schools and healthcare facilities."
+msgstr ""
+
+#: .\app\templates\app\home.html:55
+msgid "Building a better future for our constituency"
+msgstr ""
+
+#: .\app\templates\app\home.html:58
+msgid "Working together to create sustainable development and prosperity"
+msgstr ""
+
+#: .\app\templates\app\home.html:73
+msgid "Dedicated service to the community"
+msgstr ""
+
+#: .\app\templates\app\home.html:76
+msgid "Your voice in the legislative assembly"
+msgstr ""
+
+#: .\app\templates\app\home.html:91
+msgid "Infrastructure development for progress"
+msgstr ""
+
+#: .\app\templates\app\home.html:94
+msgid "Modern roads, schools, and healthcare facilities"
+msgstr ""
+
+#: .\app\templates\app\home.html:279
+msgid "Meet Your Representative"
+msgstr ""
+
+#: .\app\templates\app\home.html:283
+msgid ""
+"With over 12 years of public service, I am dedicated to representing the "
+"voices and interests of our constituency in the legislative assembly. My "
+"focus has always been on grassroots development, transparent governance, and "
+"ensuring that every citizen has access to essential services."
+msgstr ""
+
+#: .\app\templates\app\home.html:287
+msgid ""
+"From rural infrastructure to urban planning, from education reforms to "
+"healthcare accessibility, my work has been guided by one principle: the "
+"welfare of the people comes first."
+msgstr ""
+
+#: .\app\templates\app\home.html:299
+msgid "Read Full Biography"
+msgstr ""
+
+#: .\app\templates\app\home.html:312
+msgid "Message from the Leader"
+msgstr ""
+
+#: .\app\templates\app\home.html:316
+msgid ""
+"My mission is to ensure inclusive growth, empower youth, and bring "
+"sustainable development to every corner of our constituency. Together, we "
+"can build a stronger and prosperous future."
+msgstr ""
+
+#: .\app\templates\app\home.html:460
+#, fuzzy
+#| msgid "Development Projects"
+msgid "Development Works"
+msgstr "विकास प्रकल्प"
+
+#: .\app\templates\app\home.html:462
+msgid "Key infrastructure and welfare projects transforming our constituency"
+msgstr ""
+
+#: .\app\templates\app\home.html:614
+msgid "Citizen Services"
+msgstr ""
+
+#: .\app\templates\app\home.html:617
+msgid "Quick access to essential government services and support"
+msgstr ""
+
+#: .\app\templates\app\home.html:929
+msgid "Stay Connected with Sachin Kalyanshetti"
+msgstr ""
+
+#: .\app\templates\app\home.html:932
+msgid "Follow updates, watch videos, and engage with latest activities"
+msgstr ""
+
+#: .\app\templates\app\home.html:1063
+msgid "Latest Video Updates"
+msgstr ""
+
+#: .\app\templates\app\home.html:1066
+msgid "Watch recent speeches, events and development updates"
+msgstr ""
+
+#: .\app\templates\app\home.html:1212
+msgid "Join hands in the journey of development and progress."
+msgstr ""
+
+#: .\app\templates\app\latestbase copy.html:240
+#, fuzzy
+#| msgid "Committed to Progress. Dedicated to People."
+msgid "Committed To Development, Dedicated To The People"
+msgstr "प्रगतीसाठी कटिबद्ध. जनतेसाठी समर्पित."
+
+#: .\app\templates\app\latestbase copy.html:246
+msgid ""
+"Working together for a stronger Akkalkot through transparency, progress, "
+"public participation and inclusive growth."
+msgstr ""
+
+#: .\app\templates\app\latestbase.html:462
+#, fuzzy
+#| msgid "Development Projects"
+msgid "Development"
+msgstr "विकास प्रकल्प"
+
+#: .\app\templates\app\latestbase.html:678
+msgid ""
+"Dedicated to transparent governance, sustainable development and public "
+"welfare. Together we can build a stronger Akkalkot."
+msgstr ""
+
+#: .\app\templates\app\latestbase.html:703
+msgid "Quick Links"
+msgstr ""
+
+#: .\projectt\settings.py:151
+msgid "English"
+msgstr ""
+
+#: .\projectt\settings.py:153
+msgid "Marathi"
+msgstr ""

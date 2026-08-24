@@ -1,0 +1,110 @@
+<!-- ==========================================
+        CITIZEN MANAGEMENT
+========================================== -->
+
+<li class="sidebar-section">
+    <span>Citizen Management</span>
+</li>
+
+<li>
+    <a href="{% url 'issue_list' %}"
+       class="sidebar-link {% if request.resolver_match.url_name == 'issue_list' %}active{% endif %}">
+
+        <div class="menu-left">
+            <div class="menu-icon bg-warning-subtle">
+                <i class="fas fa-clipboard-list text-warning"></i>
+            </div>
+
+            <span>Public Issues</span>
+        </div>
+
+        <span class="badge bg-danger rounded-pill">
+            {{ issues_count|default:"0" }}
+        </span>
+
+    </a>
+</li>
+
+
+<li>
+
+    <a href="{% url 'contact_list' %}"
+       class="sidebar-link {% if request.resolver_match.url_name == 'contact_list' %}active{% endif %}">
+
+        <div class="menu-left">
+
+            <div class="menu-icon bg-primary-subtle">
+
+                <i class="fas fa-envelope-open-text text-primary"></i>
+
+            </div>
+
+            <span>Contact Messages</span>
+
+        </div>
+
+        <span class="badge bg-success rounded-pill">
+
+            {{ contact_count|default:"0" }}
+
+        </span>
+
+    </a>
+
+</li>
+
+
+<li>
+
+    <a href="{% url 'volunteer_list' %}"
+       class="sidebar-link {% if request.resolver_match.url_name == 'volunteer_list' %}active{% endif %}">
+
+        <div class="menu-left">
+
+            <div class="menu-icon bg-info-subtle">
+
+                <i class="fas fa-users text-info"></i>
+
+            </div>
+
+            <span>Volunteers</span>
+
+        </div>
+
+        <span class="badge bg-info rounded-pill">
+
+            {{ volunteer_count|default:"0" }}
+
+        </span>
+
+    </a>
+
+</li>
+
+
+<li>
+
+    <a href="{% url 'team_list' %}"
+       class="sidebar-link {% if request.resolver_match.url_name == 'team_list' %}active{% endif %}">
+
+        <div class="menu-left">
+
+            <div class="menu-icon bg-secondary-subtle">
+
+                <i class="fas fa-user-tie text-secondary"></i>
+
+            </div>
+
+            <span>Team Members</span>
+
+        </div>
+
+        <span class="badge bg-dark rounded-pill">
+
+            {{ team_count|default:"0" }}
+
+        </span>
+
+    </a>
+
+</li>

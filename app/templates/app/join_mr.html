@@ -1,0 +1,557 @@
+{% extends "app/base_mr.html" %}
+{% load static %}
+
+{% block title %}आमच्या मोहिमेत सहभागी व्हा{% endblock %}
+
+{% block content %}
+
+<style>
+:root{
+    --lotus:#f37021;
+    --dark:#1f2a33;
+    --light:#f8f9fa;
+}
+
+/* ================= HERO ================= */
+.join-hero{
+    background:
+    linear-gradient(rgba(31,42,51,.85), rgba(31,42,51,.85)),
+    url("{% static 'images/join_.jpeg' %}") center/cover;
+    color:white;
+    padding:110px 0;
+    text-align:center;
+}
+
+.join-hero h1{
+    font-weight:800;
+}
+
+.join-hero p{
+    max-width:750px;
+    margin:auto;
+    opacity:0.95;
+}
+
+/* ================= BUTTON ================= */
+.join-btn,
+.submit-btn{
+    background:linear-gradient(135deg,#ff9933,#f37021);
+    border:none;
+    color:white;
+    font-weight:600;
+    padding:12px 26px;
+    border-radius:10px;
+    transition:0.3s;
+}
+
+.join-btn:hover,
+.submit-btn:hover{
+    transform:translateY(-3px);
+    box-shadow:0 10px 25px rgba(0,0,0,0.18);
+    color:white;
+}
+
+/* ================= SECTION TITLE ================= */
+.section-title{
+    font-weight:800;
+    color:var(--dark);
+}
+
+.section-subtitle{
+    color:#6c757d;
+    max-width:700px;
+    margin:auto;
+}
+
+/* ================= PARTICIPATION CARD ================= */
+.participation-card{
+    background:white;
+    border-radius:16px;
+    padding:25px;
+    display:flex;
+    gap:18px;
+    align-items:flex-start;
+    box-shadow:0 8px 24px rgba(0,0,0,0.08);
+    transition:0.35s;
+    height:100%;
+}
+
+.participation-card:hover{
+    transform:translateY(-6px);
+    box-shadow:0 15px 35px rgba(0,0,0,0.12);
+}
+
+.participation-icon{
+    width:65px;
+    height:65px;
+    min-width:65px;
+    border-radius:14px;
+    background:rgba(243,112,33,0.12);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+}
+
+.participation-icon i{
+    font-size:28px;
+    color:var(--lotus);
+}
+
+.participation-card h5{
+    font-weight:700;
+    margin-bottom:10px;
+}
+
+/* ================= BENEFITS ================= */
+.benefits-box{
+    background:white;
+    border-radius:16px;
+    padding:30px;
+    box-shadow:0 8px 24px rgba(0,0,0,0.08);
+    height:auto;
+}
+
+.benefit-item{
+    display:flex;
+    gap:14px;
+    margin-bottom:18px;
+    align-items:flex-start;
+}
+
+.benefit-item i{
+    color:var(--lotus);
+    font-size:20px;
+    margin-top:2px;
+}
+
+/* ================= FORM CARD ================= */
+.form-card{
+    background:white;
+    border-radius:16px;
+    padding:30px;
+    box-shadow:0 8px 24px rgba(0,0,0,0.08);
+}
+
+/* ================= INPUTS ================= */
+.form-control,
+.form-select{
+    border-radius:10px;
+    padding:12px;
+    border:1px solid #ddd;
+}
+
+.form-control:focus,
+.form-select:focus{
+    border-color:var(--lotus);
+    box-shadow:0 0 0 0.2rem rgba(243,112,33,0.15);
+}
+
+/* ================= CHECKBOX ================= */
+.form-check{
+    margin-bottom:10px;
+}
+
+.form-check-input:checked{
+    background-color:var(--lotus);
+    border-color:var(--lotus);
+}
+
+/* ================= INTRO ================= */
+.intro-section{
+    background:#fff8f2;
+}
+
+/* ================= CONTACT BOX ================= */
+.contact-box{
+    background:white;
+    border-radius:16px;
+    padding:25px;
+    text-align:center;
+    box-shadow:0 8px 24px rgba(0,0,0,0.08);
+}
+
+/* ================= RESPONSIVE ================= */
+@media(max-width:768px){
+
+    .join-hero{
+        padding:80px 0;
+    }
+
+    .participation-card{
+        flex-direction:column;
+    }
+
+}
+</style>
+
+<!-- ================= HERO SECTION ================= -->
+<section class="join-hero">
+    <div class="container">
+
+        <h1 class="display-4 mb-3">
+            आमच्या मोहिमेत सहभागी व्हा
+        </h1>
+
+        <p class="lead">
+            सकारात्मक विकास, चांगल्या प्रशासन आणि मतदारसंघातील अधिक प्रभावी सामाजिक सहभाग या चळवळीचा भाग व्हा.
+        </p>
+
+        <div class="mt-4">
+            <a href="#join-form" class="btn join-btn">
+                स्वयंसेवक व्हा
+            </a>
+        </div>
+
+    </div>
+</section>
+
+<!-- ================= PARTICIPATION ================= -->
+<section class="py-5 bg-light">
+    <div class="container">
+
+        <div class="text-center mb-5">
+            <h2 class="section-title">
+                सहभागाची संधी
+            </h2>
+
+            <p class="section-subtitle">
+                आपण कोणत्या प्रकारे योगदान देऊ शकता आणि सार्वजनिक उपक्रम, मोहिमा आणि सामाजिक कल्याण कार्यक्रमांना पाठिंबा देऊ शकता याचा निवड करा.
+            </p>
+        </div>
+
+        <div class="row g-4">
+
+            <!-- CARD -->
+            <div class="col-md-6">
+                <div class="participation-card">
+
+                    <div class="participation-icon">
+                        <i class="bi bi-people-fill"></i>
+                    </div>
+
+                    <div>
+                        <h5>सामुदायिक संपर्क</h5>
+
+                        <p class="text-muted mb-0">
+                            जागरूकता मोहिमा, सार्वजनिक सभा, ग्रामभेट आणि नागरिक सहभाग कार्यक्रमांमध्ये सहभागी व्हा.
+                        </p>
+                    </div>
+
+                </div>
+            </div>
+
+            <!-- CARD -->
+            <div class="col-md-6">
+                <div class="participation-card">
+
+                    <div class="participation-icon">
+                        <i class="bi bi-heart-fill"></i>
+                    </div>
+
+                    <div>
+                        <h5>सामाजिक कल्याण कार्यक्रम</h5>
+
+                        <p class="text-muted mb-0">
+                            आरोग्य, शिक्षण, महिला सक्षमीकरण आणि सामाजिक सहकार्याशी संबंधित कल्याण उपक्रमांना पाठिंबा द्या.
+                        </p>
+                    </div>
+
+                </div>
+            </div>
+
+            <!-- CARD -->
+            <div class="col-md-6">
+                <div class="participation-card">
+
+                    <div class="participation-icon">
+                        <i class="bi bi-megaphone-fill"></i>
+                    </div>
+
+                    <div>
+                        <h5>मोहिमेतील उपक्रम</h5>
+
+                        <p class="text-muted mb-0">
+                            सार्वजनिक मोहिमा, मतदार जागरूकता शिबिरे आणि भूप्रदेशातील लोकजागृती कार्यक्रमांत मदत करा.
+                        </p>
+                    </div>
+
+                </div>
+            </div>
+
+            <!-- CARD -->
+            <div class="col-md-6">
+                <div class="participation-card">
+
+                    <div class="participation-icon">
+                        <i class="bi bi-calendar-event-fill"></i>
+                    </div>
+
+                    <div>
+                        <h5>कार्यक्रम समन्वय</h5>
+
+                        <p class="text-muted mb-0">
+                            सार्वजनिक कार्यक्रम, आरोग्य शिबिरे, शैक्षणिक कार्यशाळा आणि विकास कार्यक्रमांचे आयोजन करण्यास मदत करा.
+                        </p>
+                    </div>
+
+                </div>
+            </div>
+
+        </div>
+
+    </div>
+</section>
+
+<!-- ================= BENEFITS + FORM ================= -->
+<section class="py-5">
+    <div class="container">
+
+        <div class="row g-5 align-items-start">
+
+            <!-- BENEFITS -->
+            <div class="col-lg-5">
+
+                <h2 class="section-title mb-4">
+                    सहभागी होण्याचे फायदे
+                </h2>
+
+                <div class="benefits-box">
+
+                    <div class="benefit-item">
+                        <i class="bi bi-check-circle-fill"></i>
+                        <div>
+                            अर्थपूर्ण सार्वजनिक विकासासाठी योगदान देण्याची संधी.
+                        </div>
+                    </div>
+
+                    <div class="benefit-item">
+                        <i class="bi bi-check-circle-fill"></i>
+                        <div>
+                            आपले विचार, चिंता आणि सूचना मांडण्याचा थेट व्यासपीठ.
+                        </div>
+                    </div>
+
+                    <div class="benefit-item">
+                        <i class="bi bi-check-circle-fill"></i>
+                        <div>
+                            समर्पित स्वयंसेवक आणि सामाजिक कार्यकर्त्यांशी जोडणे.
+                        </div>
+                    </div>
+
+                    <div class="benefit-item">
+                        <i class="bi bi-check-circle-fill"></i>
+                        <div>
+                            प्रशिक्षण आणि मोहिमेतील उपक्रमांमधून कौशल्य विकास.
+                        </div>
+                    </div>
+
+                    <div class="benefit-item">
+                        <i class="bi bi-check-circle-fill"></i>
+                        <div>
+                            सन्मानपत्रे आणि नेतृत्वाची संधी.
+                        </div>
+                    </div>
+
+                    <div class="benefit-item">
+                        <i class="bi bi-check-circle-fill"></i>
+                        <div>
+                            मतदारसंघ विकास कार्यक्रमांमध्ये सक्रिय सहभाग.
+                        </div>
+                    </div>
+
+                </div>
+
+            </div>
+
+            <!-- FORM -->
+            <div class="col-lg-7">
+
+                <div class="form-card" id="join-form">
+
+                    <h3 class="fw-bold mb-2">
+                        स्वयंसेवक नोंदणी
+                    </h3>
+
+                    <p class="text-muted mb-4">
+                        खालील फॉर्म भरून स्वयंसेवक व्हा आणि सामुदायिक विकासात योगदान द्या.
+                    </p>
+
+                    <form method="POST">
+                        {% csrf_token %}
+
+                        <div class="row">
+
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label">पूर्ण नाव</label>
+                                <input type="text" class="form-control" required>
+                            </div>
+
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label">दूरध्वनी क्रमांक</label>
+                                <input type="text" class="form-control" required>
+                            </div>
+
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label">ई-मेल पत्ता</label>
+                                <input type="email" class="form-control">
+                            </div>
+
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label">क्षेत्र / शहर</label>
+                                <input type="text" class="form-control">
+                            </div>
+
+                        </div>
+
+                        <!-- INTEREST -->
+                        <div class="mb-4">
+
+                            <label class="form-label fw-bold mb-3">
+                                स्वारस्याचे क्षेत्र
+                            </label>
+
+                            <div class="row">
+
+                                <div class="col-md-6">
+
+                                    <div class="form-check">
+                                        <input class="form-check-input" type="checkbox">
+                                        <label class="form-check-label">
+                                            शिक्षण उपक्रम
+                                        </label>
+                                    </div>
+
+                                    <div class="form-check">
+                                        <input class="form-check-input" type="checkbox">
+                                        <label class="form-check-label">
+                                            आरोग्य कार्यक्रम
+                                        </label>
+                                    </div>
+
+                                    <div class="form-check">
+                                        <input class="form-check-input" type="checkbox">
+                                        <label class="form-check-label">
+                                            तरुण विकास
+                                        </label>
+                                    </div>
+
+                                    <div class="form-check">
+                                        <input class="form-check-input" type="checkbox">
+                                        <label class="form-check-label">
+                                            महिला सक्षमीकरण
+                                        </label>
+                                    </div>
+
+                                </div>
+
+                                <div class="col-md-6">
+
+                                    <div class="form-check">
+                                        <input class="form-check-input" type="checkbox">
+                                        <label class="form-check-label">
+                                            शेती सहकार्य
+                                        </label>
+                                    </div>
+
+                                    <div class="form-check">
+                                        <input class="form-check-input" type="checkbox">
+                                        <label class="form-check-label">
+                                            सामाजिक कल्याण
+                                        </label>
+                                    </div>
+
+                                    <div class="form-check">
+                                        <input class="form-check-input" type="checkbox">
+                                        <label class="form-check-label">
+                                            पर्यावरणीय कार्यक्रम
+                                        </label>
+                                    </div>
+
+                                    <div class="form-check">
+                                        <input class="form-check-input" type="checkbox">
+                                        <label class="form-check-label">
+                                            पायाभूत सुविधा विकास
+                                        </label>
+                                    </div>
+
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                        <!-- MESSAGE -->
+                        <div class="mb-4">
+                            <label class="form-label">
+                                तुम्हाला स्वयंसेवक होण्याची इच्छा का आहे?
+                            </label>
+
+                            <textarea class="form-control" rows="4"></textarea>
+                        </div>
+
+                        <!-- BUTTON -->
+                        <button type="submit" class="btn submit-btn w-100">
+                            नोंदणी सबमिट करा
+                        </button>
+
+                    </form>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+</section>
+
+<!-- ================= INTRO ================= -->
+<section class="intro-section py-5">
+    <div class="container text-center">
+
+        <h2 class="fw-bold mb-3" style="color:#f37021;">
+            एकत्रितपणे आपण चांगले भविष्य उभारू शकतो
+        </h2>
+
+        <p class="lead text-muted mx-auto" style="max-width:850px;">
+            प्रत्येक स्वयंसेवक सार्वजनिक सहभाग, चांगल्या प्रशासन आणि अर्थपूर्ण सामाजिक बदलासाठी योगदान देतो.
+            तुमचा सहभाग मतदारसंघात वास्तवात फरक आणू शकतो.
+        </p>
+
+    </div>
+</section>
+
+<!-- ================= CONTACT ================= -->
+<section class="py-5">
+    <div class="container">
+
+        <div class="contact-box">
+
+            <h4 class="fw-bold mb-3">
+                अधिक माहिती हवी आहे?
+            </h4>
+
+            <p class="text-muted mb-3">
+                स्वयंसेवक सहाय्य आणि मोहिमेबाबत माहिती मिळविण्यासाठी आमच्या टीमशी थेट संपर्क साधा.
+            </p>
+
+            <a href="https://wa.me/XXXXXXXXXX" target="_blank" class="btn join-btn">
+                व्हॉट्सअॅपवर संपर्क साधा
+            </a>
+
+            <div class="mt-4 small text-muted">
+                आम्ही तुमच्या गोपनीयतेचा आदर करतो आणि तुमची माहिती सुरक्षित ठेवतो.
+            </div>
+
+        </div>
+
+    </div>
+</section>
+
+{% if alert %}
+<script>
+alert("{{ alert }}");
+</script>
+{% endif %}
+
+{% endblock %}

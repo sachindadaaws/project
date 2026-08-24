@@ -1,0 +1,1076 @@
+{% extends 'dashboard/base.html' %}
+
+{% block title %}Add Gallery Image{% endblock %}
+
+{% block page_title %}
+Gallery Management
+{% endblock %}
+
+{% block page_heading %}
+Add New Gallery Image
+{% endblock %}
+
+{% block page_subtitle %}
+Upload and organize high quality images for the official website gallery.
+{% endblock %}
+
+{% block content %}
+
+<div class="container-fluid">
+
+    <!-- ==========================
+            PAGE HEADER
+    =========================== -->
+
+    <div class="gallery-header mb-4">
+
+        <div class="row align-items-center">
+
+            <div class="col-lg-8">
+
+                <span class="header-badge">
+
+                    <i class="fas fa-images me-2"></i>
+
+                    Gallery Management
+
+                </span>
+
+                <h2 class="mt-3 mb-2">
+
+                    Upload New Gallery Image
+
+                </h2>
+
+                <p>
+
+                    Add photographs from events, meetings, public visits, development works and other activities.
+
+                </p>
+
+            </div>
+
+            <div class="col-lg-4 text-lg-end mt-4 mt-lg-0">
+
+                <a href="{% url 'gallery_list' %}"
+
+                   class="btn btn-outline-dark rounded-pill px-4">
+
+                    <i class="fas fa-arrow-left me-2"></i>
+
+                    Back to Gallery
+
+                </a>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- ==========================
+            FORM START
+    =========================== -->
+
+    <form method="POST"
+          enctype="multipart/form-data"
+          id="galleryForm">
+
+        {% csrf_token %}
+
+        <div class="row">
+
+            <!-- LEFT COLUMN -->
+
+            <div class="col-lg-8">
+
+                <!-- ======================
+                        BASIC DETAILS
+                ======================= -->
+
+                <div class="premium-card mb-4">
+
+                    <div class="card-title-area">
+
+                        <div>
+
+                            <h4>
+
+                                <i class="fas fa-pen-nib text-warning me-2"></i>
+
+                                Gallery Information
+
+                            </h4>
+
+                            <small>
+
+                                Fill the basic information of the gallery image.
+
+                            </small>
+
+                        </div>
+                    </div>
+
+                    <div class="row mt-4">
+
+                        <div class="col-md-12 mb-4">
+
+                            <label class="form-label">
+
+                                Image Title
+
+                                <span class="text-danger">*</span>
+
+                            </label>
+
+                            {{ form.title }}
+
+                        </div>
+
+                        <div class="col-md-6 mb-4">
+
+                            <label class="form-label">
+
+                                Category
+
+                            </label>
+
+                            {{ form.category }}
+
+                        </div>
+
+                        <div class="col-md-6 mb-4">
+
+                            <label class="form-label">
+
+                                Display Status
+
+                            </label>
+
+                            <select class="form-select">
+
+                                <option>Published</option>
+
+                                <option>Draft</option>
+
+                            </select>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <!-- ======================
+                        IMAGE UPLOAD
+                ======================= -->
+
+                <div class="premium-card">
+
+                    <div class="card-title-area">
+
+                        <div>
+
+                            <h4>
+
+                                <i class="fas fa-cloud-upload-alt text-warning me-2"></i>
+
+                                Upload Image
+
+                            </h4>
+
+                            <small>
+
+                                JPG, PNG or WEBP images only.
+
+                            </small>
+
+                        </div>
+
+                    </div>
+
+                    <div class="upload-area mt-4"
+                         id="uploadArea">
+
+                        <div class="upload-icon">
+
+                            <i class="fas fa-cloud-upload-alt"></i>
+
+                        </div>
+
+                        <h4>
+
+                            Drag & Drop Image Here
+
+                        </h4>
+
+                        <p>
+
+                            or click below to browse files
+
+                        </p>
+
+                        <div class="mt-3">
+
+                            {{ form.image }}
+
+                        </div>
+
+                        <small class="text-muted d-block mt-3">
+
+                            Maximum file size : 5 MB
+
+                        </small>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <!-- RIGHT COLUMN -->
+
+            <div class="col-lg-4">
+
+                <!-- ======================
+                        IMAGE PREVIEW
+                ======================= -->
+
+                <div class="premium-card mb-4">
+
+                    <div class="card-title-area">
+
+                        <h4>
+
+                            <i class="fas fa-eye text-warning me-2"></i>
+
+                            Live Preview
+
+                        </h4>
+
+                    </div>
+
+                    <div class="preview-box mt-4">
+
+                        <img id="previewImage"
+
+                             src="https://via.placeholder.com/600x400?text=Image+Preview"
+
+                             class="img-fluid rounded-4">
+
+                    </div>
+
+                </div>
+
+                <!-- ======================
+                        IMAGE INFO
+                ======================= -->
+
+                <div class="premium-card mb-4">
+
+                    <div class="card-title-area">
+
+                        <h4>
+
+                            <i class="fas fa-circle-info text-warning me-2"></i>
+
+                            Image Details
+
+                        </h4>
+
+                    </div>
+
+                    <table class="table mt-4">
+
+                        <tr>
+
+                            <td>File Name</td>
+
+                            <td id="fileName">
+
+                                -
+
+                            </td>
+
+                        </tr>
+
+                        <tr>
+
+                            <td>Size</td>
+
+                            <td id="fileSize">
+
+                                -
+
+                            </td>
+
+                        </tr>
+
+                        <tr>
+
+                            <td>Type</td>
+
+                            <td id="fileType">
+
+                                -
+
+                            </td>
+
+                        </tr>
+
+                    </table>
+
+                </div>
+
+                <!-- ======================
+                        ACTIONS
+                ======================= -->
+
+                <div class="premium-card">
+
+                    <button class="btn btn-warning w-100 py-3 mb-3"
+                            type="submit">
+
+                        <i class="fas fa-save me-2"></i>
+
+                        Save Gallery Image
+
+                    </button>
+
+                    <a href="{% url 'gallery_list' %}"
+
+                       class="btn btn-light border w-100 py-3">
+
+                        Cancel
+
+                    </a>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </form>
+
+</div>
+<style>
+
+/*====================================================
+
+        PAGE HEADER
+
+====================================================*/
+
+.gallery-header{
+
+    background:linear-gradient(135deg,#f37021,#ff9800);
+
+    border-radius:25px;
+
+    padding:40px;
+
+    color:#fff;
+
+    box-shadow:0 18px 45px rgba(243,112,33,.20);
+
+}
+
+.gallery-header h2{
+
+    font-size:34px;
+
+    font-weight:700;
+
+    margin-bottom:12px;
+
+}
+
+.gallery-header p{
+
+    font-size:15px;
+
+    opacity:.95;
+
+    margin:0;
+
+}
+
+.header-badge{
+
+    display:inline-block;
+
+    background:rgba(255,255,255,.15);
+
+    padding:8px 20px;
+
+    border-radius:50px;
+
+    font-size:14px;
+
+    font-weight:600;
+
+    backdrop-filter:blur(10px);
+
+}
+
+/*====================================================
+
+        PREMIUM CARD
+
+====================================================*/
+
+.premium-card{
+
+    background:#fff;
+
+    border-radius:24px;
+
+    padding:30px;
+
+    margin-bottom:30px;
+
+    box-shadow:0 15px 35px rgba(0,0,0,.06);
+
+    transition:.35s;
+
+    border:1px solid #f0f0f0;
+
+}
+
+.premium-card:hover{
+
+    transform:translateY(-6px);
+
+    box-shadow:0 25px 50px rgba(243,112,33,.12);
+
+}
+
+/*====================================================
+
+        CARD TITLE
+
+====================================================*/
+
+.card-title-area{
+
+    display:flex;
+
+    justify-content:space-between;
+
+    align-items:center;
+
+    border-bottom:1px solid #efefef;
+
+    padding-bottom:18px;
+
+}
+
+.card-title-area h4{
+
+    margin:0;
+
+    font-size:22px;
+
+    font-weight:700;
+
+}
+
+.card-title-area small{
+
+    color:#888;
+
+}
+
+/*====================================================
+
+        FORM
+
+====================================================*/
+
+.form-label{
+
+    font-weight:600;
+
+    margin-bottom:10px;
+
+    color:#444;
+
+}
+
+.form-control,
+
+.form-select{
+
+    height:56px;
+
+    border-radius:15px;
+
+    border:1px solid #ddd;
+
+    font-size:15px;
+
+    box-shadow:none;
+
+    transition:.30s;
+
+}
+
+textarea.form-control{
+
+    height:150px;
+
+}
+
+.form-control:focus,
+
+.form-select:focus{
+
+    border-color:#f37021;
+
+    box-shadow:0 0 0 .18rem rgba(243,112,33,.15);
+
+}
+
+/*====================================================
+
+        UPLOAD AREA
+
+====================================================*/
+
+.upload-area{
+
+    border:3px dashed #f37021;
+
+    border-radius:22px;
+
+    background:#fff9f4;
+
+    text-align:center;
+
+    padding:60px 30px;
+
+    cursor:pointer;
+
+    transition:.35s;
+
+}
+
+.upload-area:hover{
+
+    background:#fff4ea;
+
+    border-color:#ff9800;
+
+}
+
+.upload-icon{
+
+    width:90px;
+
+    height:90px;
+
+    margin:auto;
+
+    border-radius:25px;
+
+    background:linear-gradient(135deg,#f37021,#ff9800);
+
+    color:#fff;
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    font-size:38px;
+
+    margin-bottom:25px;
+
+    box-shadow:0 15px 35px rgba(243,112,33,.25);
+
+}
+
+.upload-area h4{
+
+    font-weight:700;
+
+    margin-bottom:12px;
+
+}
+
+.upload-area p{
+
+    color:#777;
+
+    margin-bottom:18px;
+
+}
+
+/*====================================================
+
+        FILE INPUT
+
+====================================================*/
+
+input[type=file]{
+
+    width:100%;
+
+    border:2px solid #eee;
+
+    border-radius:14px;
+
+    padding:14px;
+
+    background:#fff;
+
+}
+
+input[type=file]::file-selector-button{
+
+    background:#f37021;
+
+    color:#fff;
+
+    border:none;
+
+    padding:12px 22px;
+
+    border-radius:10px;
+
+    margin-right:20px;
+
+    cursor:pointer;
+
+}
+
+/*====================================================
+
+        PREVIEW
+
+====================================================*/
+
+.preview-box{
+
+    background:#f8f8f8;
+
+    border-radius:20px;
+
+    overflow:hidden;
+
+    text-align:center;
+
+}
+
+.preview-box img{
+
+    width:100%;
+
+    height:280px;
+
+    object-fit:cover;
+
+    transition:.35s;
+
+}
+
+.preview-box img:hover{
+
+    transform:scale(1.03);
+
+}
+
+/*====================================================
+
+        TABLE
+
+====================================================*/
+
+.table{
+
+    margin-bottom:0;
+
+}
+
+.table td{
+
+    padding:14px;
+
+    border-color:#eee;
+
+}
+
+.table td:first-child{
+
+    width:40%;
+
+    font-weight:600;
+
+    color:#666;
+
+}
+
+/*====================================================
+
+        BUTTONS
+
+====================================================*/
+
+.btn-warning{
+
+    background:#f37021;
+
+    border:none;
+
+    color:#fff;
+
+    font-weight:600;
+
+    border-radius:14px;
+
+    transition:.35s;
+
+}
+
+.btn-warning:hover{
+
+    background:#df5e12;
+
+    transform:translateY(-2px);
+
+}
+
+.btn-light{
+
+    border-radius:14px;
+
+    font-weight:600;
+
+}
+
+/*====================================================
+
+        BADGES
+
+====================================================*/
+
+.badge-soft{
+
+    background:#fff4ea;
+
+    color:#f37021;
+
+    padding:8px 18px;
+
+    border-radius:30px;
+
+    font-weight:600;
+
+}
+
+/*====================================================
+
+        ANIMATION
+
+====================================================*/
+
+.premium-card{
+
+    animation:fadeCard .7s ease;
+
+}
+
+@keyframes fadeCard{
+
+    from{
+
+        opacity:0;
+
+        transform:translateY(35px);
+
+    }
+
+    to{
+
+        opacity:1;
+
+        transform:translateY(0);
+
+    }
+
+}
+
+/*====================================================
+
+        MOBILE
+
+====================================================*/
+
+@media(max-width:992px){
+
+    .gallery-header{
+
+        padding:30px;
+
+        text-align:center;
+
+    }
+
+    .gallery-header h2{
+
+        font-size:28px;
+
+    }
+
+    .premium-card{
+
+        padding:22px;
+
+    }
+
+}
+
+@media(max-width:768px){
+
+    .upload-area{
+
+        padding:35px 20px;
+
+    }
+
+    .upload-icon{
+
+        width:70px;
+
+        height:70px;
+
+        font-size:28px;
+
+    }
+
+    .preview-box img{
+
+        height:220px;
+
+    }
+
+}
+
+</style>
+<script>
+
+document.addEventListener("DOMContentLoaded",function(){
+
+    const fileInput=document.querySelector('input[type="file"]');
+
+    const preview=document.getElementById("previewImage");
+
+    const uploadArea=document.getElementById("uploadArea");
+
+    const fileName=document.getElementById("fileName");
+
+    const fileSize=document.getElementById("fileSize");
+
+    const fileType=document.getElementById("fileType");
+
+    /*=========================
+            Preview Image
+    =========================*/
+
+    function previewFile(file){
+
+        if(!file){
+
+            return;
+
+        }
+
+        const allowed=[
+            "image/jpeg",
+            "image/png",
+            "image/webp"
+        ];
+
+        if(!allowed.includes(file.type)){
+
+            alert("Only JPG, PNG and WEBP images are allowed.");
+
+            fileInput.value="";
+
+            return;
+
+        }
+
+        if(file.size > 5*1024*1024){
+
+            alert("Maximum upload size is 5 MB.");
+
+            fileInput.value="";
+
+            return;
+
+        }
+
+        const reader=new FileReader();
+
+        reader.onload=function(e){
+
+            preview.src=e.target.result;
+
+        }
+
+        reader.readAsDataURL(file);
+
+        fileName.innerHTML=file.name;
+
+        fileType.innerHTML=file.type;
+
+        fileSize.innerHTML=(file.size/1024/1024).toFixed(2)+" MB";
+
+    }
+
+    /*=========================
+            File Select
+    =========================*/
+
+    if(fileInput){
+
+        fileInput.addEventListener("change",function(){
+
+            previewFile(this.files[0]);
+
+        });
+
+    }
+
+    /*=========================
+            Drag Drop
+    =========================*/
+
+    if(uploadArea){
+
+        uploadArea.addEventListener("dragover",function(e){
+
+            e.preventDefault();
+
+            uploadArea.style.background="#fff2e7";
+
+            uploadArea.style.borderColor="#ff9800";
+
+            uploadArea.style.transform="scale(1.01)";
+
+        });
+
+        uploadArea.addEventListener("dragleave",function(){
+
+            uploadArea.style.background="#fff9f4";
+
+            uploadArea.style.borderColor="#f37021";
+
+            uploadArea.style.transform="scale(1)";
+
+        });
+
+        uploadArea.addEventListener("drop",function(e){
+
+            e.preventDefault();
+
+            uploadArea.style.background="#fff9f4";
+
+            uploadArea.style.borderColor="#f37021";
+
+            uploadArea.style.transform="scale(1)";
+
+            const files=e.dataTransfer.files;
+
+            if(files.length){
+
+                fileInput.files=files;
+
+                previewFile(files[0]);
+
+            }
+
+        });
+
+    }
+
+    /*=========================
+            Card Animation
+    =========================*/
+
+    document.querySelectorAll(".premium-card").forEach(function(card,index){
+
+        card.style.opacity="0";
+
+        card.style.transform="translateY(35px)";
+
+        setTimeout(function(){
+
+            card.style.transition=".6s";
+
+            card.style.opacity="1";
+
+            card.style.transform="translateY(0)";
+
+        },index*150);
+
+    });
+
+    /*=========================
+            Auto Focus
+    =========================*/
+
+    const firstInput=document.querySelector("input[type='text']");
+
+    if(firstInput){
+
+        firstInput.focus();
+
+    }
+
+    /*=========================
+            Submit Loading
+    =========================*/
+
+    const form=document.getElementById("galleryForm");
+
+    if(form){
+
+        form.addEventListener("submit",function(){
+
+            const btn=form.querySelector("button[type='submit']");
+
+            btn.disabled=true;
+
+            btn.innerHTML=`
+                <span class="spinner-border spinner-border-sm me-2"></span>
+                Uploading Image...
+            `;
+
+        });
+
+    }
+
+    /*=========================
+            Image Hover
+    =========================*/
+
+    preview.addEventListener("mouseenter",function(){
+
+        preview.style.transform="scale(1.04)";
+
+    });
+
+    preview.addEventListener("mouseleave",function(){
+
+        preview.style.transform="scale(1)";
+
+    });
+
+});
+
+</script>
+{% endblock %}

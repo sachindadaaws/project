@@ -1,0 +1,616 @@
+{% extends 'app/base.html' %}
+{% load static %}
+
+{% block title %}Public Issues & Feedback{% endblock %}
+
+{% block content %}
+
+<style>
+:root{
+  --lotus:#f37021;
+  --dark:#1f2a33;
+  --light:#f8f9fa;
+}
+
+/* ================= HERO ================= */
+.issue-hero{
+  background:
+    linear-gradient(rgba(31,42,51,.88),rgba(31,42,51,.88)),
+    url("{% static 'images/s8.jpg' %}") center/cover;
+  color:white;
+  padding:90px 0;
+  text-align:center;
+}
+
+.issue-hero h1{
+  font-size:42px;
+  font-weight:800;
+  margin-bottom:15px;
+}
+
+.issue-hero p{
+  font-size:18px;
+  opacity:.95;
+}
+
+/* ================= LAYOUT ================= */
+.survey-wrapper{
+  display:flex;
+  gap:30px;
+  margin-top:40px;
+  align-items:flex-start;
+}
+
+/* ================= LEFT CARD ================= */
+.left-card{
+  flex:1;
+  background:#fff;
+  padding:30px;
+  border-radius:18px;
+  box-shadow:0 10px 30px rgba(0,0,0,0.08);
+  position:sticky;
+  top:20px;
+  align-self:flex-start;
+  transition:0.3s ease;
+}
+
+.left-card:hover{
+  transform:translateY(-5px);
+  box-shadow:0 15px 35px rgba(0,0,0,0.12);
+}
+
+.left-card h3{
+  color:var(--lotus);
+  font-weight:700;
+  margin-bottom:18px;
+}
+
+.left-card p{
+  color:#555;
+  line-height:1.8;
+  margin-bottom:14px;
+  font-size:15px;
+}
+
+.info-box{
+  background:#fff7f1;
+  border-left:4px solid var(--lotus);
+  padding:15px;
+  border-radius:10px;
+  margin-top:20px;
+}
+
+.info-box h6{
+  color:var(--lotus);
+  font-weight:700;
+}
+
+/* ================= RIGHT CARD ================= */
+.right-card{
+  flex:2;
+  background:#fff;
+  padding:35px;
+  border-radius:18px;
+  box-shadow:0 10px 30px rgba(0,0,0,0.08);
+  transition:0.3s ease;
+}
+
+.right-card:hover{
+  box-shadow:0 15px 40px rgba(0,0,0,0.12);
+}
+
+/* ================= HEADINGS ================= */
+.form-title{
+  color:var(--dark);
+  font-weight:800;
+  margin-bottom:5px;
+}
+
+.form-subtitle{
+  color:#666;
+  margin-bottom:30px;
+}
+
+.section-heading{
+  color:var(--lotus);
+  font-weight:700;
+  margin-top:25px;
+  margin-bottom:20px;
+  border-left:5px solid var(--lotus);
+  padding-left:12px;
+}
+
+/* ================= LABELS ================= */
+label{
+  font-weight:700;
+  margin-top:14px;
+  color:var(--dark);
+}
+
+/* ================= INPUTS ================= */
+.form-control,
+.form-select{
+  border-radius:12px;
+  padding:12px 14px;
+  border:1px solid #ddd;
+  margin-top:8px;
+  transition:0.3s ease;
+  box-shadow:none;
+}
+
+.form-control:hover,
+.form-select:hover{
+  border-color:var(--lotus);
+}
+
+.form-control:focus,
+.form-select:focus{
+  border-color:var(--lotus);
+  box-shadow:0 0 0 0.20rem rgba(243,112,33,0.18);
+}
+
+/* ================= QUESTION BLOCK ================= */
+.question-block{
+  background:#fafafa;
+  border-radius:14px;
+  padding:20px;
+  margin-top:20px;
+  border:1px solid #eee;
+  transition:0.3s ease;
+}
+
+.question-block:hover{
+  border-color:#ffd5bb;
+  background:#fffdfc;
+  transform:translateY(-2px);
+}
+
+/* ================= RADIO BUTTONS ================= */
+.form-check{
+  margin-bottom:10px;
+  padding-left:5px;
+}
+
+.form-check input[type="radio"]{
+  accent-color:var(--lotus);
+  width:18px;
+  height:18px;
+  margin-right:10px;
+  cursor:pointer;
+}
+
+.form-check label{
+  font-weight:500;
+  cursor:pointer;
+  margin:0;
+  color:#444;
+}
+
+/* ================= HR ================= */
+.custom-divider{
+  border:none;
+  height:1px;
+  background:linear-gradient(to right,transparent,#ddd,transparent);
+  margin:30px 0;
+}
+
+/* ================= BUTTON ================= */
+.submit-btn{
+  background:linear-gradient(135deg,#ff9933,#f37021);
+  border:none;
+  color:white;
+  padding:14px;
+  border-radius:12px;
+  font-weight:700;
+  font-size:16px;
+  transition:0.3s ease;
+  width:100%;
+}
+
+.submit-btn:hover{
+  transform:translateY(-2px);
+  opacity:0.95;
+  box-shadow:0 10px 20px rgba(243,112,33,0.25);
+}
+
+/* ================= RESPONSIVE ================= */
+@media(max-width:992px){
+
+  .survey-wrapper{
+    flex-direction:column;
+  }
+
+  .left-card,
+  .right-card{
+    width:100%;
+  }
+
+  .left-card{
+    position:relative;
+    top:0;
+  }
+
+}
+
+@media(max-width:768px){
+
+  .issue-hero{
+    padding:70px 0;
+  }
+
+  .issue-hero h1{
+    font-size:32px;
+  }
+
+  .right-card{
+    padding:25px;
+  }
+
+}
+</style>
+
+<!-- ================= HERO ================= -->
+<section class="issue-hero">
+  <div class="container">
+    <h1>Public Issues & Development Survey</h1>
+    <p>
+      Share your concerns, suggestions, and development priorities to help improve the constituency
+    </p>
+  </div>
+</section>
+
+<!-- ================= MAIN SECTION ================= -->
+<section class="container py-5">
+
+<div class="survey-wrapper">
+
+  <!-- ================= LEFT SIDE ================= -->
+  <div class="left-card">
+
+    <h3>📢 Why This Survey Matters</h3>
+
+    <p>
+      Your feedback helps identify real public issues affecting villages, towns, and urban areas across the constituency.
+    </p>
+
+    <p>
+      The collected responses support development planning, policy prioritization, infrastructure improvement, and public welfare initiatives.
+    </p>
+
+    <p>
+      Citizens can raise concerns regarding roads, healthcare, education, water supply, employment, agriculture, and government services.
+    </p>
+
+    <p>
+      Every response contributes toward better governance, transparency, and stronger public engagement.
+    </p>
+
+    <div class="info-box">
+      <h6>🔒 Confidential & Secure</h6>
+      <p class="mb-0">
+        Your information remains confidential and is used only for development and public service improvement purposes.
+      </p>
+    </div>
+
+  </div>
+
+  <!-- ================= RIGHT SIDE ================= -->
+  <div class="right-card">
+
+    <h2 class="form-title">📝 Public Survey Form</h2>
+    <p class="form-subtitle">
+      Fill in the details below to share issues and suggestions from your area
+    </p>
+
+    <form method="POST">
+      {% csrf_token %}
+
+      <!-- ================= PERSONAL INFO ================= -->
+      <h5 class="section-heading">👤 Personal Information</h5>
+
+      <label>Full Name *</label>
+      <input type="text" name="name" class="form-control" placeholder="Enter your full name" required>
+
+      <label>Area / Village / City *</label>
+      <input type="text" name="area" class="form-control" placeholder="Enter your area or village" required>
+
+      <label>Address *</label>
+      <textarea name="address" class="form-control" rows="3" placeholder="Enter your full address"></textarea>
+
+      <label>Phone Number *</label>
+      <input type="tel" name="phone" class="form-control" placeholder="Enter phone number" required>
+
+      <hr class="custom-divider">
+
+      <!-- ================= QUESTIONS ================= -->
+      <h5 class="section-heading">📊 Survey Questions</h5>
+
+      <!-- Q1 -->
+      <div class="question-block">
+        <label>1. What is the biggest issue in your area?</label>
+        <select name="main_issue" class="form-select">
+          <option selected disabled>Select an option</option>
+          <option>Roads & Infrastructure</option>
+          <option>Water Supply</option>
+          <option>Employment</option>
+          <option>Electricity</option>
+          <option>Healthcare</option>
+          <option>Education</option>
+          <option>Sanitation</option>
+          <option>Public Transport</option>
+          <option>Safety & Security</option>
+          <option>Agriculture Issues</option>
+          <option>Other</option>
+        </select>
+      </div>
+
+      <!-- Q2 -->
+      <div class="question-block">
+        <label>2. How severe is this issue?</label>
+
+        <div class="form-check">
+          <input type="radio" name="severity" value="Low"> Low
+        </div>
+
+        <div class="form-check">
+          <input type="radio" name="severity" value="Medium"> Medium
+        </div>
+
+        <div class="form-check">
+          <input type="radio" name="severity" value="High"> High
+        </div>
+
+        <div class="form-check">
+          <input type="radio" name="severity" value="Very Critical"> Very Critical
+        </div>
+      </div>
+
+      <!-- Q3 -->
+      <div class="question-block">
+        <label>3. Duration of this issue</label>
+
+        <div class="form-check">
+          <input type="radio" name="duration" value="Less than 1 year"> Less than 1 year
+        </div>
+
+        <div class="form-check">
+          <input type="radio" name="duration" value="1 to 3 years"> 1 to 3 years
+        </div>
+
+        <div class="form-check">
+          <input type="radio" name="duration" value="3 to 5 years"> 3 to 5 years
+        </div>
+
+        <div class="form-check">
+          <input type="radio" name="duration" value="More than 5 years"> More than 5 years
+        </div>
+      </div>
+
+      <!-- Q4 -->
+      <div class="question-block">
+        <label>4. How many people are affected?</label>
+
+        <div class="form-check">
+          <input type="radio" name="impact" value="Few"> Only few people
+        </div>
+
+        <div class="form-check">
+          <input type="radio" name="impact" value="Some households"> Some households
+        </div>
+
+        <div class="form-check">
+          <input type="radio" name="impact" value="Many households"> Many households
+        </div>
+
+        <div class="form-check">
+          <input type="radio" name="impact" value="Entire area"> Entire area
+        </div>
+      </div>
+
+      <!-- Q5 -->
+      <div class="question-block">
+        <label>5. Which area needs urgent development?</label>
+
+        <select name="priority" class="form-select">
+          <option selected disabled>Select an option</option>
+          <option>Roads & Infrastructure</option>
+          <option>Jobs & Skill Development</option>
+          <option>Water & Sanitation</option>
+          <option>Education</option>
+          <option>Healthcare</option>
+          <option>Electricity</option>
+          <option>Public Transport</option>
+          <option>Agriculture Support</option>
+          <option>Digital & Internet Access</option>
+          <option>Other</option>
+        </select>
+      </div>
+
+      <!-- Q6 -->
+      <div class="question-block">
+        <label>6. Are government schemes reaching citizens properly?</label>
+
+        <div class="form-check">
+          <input type="radio" name="scheme" value="Yes fully"> Yes fully
+        </div>
+
+        <div class="form-check">
+          <input type="radio" name="scheme" value="Partially"> Partially
+        </div>
+
+        <div class="form-check">
+          <input type="radio" name="scheme" value="No"> No
+        </div>
+
+        <div class="form-check">
+          <input type="radio" name="scheme" value="Not aware"> Not aware
+        </div>
+      </div>
+
+      <!-- Q7 -->
+      <div class="question-block">
+        <label>7. Have you reported this issue earlier?</label>
+
+        <div class="form-check">
+          <input type="radio" name="reported" value="Yes"> Yes
+        </div>
+
+        <div class="form-check">
+          <input type="radio" name="reported" value="No"> No
+        </div>
+      </div>
+
+      <!-- Q8 -->
+      <div class="question-block">
+        <label>8. Condition of roads in your area</label>
+
+        <div class="form-check">
+          <input type="radio" name="roads" value="Good"> Good
+        </div>
+
+        <div class="form-check">
+          <input type="radio" name="roads" value="Average"> Average
+        </div>
+
+        <div class="form-check">
+          <input type="radio" name="roads" value="Poor"> Poor
+        </div>
+
+        <div class="form-check">
+          <input type="radio" name="roads" value="Very Poor"> Very Poor
+        </div>
+      </div>
+
+      <!-- Q9 -->
+      <div class="question-block">
+        <label>9. Drinking water availability</label>
+
+        <div class="form-check">
+          <input type="radio" name="water" value="Daily"> Daily
+        </div>
+
+        <div class="form-check">
+          <input type="radio" name="water" value="Sometimes"> Sometimes
+        </div>
+
+        <div class="form-check">
+          <input type="radio" name="water" value="Rarely"> Rarely
+        </div>
+
+        <div class="form-check">
+          <input type="radio" name="water" value="Not available"> Not available
+        </div>
+      </div>
+
+      <!-- Q10 -->
+      <div class="question-block">
+        <label>10. Employment opportunities in your area</label>
+
+        <div class="form-check">
+          <input type="radio" name="jobs" value="Good"> Good
+        </div>
+
+        <div class="form-check">
+          <input type="radio" name="jobs" value="Average"> Average
+        </div>
+
+        <div class="form-check">
+          <input type="radio" name="jobs" value="Poor"> Poor
+        </div>
+
+        <div class="form-check">
+          <input type="radio" name="jobs" value="Very Poor"> Very Poor
+        </div>
+
+        <div class="form-check">
+          <input type="radio" name="jobs" value="No opportunities"> No opportunities
+        </div>
+      </div>
+
+      <!-- Q11 -->
+      <div class="question-block">
+        <label>11. Which government service needs most improvement?</label>
+
+        <select name="service" class="form-select">
+          <option selected disabled>Select an option</option>
+          <option>Healthcare</option>
+          <option>Education</option>
+          <option>Water Supply</option>
+          <option>Electricity</option>
+          <option>Roads</option>
+          <option>Public Transport</option>
+          <option>Ration Services</option>
+          <option>Pension Services</option>
+          <option>Digital Services</option>
+          <option>Other</option>
+        </select>
+      </div>
+
+      <!-- Q12 -->
+      <div class="question-block">
+        <label>12. Satisfaction with local governance</label>
+
+        <div class="form-check">
+          <input type="radio" name="satisfaction" value="Very satisfied"> Very satisfied
+        </div>
+
+        <div class="form-check">
+          <input type="radio" name="satisfaction" value="Satisfied"> Satisfied
+        </div>
+
+        <div class="form-check">
+          <input type="radio" name="satisfaction" value="Neutral"> Neutral
+        </div>
+
+        <div class="form-check">
+          <input type="radio" name="satisfaction" value="Unsatisfied"> Unsatisfied
+        </div>
+
+        <div class="form-check">
+          <input type="radio" name="satisfaction" value="Very unsatisfied"> Very unsatisfied
+        </div>
+      </div>
+
+      <!-- Q13 -->
+      <div class="question-block">
+        <label>13. Area type</label>
+
+        <div class="form-check">
+          <input type="radio" name="area_type" value="Rural"> Rural (Village)
+        </div>
+
+        <div class="form-check">
+          <input type="radio" name="area_type" value="Semi Urban"> Semi-Urban (Town)
+        </div>
+
+        <div class="form-check">
+          <input type="radio" name="area_type" value="Urban"> Urban (City)
+        </div>
+      </div>
+
+      <!-- Q14 -->
+      <div class="question-block">
+        <label>14. Your suggestion</label>
+
+        <textarea
+          name="suggestion"
+          rows="4"
+          class="form-control"
+          placeholder="Write your valuable suggestion here..."
+        ></textarea>
+      </div>
+
+      <div class="mt-4">
+        <button type="submit" class="submit-btn">
+          Submit Survey
+        </button>
+      </div>
+
+    </form>
+
+  </div>
+
+</div>
+</section>
+
+{% endblock %}

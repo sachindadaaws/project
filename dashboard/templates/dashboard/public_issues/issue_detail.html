@@ -1,0 +1,128 @@
+{% extends 'dashboard/base.html' %}
+
+{% block title %}Issue Details{% endblock %}
+
+{% block page_title %}
+Issue Details
+{% endblock %}
+
+{% block page_subtitle %}
+Citizen Complaint Information
+{% endblock %}
+
+{% block content %}
+
+<div class="card shadow border-0 rounded-4">
+
+    <div class="card-header bg-white">
+
+        <h4>
+
+            Complaint Information
+
+        </h4>
+
+    </div>
+
+    <div class="card-body">
+
+        <table class="table table-bordered">
+
+            <tr>
+                <th width="220">Citizen Name</th>
+                <td>{{ issue.name }}</td>
+            </tr>
+
+            <tr>
+                <th>Mobile</th>
+                <td>{{ issue.mobile }}</td>
+            </tr>
+
+            <tr>
+                <th>Email</th>
+                <td>{{ issue.email }}</td>
+            </tr>
+
+            <tr>
+                <th>Village</th>
+                <td>{{ issue.village }}</td>
+            </tr>
+
+            <tr>
+                <th>Taluka</th>
+                <td>{{ issue.taluka }}</td>
+            </tr>
+
+            <tr>
+                <th>District</th>
+                <td>{{ issue.district }}</td>
+            </tr>
+
+            <tr>
+                <th>Subject</th>
+                <td>{{ issue.subject }}</td>
+            </tr>
+
+            <tr>
+                <th>Description</th>
+                <td>{{ issue.description }}</td>
+            </tr>
+
+            <tr>
+                <th>Status</th>
+                <td>{{ issue.status }}</td>
+            </tr>
+
+            <tr>
+                <th>Priority</th>
+                <td>{{ issue.priority }}</td>
+            </tr>
+
+            <tr>
+                <th>Remarks</th>
+                <td>{{ issue.remarks }}</td>
+            </tr>
+
+            <tr>
+
+                <th>Photo</th>
+
+                <td>
+
+                    {% if issue.photo %}
+
+                        <img src="{{ issue.photo.url }}"
+                             width="250"
+                             class="img-thumbnail">
+
+                    {% else %}
+
+                        No Photo
+
+                    {% endif %}
+
+                </td>
+
+            </tr>
+
+        </table>
+
+        <a href="{% url 'issue_edit' issue.id %}"
+           class="btn btn-warning">
+
+            Edit
+
+        </a>
+
+        <a href="{% url 'issue_list' %}"
+           class="btn btn-secondary">
+
+            Back
+
+        </a>
+
+    </div>
+
+</div>
+
+{% endblock %}

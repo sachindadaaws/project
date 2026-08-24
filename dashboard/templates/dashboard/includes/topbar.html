@@ -1,0 +1,282 @@
+{% load static %}
+
+<nav class="topbar">
+
+    <!-- Left Section -->
+    <div class="topbar-left">
+
+        <button id="menuToggle" class="menu-btn">
+
+            <i class="fas fa-bars"></i>
+
+        </button>
+
+        <div class="search-box">
+
+            <i class="fas fa-search"></i>
+
+            <input
+                type="text"
+                placeholder="Search anything...">
+
+        </div>
+
+    </div>
+
+    <!-- Right Section -->
+
+    <div class="topbar-right">
+
+        <!-- Date -->
+
+        <div class="date-box">
+
+            <i class="far fa-calendar-alt"></i>
+
+            <span id="currentDate"></span>
+
+        </div>
+
+        <!-- Full Screen -->
+
+        <button class="icon-btn"
+                id="fullscreenBtn">
+
+            <i class="fas fa-expand"></i>
+
+        </button>
+
+        <!-- Dark Mode -->
+
+        <button class="icon-btn"
+                id="themeToggle">
+
+            <i class="fas fa-moon"></i>
+
+        </button>
+
+        <!-- Notifications -->
+
+        <div class="dropdown">
+
+            <button
+                class="icon-btn"
+                data-bs-toggle="dropdown">
+
+                <i class="fas fa-bell"></i>
+
+                <span class="notify-badge">
+
+                    5
+
+                </span>
+
+            </button>
+
+            <ul class="dropdown-menu dropdown-menu-end shadow">
+
+                <li class="dropdown-header">
+
+                    Notifications
+
+                </li>
+
+                <li>
+
+                    <a class="dropdown-item" href="#">
+
+                        New Public Issue Received
+
+                    </a>
+
+                </li>
+
+                <li>
+
+                    <a class="dropdown-item" href="#">
+
+                        Volunteer Registration
+
+                    </a>
+
+                </li>
+
+                <li>
+
+                    <a class="dropdown-item" href="#">
+
+                        Contact Form Submitted
+
+                    </a>
+
+                </li>
+
+            </ul>
+
+        </div>
+
+        <!-- Messages -->
+
+        <div class="dropdown">
+
+            <button
+                class="icon-btn"
+                data-bs-toggle="dropdown">
+
+                <i class="fas fa-envelope"></i>
+
+                <span class="notify-badge bg-success">
+
+                    3
+
+                </span>
+
+            </button>
+
+            <ul class="dropdown-menu dropdown-menu-end shadow">
+
+                <li class="dropdown-header">
+
+                    Messages
+
+                </li>
+
+                <li>
+
+                    <a class="dropdown-item" href="#">
+
+                        New Contact Message
+
+                    </a>
+
+                </li>
+
+                <li>
+
+                    <a class="dropdown-item" href="#">
+
+                        Citizen Feedback
+
+                    </a>
+
+                </li>
+
+            </ul>
+
+        </div>
+
+        <!-- Profile -->
+
+        <div class="dropdown">
+
+            <a
+                href="#"
+                class="profile-box"
+                data-bs-toggle="dropdown">
+
+                <img
+                    src="{% static 'images/admin.png' %}"
+                    alt="Admin">
+
+                <div>
+
+                    <h6>
+
+                        {{ request.user.username }}
+
+                    </h6>
+
+                    <small>
+
+                        Administrator
+
+                    </small>
+
+                </div>
+
+                <i class="fas fa-angle-down ms-2"></i>
+
+            </a>
+
+            <ul class="dropdown-menu dropdown-menu-end shadow">
+
+                <li>
+
+                    <a class="dropdown-item" href="#">
+
+                        <i class="fas fa-user me-2"></i>
+
+                        Profile
+
+                    </a>
+
+                </li>
+
+                <li>
+
+                    <a class="dropdown-item" href="#">
+
+                        <i class="fas fa-cog me-2"></i>
+
+                        Settings
+
+                    </a>
+
+                </li>
+
+                <li><hr class="dropdown-divider"></li>
+
+                <li>
+
+                    <a class="dropdown-item text-danger"
+                       href="{% url 'logout' %}">
+
+                        <i class="fas fa-sign-out-alt me-2"></i>
+
+                        Logout
+
+                    </a>
+
+                </li>
+
+            </ul>
+
+        </div>
+
+    </div>
+
+</nav>
+
+<script>
+
+document.getElementById("fullscreenBtn").onclick=function(){
+
+    if(!document.fullscreenElement){
+
+        document.documentElement.requestFullscreen();
+
+    }else{
+
+        document.exitFullscreen();
+
+    }
+
+};
+
+const today=new Date();
+
+document.getElementById("currentDate").innerHTML=
+
+today.toLocaleDateString("en-IN",{
+
+weekday:"short",
+
+day:"numeric",
+
+month:"short",
+
+year:"numeric"
+
+});
+
+</script>

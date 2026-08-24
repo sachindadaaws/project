@@ -1,0 +1,1640 @@
+{% extends 'app/base.html' %}
+{% load static %}
+{% load i18n %}
+
+{% block title %}
+Home | Sachin Kalyanshetti
+{% endblock %}
+
+{% block content %}
+
+<style>
+
+/* ===============================
+   HERO SECTION
+================================ */
+
+.hero-section{
+    position:relative;
+}
+
+.hero-item{
+    height:92vh;
+    background-size:cover;
+    background-position:center;
+    position:relative;
+}
+
+.hero-overlay{
+    position:absolute;
+    inset:0;
+    background:linear-gradient(rgba(0,0,0,.55),rgba(0,0,0,.65));
+}
+
+.hero-content{
+    position:relative;
+    z-index:5;
+    color:#fff;
+    height:92vh;
+    display:flex;
+    align-items:center;
+}
+
+.hero-content h1{
+    font-size:58px;
+    font-weight:800;
+    line-height:1.2;
+}
+
+.hero-content p{
+    font-size:20px;
+    margin-top:20px;
+    color:#eee;
+}
+
+.hero-btn{
+    margin-top:35px;
+}
+
+.hero-btn .btn{
+    padding:14px 34px;
+    border-radius:40px;
+    font-weight:600;
+    margin-right:15px;
+}
+
+.leader-image{
+    max-height:650px;
+    animation:float 5s infinite;
+}
+
+@keyframes float{
+
+0%{
+transform:translateY(0);
+}
+
+50%{
+transform:translateY(-12px);
+}
+
+100%{
+transform:translateY(0);
+}
+
+}
+
+/* ===============================
+ QUICK ACTION
+================================ */
+
+.quick-services{
+
+margin-top:-70px;
+position:relative;
+z-index:20;
+
+}
+
+.quick-card{
+
+background:#fff;
+padding:30px;
+text-align:center;
+border-radius:18px;
+box-shadow:0 15px 35px rgba(0,0,0,.08);
+transition:.4s;
+height:100%;
+
+}
+
+.quick-card:hover{
+
+transform:translateY(-10px);
+
+}
+
+.quick-card i{
+
+width:75px;
+height:75px;
+background:#f37021;
+color:#fff;
+border-radius:50%;
+display:flex;
+align-items:center;
+justify-content:center;
+font-size:30px;
+margin:auto;
+margin-bottom:20px;
+
+}
+
+.quick-card h5{
+
+font-weight:700;
+
+}
+
+.quick-card p{
+
+color:#666;
+font-size:15px;
+
+}
+
+/* ===============================
+SECTION TITLE
+================================ */
+
+.section-title{
+
+text-align:center;
+margin-bottom:60px;
+
+}
+
+.section-title span{
+
+color:#f37021;
+font-weight:700;
+text-transform:uppercase;
+letter-spacing:2px;
+
+}
+
+.section-title h2{
+
+font-size:42px;
+font-weight:800;
+margin-top:10px;
+
+}
+
+/* Responsive */
+
+@media(max-width:992px){
+
+.hero-content{
+
+text-align:center;
+height:auto;
+padding:120px 0;
+
+}
+
+.hero-content h1{
+
+font-size:42px;
+
+}
+
+.leader-image{
+
+margin-top:40px;
+max-height:420px;
+
+}
+
+.hero-item{
+
+height:auto;
+
+}
+
+}
+
+</style>
+
+<!-- ===================================== -->
+<!-- HERO SLIDER -->
+<!-- ===================================== -->
+
+<div id="heroSlider"
+class="carousel slide carousel-fade"
+data-bs-ride="carousel">
+
+<div class="carousel-inner">
+
+<div class="carousel-item active">
+
+<div class="hero-item"
+style="background-image:url('{% static "images/banner1.jpg" %}');">
+
+<div class="hero-overlay"></div>
+
+<div class="container hero-content">
+
+<div class="row align-items-center w-100">
+
+<div class="col-lg-7">
+
+<span class="badge bg-warning text-dark px-3 py-2">
+
+Official Website
+
+</span>
+
+<h1 class="mt-4">
+
+{% trans "Committed To Development, Dedicated To The People" %}
+
+</h1>
+
+<p>
+
+{% trans "Working together for a stronger Akkalkot through transparency, progress, public participation and inclusive growth." %}
+
+</p>
+
+<div class="hero-btn">
+
+<a href="{% url 'about' %}"
+class="btn btn-warning btn-lg">
+
+{% trans "Know More" %}
+
+</a>
+
+<a href="{% url 'join' %}"
+class="btn btn-outline-light btn-lg">
+
+{% trans "Join Campaign" %}
+
+</a>
+
+</div>
+
+</div>
+
+<div class="col-lg-5 text-center">
+
+<img src="{% static 'images/sachin.png' %}"
+class="img-fluid leader-image">
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+<div class="carousel-item">
+
+<div class="hero-item"
+style="background-image:url('{% static "images/banner2.jpg" %}');">
+
+<div class="hero-overlay"></div>
+
+<div class="container hero-content text-center">
+
+<div class="w-100">
+
+<h1>
+
+Development For Every Citizen
+
+</h1>
+
+<p>
+
+Roads • Education • Healthcare • Agriculture • Employment
+
+</p>
+
+<a href="#projects"
+class="btn btn-warning btn-lg">
+
+View Development Projects
+
+</a>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+<div class="carousel-item">
+
+<div class="hero-item"
+style="background-image:url('{% static "images/banner3.jpg" %}');">
+
+<div class="hero-overlay"></div>
+
+<div class="container hero-content text-center">
+
+<div class="w-100">
+
+<h1>
+
+Citizen First, Always
+
+</h1>
+
+<p>
+
+Transparency • Accountability • Sustainable Development
+
+</p>
+
+<a href="{% url 'contact' %}"
+class="btn btn-warning btn-lg">
+
+Contact Office
+
+</a>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+<button class="carousel-control-prev"
+data-bs-target="#heroSlider"
+data-bs-slide="prev">
+
+<span class="carousel-control-prev-icon"></span>
+
+</button>
+
+<button class="carousel-control-next"
+data-bs-target="#heroSlider"
+data-bs-slide="next">
+
+<span class="carousel-control-next-icon"></span>
+
+</button>
+
+</div>
+
+<!-- ===================================== -->
+<!-- QUICK SERVICES -->
+<!-- ===================================== -->
+
+<section class="quick-services">
+
+<div class="container">
+
+<div class="row g-4">
+
+<div class="col-lg-3 col-md-6">
+
+<div class="quick-card">
+
+<i class="fas fa-file-signature"></i>
+
+<h5>Public Grievance</h5>
+
+<p>
+
+Register complaints and track status.
+
+</p>
+
+<a href="{% url 'public_issues' %}"
+class="btn btn-warning">
+
+Apply
+
+</a>
+
+</div>
+
+</div>
+
+<div class="col-lg-3 col-md-6">
+
+<div class="quick-card">
+
+<i class="fas fa-landmark"></i>
+
+<h5>Government Schemes</h5>
+
+<p>
+
+Explore State & Central schemes.
+
+</p>
+
+<a href="#schemes"
+class="btn btn-warning">
+
+View
+
+</a>
+
+</div>
+
+</div>
+
+<div class="col-lg-3 col-md-6">
+
+<div class="quick-card">
+
+<i class="fas fa-road"></i>
+
+<h5>Development Projects</h5>
+
+<p>
+
+View ongoing development works.
+
+</p>
+
+<a href="#projects"
+class="btn btn-warning">
+
+Projects
+
+</a>
+
+</div>
+
+</div>
+
+<div class="col-lg-3 col-md-6">
+
+<div class="quick-card">
+
+<i class="fas fa-phone-alt"></i>
+
+<h5>Contact Office</h5>
+
+<p>
+
+Reach our office for assistance.
+
+</p>
+
+<a href="{% url 'contact' %}"
+class="btn btn-warning">
+
+Contact
+
+</a>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+<!-- ================================================= -->
+<!-- MESSAGE FROM THE LEADER -->
+<!-- ================================================= -->
+
+<section class="py-5 bg-white">
+
+    <div class="container">
+
+        <div class="row align-items-center">
+
+            <div class="col-lg-5 mb-4">
+
+                <img src="{% static 'images/sachin.jpg' %}"
+                     class="img-fluid rounded-4 shadow-lg">
+
+            </div>
+
+            <div class="col-lg-7">
+
+                <span class="text-warning fw-bold text-uppercase">
+                    Message From The Leader
+                </span>
+
+                <h2 class="fw-bold display-5 mt-2">
+
+                    Working Together For A Better Akkalkot
+
+                </h2>
+
+                <p class="text-muted mt-4">
+
+                    Our mission is to create a modern, inclusive and
+                    developed constituency where every citizen receives
+                    quality education, healthcare, employment opportunities,
+                    better infrastructure and transparent governance.
+
+                </p>
+
+                <p class="text-muted">
+
+                    Every development project is planned with people first.
+                    Together we can build villages, improve roads,
+                    strengthen agriculture and create opportunities
+                    for our youth.
+
+                </p>
+
+                <div class="row mt-4">
+
+                    <div class="col-md-6">
+
+                        <ul class="list-unstyled">
+
+                            <li class="mb-3">
+
+                                <i class="fas fa-check-circle text-success me-2"></i>
+
+                                Transparent Governance
+
+                            </li>
+
+                            <li class="mb-3">
+
+                                <i class="fas fa-check-circle text-success me-2"></i>
+
+                                Citizen First Approach
+
+                            </li>
+
+                            <li class="mb-3">
+
+                                <i class="fas fa-check-circle text-success me-2"></i>
+
+                                Sustainable Development
+
+                            </li>
+
+                        </ul>
+
+                    </div>
+
+                    <div class="col-md-6">
+
+                        <ul class="list-unstyled">
+
+                            <li class="mb-3">
+
+                                <i class="fas fa-check-circle text-success me-2"></i>
+
+                                Youth Empowerment
+
+                            </li>
+
+                            <li class="mb-3">
+
+                                <i class="fas fa-check-circle text-success me-2"></i>
+
+                                Women Welfare
+
+                            </li>
+
+                            <li class="mb-3">
+
+                                <i class="fas fa-check-circle text-success me-2"></i>
+
+                                Farmer Development
+
+                            </li>
+
+                        </ul>
+
+                    </div>
+
+                </div>
+
+                <a href="{% url 'about' %}"
+
+                   class="btn btn-warning btn-lg mt-3">
+
+                    Read Full Biography
+
+                </a>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- ================================================= -->
+<!-- VISION & MISSION -->
+<!-- ================================================= -->
+
+<section class="py-5 bg-light">
+
+<div class="container">
+
+<div class="section-title">
+
+<span>Vision & Mission</span>
+
+<h2>Serving People With Dedication</h2>
+
+</div>
+
+<div class="row g-4">
+
+<div class="col-lg-4">
+
+<div class="card border-0 shadow h-100 p-4">
+
+<div class="text-center">
+
+<i class="fas fa-eye fa-3x text-warning mb-4"></i>
+
+<h4>Vision</h4>
+
+<p>
+
+To build a prosperous, educated,
+healthy and digitally empowered
+constituency.
+
+</p>
+
+</div>
+
+</div>
+
+</div>
+
+<div class="col-lg-4">
+
+<div class="card border-0 shadow h-100 p-4">
+
+<div class="text-center">
+
+<i class="fas fa-bullseye fa-3x text-success mb-4"></i>
+
+<h4>Mission</h4>
+
+<p>
+
+Deliver transparent administration,
+quality infrastructure and better
+public services.
+
+</p>
+
+</div>
+
+</div>
+
+</div>
+
+<div class="col-lg-4">
+
+<div class="card border-0 shadow h-100 p-4">
+
+<div class="text-center">
+
+<i class="fas fa-handshake fa-3x text-primary mb-4"></i>
+
+<h4>Commitment</h4>
+
+<p>
+
+Listening to every citizen and
+working together for long-term
+development.
+
+</p>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- ================================================= -->
+<!-- DEVELOPMENT DASHBOARD -->
+<!-- ================================================= -->
+
+<section class="py-5 text-white"
+style="background:#1f2a33;">
+
+<div class="container">
+
+<div class="row text-center">
+
+<div class="col-lg-3 col-md-6 mb-4">
+
+<h2 class="display-4 fw-bold text-warning">
+
+250+
+
+</h2>
+
+<p>Development Projects</p>
+
+</div>
+
+<div class="col-lg-3 col-md-6 mb-4">
+
+<h2 class="display-4 fw-bold text-warning">
+
+5,000+
+
+</h2>
+
+<p>Citizens Helped</p>
+
+</div>
+
+<div class="col-lg-3 col-md-6 mb-4">
+
+<h2 class="display-4 fw-bold text-warning">
+
+120+
+
+</h2>
+
+<p>Public Meetings</p>
+
+</div>
+
+<div class="col-lg-3 col-md-6">
+
+<h2 class="display-4 fw-bold text-warning">
+
+50+
+
+</h2>
+
+<p>Government Schemes</p>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+<!-- =============================================== -->
+<!-- DEVELOPMENT PROJECTS -->
+<!-- =============================================== -->
+
+<section id="projects" class="py-5">
+
+<div class="container">
+
+<div class="section-title">
+
+<span>Development Projects</span>
+
+<h2>Building A Better Akkalkot</h2>
+
+<p class="text-muted">
+
+Major development works undertaken for the constituency.
+
+</p>
+
+</div>
+
+<div class="row g-4">
+
+<!-- Project -->
+
+<div class="col-lg-4">
+
+<div class="card border-0 shadow-lg h-100">
+
+<img src="{% static 'images/project1.jpg' %}"
+class="card-img-top">
+
+<div class="card-body">
+
+<span class="badge bg-success mb-2">
+
+Completed
+
+</span>
+
+<h4>Road Development</h4>
+
+<p>
+
+Construction and widening of major
+roads connecting villages.
+
+</p>
+
+<div class="progress mb-3">
+
+<div class="progress-bar bg-success"
+style="width:100%">
+
+100%
+
+</div>
+
+</div>
+
+<a href="#"
+
+class="btn btn-warning">
+
+View Details
+
+</a>
+
+</div>
+
+</div>
+
+</div>
+
+<!-- Project -->
+
+<div class="col-lg-4">
+
+<div class="card border-0 shadow-lg h-100">
+
+<img src="{% static 'images/project2.jpg' %}"
+class="card-img-top">
+
+<div class="card-body">
+
+<span class="badge bg-primary mb-2">
+
+Ongoing
+
+</span>
+
+<h4>Water Supply Scheme</h4>
+
+<p>
+
+Providing clean drinking water
+to rural households.
+
+</p>
+
+<div class="progress mb-3">
+
+<div class="progress-bar bg-primary"
+style="width:75%">
+
+75%
+
+</div>
+
+</div>
+
+<a href="#"
+
+class="btn btn-warning">
+
+View Details
+
+</a>
+
+</div>
+
+</div>
+
+</div>
+
+<!-- Project -->
+
+<div class="col-lg-4">
+
+<div class="card border-0 shadow-lg h-100">
+
+<img src="{% static 'images/project3.jpg' %}"
+class="card-img-top">
+
+<div class="card-body">
+
+<span class="badge bg-warning text-dark mb-2">
+
+Upcoming
+
+</span>
+
+<h4>Healthcare Centre</h4>
+
+<p>
+
+Modern healthcare facilities
+for every citizen.
+
+</p>
+
+<div class="progress mb-3">
+
+<div class="progress-bar bg-warning"
+style="width:20%">
+
+20%
+
+</div>
+
+</div>
+
+<a href="#"
+
+class="btn btn-warning">
+
+View Details
+
+</a>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- =============================================== -->
+<!-- GOVERNMENT SCHEMES -->
+<!-- =============================================== -->
+
+<section id="schemes"
+class="py-5 bg-light">
+
+<div class="container">
+
+<div class="section-title">
+
+<span>Government Schemes</span>
+
+<h2>Public Welfare Programs</h2>
+
+</div>
+
+<div class="row g-4">
+
+<div class="col-lg-3 col-md-6">
+
+<div class="card border-0 shadow h-100 text-center p-4">
+
+<i class="fas fa-home fa-3x text-warning mb-3"></i>
+
+<h5>PM Awas Yojana</h5>
+
+<p>
+
+Affordable housing for all.
+
+</p>
+
+<a href="#"
+
+class="btn btn-outline-warning">
+
+Learn More
+
+</a>
+
+</div>
+
+</div>
+
+<div class="col-lg-3 col-md-6">
+
+<div class="card border-0 shadow h-100 text-center p-4">
+
+<i class="fas fa-seedling fa-3x text-success mb-3"></i>
+
+<h5>PM Kisan</h5>
+
+<p>
+
+Financial support for farmers.
+
+</p>
+
+<a href="#"
+
+class="btn btn-outline-success">
+
+Learn More
+
+</a>
+
+</div>
+
+</div>
+
+<div class="col-lg-3 col-md-6">
+
+<div class="card border-0 shadow h-100 text-center p-4">
+
+<i class="fas fa-user-graduate fa-3x text-primary mb-3"></i>
+
+<h5>Scholarship</h5>
+
+<p>
+
+Education assistance for students.
+
+</p>
+
+<a href="#"
+
+class="btn btn-outline-primary">
+
+Learn More
+
+</a>
+
+</div>
+
+</div>
+
+<div class="col-lg-3 col-md-6">
+
+<div class="card border-0 shadow h-100 text-center p-4">
+
+<i class="fas fa-heart fa-3x text-danger mb-3"></i>
+
+<h5>Health Scheme</h5>
+
+<p>
+
+Medical assistance programs.
+
+</p>
+
+<a href="#"
+
+class="btn btn-outline-danger">
+
+Learn More
+
+</a>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- =============================================== -->
+<!-- LATEST NEWS -->
+<!-- =============================================== -->
+
+<section class="py-5">
+
+<div class="container">
+
+<div class="section-title">
+
+<span>Latest News</span>
+
+<h2>News & Updates</h2>
+
+</div>
+
+<div class="row g-4">
+
+<div class="col-lg-4">
+
+<div class="card border-0 shadow-lg">
+
+<img src="{% static 'images/news1.jpg' %}"
+class="card-img-top">
+
+<div class="card-body">
+
+<small class="text-warning">
+
+12 June 2026
+
+</small>
+
+<h5 class="mt-2">
+
+New Road Inauguration
+
+</h5>
+
+<p>
+
+Road inaugurated to improve
+village connectivity.
+
+</p>
+
+<a href="#"
+
+class="btn btn-warning">
+
+Read More
+
+</a>
+
+</div>
+
+</div>
+
+</div>
+
+<div class="col-lg-4">
+
+<div class="card border-0 shadow-lg">
+
+<img src="{% static 'images/news2.jpg' %}"
+class="card-img-top">
+
+<div class="card-body">
+
+<small class="text-warning">
+
+18 June 2026
+
+</small>
+
+<h5 class="mt-2">
+
+Health Camp
+
+</h5>
+
+<p>
+
+Free health camp organized
+for senior citizens.
+
+</p>
+
+<a href="#"
+
+class="btn btn-warning">
+
+Read More
+
+</a>
+
+</div>
+
+</div>
+
+</div>
+
+<div class="col-lg-4">
+
+<div class="card border-0 shadow-lg">
+
+<img src="{% static 'images/news3.jpg' %}"
+class="card-img-top">
+
+<div class="card-body">
+
+<small class="text-warning">
+
+22 June 2026
+
+</small>
+
+<h5 class="mt-2">
+
+School Development
+
+</h5>
+
+<p>
+
+New classrooms and digital
+education facilities inaugurated.
+
+</p>
+
+<a href="#"
+
+class="btn btn-warning">
+
+Read More
+
+</a>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+<!-- =============================================== -->
+<!-- PHOTO GALLERY -->
+<!-- =============================================== -->
+
+<section class="py-5 bg-light" id="gallery">
+
+<div class="container">
+
+<div class="section-title">
+
+<span>Gallery</span>
+
+<h2>Development In Pictures</h2>
+
+<p class="text-muted">
+
+Moments from public meetings, inaugurations and social activities.
+
+</p>
+
+</div>
+
+<div class="row g-4">
+
+<div class="col-lg-3 col-md-6">
+
+<img src="{% static 'images/gallery1.jpg' %}"
+class="img-fluid rounded shadow gallery-img">
+
+</div>
+
+<div class="col-lg-3 col-md-6">
+
+<img src="{% static 'images/gallery2.jpg' %}"
+class="img-fluid rounded shadow gallery-img">
+
+</div>
+
+<div class="col-lg-3 col-md-6">
+
+<img src="{% static 'images/gallery3.jpg' %}"
+class="img-fluid rounded shadow gallery-img">
+
+</div>
+
+<div class="col-lg-3 col-md-6">
+
+<img src="{% static 'images/gallery4.jpg' %}"
+class="img-fluid rounded shadow gallery-img">
+
+</div>
+
+</div>
+
+<div class="text-center mt-5">
+
+<a href="{% url 'stock' %}"
+class="btn btn-warning btn-lg">
+
+View Complete Gallery
+
+</a>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- =============================================== -->
+<!-- VIDEO SECTION -->
+<!-- =============================================== -->
+
+<section class="py-5">
+
+<div class="container">
+
+<div class="section-title">
+
+<span>Videos</span>
+
+<h2>Latest Speeches & Development Updates</h2>
+
+</div>
+
+<div class="row g-4">
+
+<div class="col-lg-4">
+
+<div class="ratio ratio-16x9">
+
+<iframe
+src="https://www.youtube.com/embed/dQw4w9WgXcQ"
+allowfullscreen>
+
+</iframe>
+
+</div>
+
+</div>
+
+<div class="col-lg-4">
+
+<div class="ratio ratio-16x9">
+
+<iframe
+src="https://www.youtube.com/embed/dQw4w9WgXcQ"
+allowfullscreen>
+
+</iframe>
+
+</div>
+
+</div>
+
+<div class="col-lg-4">
+
+<div class="ratio ratio-16x9">
+
+<iframe
+src="https://www.youtube.com/embed/dQw4w9WgXcQ"
+allowfullscreen>
+
+</iframe>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- =============================================== -->
+<!-- UPCOMING EVENTS -->
+<!-- =============================================== -->
+
+<section class="py-5 bg-dark text-white">
+
+<div class="container">
+
+<div class="section-title text-white">
+
+<span class="text-warning">
+
+Upcoming Events
+
+</span>
+
+<h2 class="text-white">
+
+Meetings & Public Programs
+
+</h2>
+
+</div>
+
+<div class="row">
+
+<div class="col-lg-4">
+
+<div class="card border-0 shadow">
+
+<div class="card-body">
+
+<h4>Village Visit</h4>
+
+<p>
+
+25 July 2026
+
+</p>
+
+<p>
+
+Interaction with citizens regarding development.
+
+</p>
+
+</div>
+
+</div>
+
+</div>
+
+<div class="col-lg-4">
+
+<div class="card border-0 shadow">
+
+<div class="card-body">
+
+<h4>Health Camp</h4>
+
+<p>
+
+02 August 2026
+
+</p>
+
+<p>
+
+Free medical camp for senior citizens.
+
+</p>
+
+</div>
+
+</div>
+
+</div>
+
+<div class="col-lg-4">
+
+<div class="card border-0 shadow">
+
+<div class="card-body">
+
+<h4>Youth Meeting</h4>
+
+<p>
+
+10 August 2026
+
+</p>
+
+<p>
+
+Skill development and employment awareness.
+
+</p>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- =============================================== -->
+<!-- TESTIMONIALS -->
+<!-- =============================================== -->
+
+<section class="py-5">
+
+<div class="container">
+
+<div class="section-title">
+
+<span>Testimonials</span>
+
+<h2>Citizen Voices</h2>
+
+</div>
+
+<div class="row g-4">
+
+<div class="col-lg-4">
+
+<div class="card border-0 shadow h-100 p-4">
+
+<p>
+
+"The road work completed in our village has made daily travel much easier."
+
+</p>
+
+<h6 class="mt-3 text-warning">
+
+Resident - Akkalkot
+
+</h6>
+
+</div>
+
+</div>
+
+<div class="col-lg-4">
+
+<div class="card border-0 shadow h-100 p-4">
+
+<p>
+
+"We received timely support for our community development initiative."
+
+</p>
+
+<h6 class="mt-3 text-warning">
+
+Community Volunteer
+
+</h6>
+
+</div>
+
+</div>
+
+<div class="col-lg-4">
+
+<div class="card border-0 shadow h-100 p-4">
+
+<p>
+
+"The public meeting provided a good opportunity to raise local concerns."
+
+</p>
+
+<h6 class="mt-3 text-warning">
+
+Citizen
+
+</h6>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- =============================================== -->
+<!-- CALL TO ACTION -->
+<!-- =============================================== -->
+
+<section class="py-5 text-center text-white"
+style="background:#f37021;">
+
+<div class="container">
+
+<h2 class="display-5 fw-bold">
+
+Together We Can Build A Better Akkalkot
+
+</h2>
+
+<p class="lead mt-3">
+
+Join hands in creating a transparent, developed and prosperous constituency.
+
+</p>
+
+<div class="mt-4">
+
+<a href="{% url 'join' %}"
+class="btn btn-light btn-lg me-3">
+
+Join Campaign
+
+</a>
+
+<a href="{% url 'contact' %}"
+class="btn btn-outline-light btn-lg">
+
+Contact Office
+
+</a>
+
+</div>
+
+</div>
+
+</section>
+
+<style>
+
+.gallery-img{
+
+transition:.4s;
+
+cursor:pointer;
+
+}
+
+.gallery-img:hover{
+
+transform:scale(1.05);
+
+box-shadow:0 20px 40px rgba(0,0,0,.25);
+
+}
+
+</style>
+
+{% endblock %}

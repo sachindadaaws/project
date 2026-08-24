@@ -1,0 +1,1079 @@
+{% extends 'dashboard/base.html' %}
+
+{% block title %}Gallery Management{% endblock %}
+
+{% block page_title %}
+Gallery Management
+{% endblock %}
+
+{% block page_heading %}
+Gallery Management
+{% endblock %}
+
+{% block page_subtitle %}
+Manage all gallery images, albums and media assets.
+{% endblock %}
+
+{% block content %}
+
+<div class="container-fluid">
+
+    <!-- ================================= -->
+    <!-- PAGE HEADER -->
+    <!-- ================================= -->
+
+    <div class="gallery-header mb-4">
+
+        <div class="row align-items-center">
+
+            <div class="col-lg-8">
+
+                <h2 class="fw-bold mb-2">
+                    <i class="fas fa-images text-warning me-2"></i>
+                    Gallery Management
+                </h2>
+
+                <p class="text-muted mb-0">
+                    Upload, organize and manage website gallery images.
+                </p>
+
+            </div>
+
+            <div class="col-lg-4 text-lg-end mt-3 mt-lg-0">
+
+                <a href="{% url 'gallery_add' %}"
+                   class="btn btn-warning btn-lg shadow">
+
+                    <i class="fas fa-cloud-upload-alt me-2"></i>
+
+                    Upload Images
+
+                </a>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- ================================= -->
+    <!-- STATISTICS -->
+    <!-- ================================= -->
+
+    <div class="row g-4 mb-4">
+
+        <div class="col-xl-2 col-md-4">
+
+            <div class="stats-card">
+
+                <div class="stats-icon bg-primary">
+
+                    <i class="fas fa-image"></i>
+
+                </div>
+
+                <div>
+
+                    <h3>{{ galleries.count }}</h3>
+
+                    <span>Total Images</span>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="col-xl-2 col-md-4">
+
+            <div class="stats-card">
+
+                <div class="stats-icon bg-success">
+
+                    <i class="fas fa-folder-open"></i>
+
+                </div>
+
+                <div>
+
+                    <h3>12</h3>
+
+                    <span>Albums</span>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="col-xl-2 col-md-4">
+
+            <div class="stats-card">
+
+                <div class="stats-icon bg-warning">
+
+                    <i class="fas fa-layer-group"></i>
+
+                </div>
+
+                <div>
+
+                    <h3>8</h3>
+
+                    <span>Categories</span>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="col-xl-2 col-md-4">
+
+            <div class="stats-card">
+
+                <div class="stats-icon bg-danger">
+
+                    <i class="fas fa-star"></i>
+
+                </div>
+
+                <div>
+
+                    <h3>24</h3>
+
+                    <span>Featured</span>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="col-xl-2 col-md-4">
+
+            <div class="stats-card">
+
+                <div class="stats-icon bg-info">
+
+                    <i class="fas fa-eye"></i>
+
+                </div>
+
+                <div>
+
+                    <h3>15.2K</h3>
+
+                    <span>Total Views</span>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="col-xl-2 col-md-4">
+
+            <div class="stats-card">
+
+                <div class="stats-icon bg-dark">
+
+                    <i class="fas fa-database"></i>
+
+                </div>
+
+                <div>
+
+                    <h3>3.4GB</h3>
+
+                    <span>Storage</span>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+
+    <!-- ================================= -->
+    <!-- TOOLBAR -->
+    <!-- ================================= -->
+
+    <div class="card border-0 shadow rounded-4 mb-4">
+
+        <div class="card-body">
+
+            <div class="row g-3 align-items-center">
+
+                <div class="col-lg-4">
+
+                    <div class="input-group">
+
+                        <span class="input-group-text bg-white">
+
+                            <i class="fas fa-search"></i>
+
+                        </span>
+
+                        <input
+                            type="text"
+                            class="form-control"
+                            placeholder="Search gallery...">
+
+                    </div>
+
+                </div>
+
+                <div class="col-lg-2">
+
+                    <select class="form-select">
+
+                        <option>All Categories</option>
+
+                        <option>Political</option>
+
+                        <option>Events</option>
+
+                        <option>Development</option>
+
+                        <option>Public Meeting</option>
+
+                    </select>
+
+                </div>
+
+                <div class="col-lg-2">
+
+                    <select class="form-select">
+
+                        <option>Status</option>
+
+                        <option>Published</option>
+
+                        <option>Draft</option>
+
+                        <option>Hidden</option>
+
+                    </select>
+
+                </div>
+
+                <div class="col-lg-2">
+
+                    <select class="form-select">
+
+                        <option>Sort By</option>
+
+                        <option>Newest</option>
+
+                        <option>Oldest</option>
+
+                        <option>Most Viewed</option>
+
+                    </select>
+
+                </div>
+
+                <div class="col-lg-2 text-end">
+
+                    <button class="btn btn-outline-secondary">
+
+                        <i class="fas fa-sync"></i>
+
+                    </button>
+
+                    <button class="btn btn-outline-success">
+
+                        <i class="fas fa-file-excel"></i>
+
+                    </button>
+
+                    <button class="btn btn-outline-primary">
+
+                        <i class="fas fa-th-large"></i>
+
+                    </button>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+<style>
+    .gallery-table th{
+    background:#f8f9fc;
+    font-weight:700;
+    color:#555;
+    border:none;
+    padding:18px;
+}
+
+.gallery-table td{
+    padding:18px;
+    vertical-align:middle;
+}
+
+.gallery-table tbody tr{
+    transition:.35s;
+}
+
+.gallery-table tbody tr:hover{
+    background:#fff9f3;
+}
+
+.gallery-thumb{
+    width:110px;
+    height:75px;
+    object-fit:cover;
+    border-radius:12px;
+    box-shadow:0 8px 18px rgba(0,0,0,.12);
+    transition:.35s;
+}
+
+.gallery-thumb:hover{
+    transform:scale(1.08);
+}
+
+.btn-action{
+    width:42px;
+    height:42px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    border-radius:12px;
+}
+
+.btn-action:hover{
+    transform:translateY(-3px);
+}
+
+.pagination .page-link{
+    border:none;
+    border-radius:10px;
+    margin:0 4px;
+    color:#444;
+}
+
+.pagination .active .page-link{
+    background:#f37021;
+}
+
+.badge{
+    font-size:13px;
+    padding:8px 12px;
+    border-radius:30px;
+}
+</style>
+<!-- ================================= -->
+<!-- GALLERY TABLE -->
+<!-- ================================= -->
+
+<div class="card border-0 shadow-lg rounded-4 overflow-hidden">
+
+    <div class="card-header bg-white py-3 px-4">
+
+        <div class="d-flex justify-content-between align-items-center flex-wrap">
+
+            <div>
+
+                <h5 class="fw-bold mb-1">
+                    <i class="fas fa-photo-video text-warning me-2"></i>
+                    Gallery Images
+                </h5>
+
+                <small class="text-muted">
+                    Showing {{ galleries|length }} Images
+                </small>
+
+            </div>
+
+            <div>
+
+                <button class="btn btn-light border me-2">
+                    <i class="fas fa-trash text-danger me-2"></i>
+                    Delete Selected
+                </button>
+
+                <button class="btn btn-success">
+                    <i class="fas fa-download me-2"></i>
+                    Export
+                </button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <div class="table-responsive">
+
+        <table class="table table-hover align-middle gallery-table mb-0">
+
+            <thead>
+
+                <tr>
+
+                    <th width="40">
+                        <input type="checkbox" id="checkAll">
+                    </th>
+
+                    <th width="120">Preview</th>
+
+                    <th>Title</th>
+
+                    <th>Category</th>
+
+                    <th>Date</th>
+
+                    <th>Status</th>
+
+                    <th width="220">Actions</th>
+
+                </tr>
+
+            </thead>
+
+            <tbody>
+
+            {% for gallery in galleries %}
+
+                <tr>
+
+                    <td>
+
+                        <input
+                            type="checkbox"
+                            class="gallery-check">
+
+                    </td>
+
+                    <td>
+
+                        {% if gallery.image %}
+
+                        <img
+                            src="{{ gallery.image.url }}"
+                            class="gallery-thumb">
+
+                        {% else %}
+
+                        <div class="gallery-thumb d-flex align-items-center justify-content-center">
+
+                            <i class="fas fa-image text-muted"></i>
+
+                        </div>
+
+                        {% endif %}
+
+                    </td>
+
+                    <td>
+
+                        <h6 class="mb-1 fw-semibold">
+
+                            {{ gallery.title }}
+
+                        </h6>
+
+                        <small class="text-muted">
+
+                            Gallery ID :
+                            #{{ gallery.id }}
+
+                        </small>
+
+                    </td>
+
+                    <td>
+
+                        <span class="badge bg-primary">
+
+                            {{ gallery.category }}
+
+                        </span>
+
+                    </td>
+
+                    <td>
+
+                        {{ gallery.created_at|date:"d M Y" }}
+
+                    </td>
+
+                    <td>
+
+                        <span class="badge bg-success">
+
+                            Published
+
+                        </span>
+
+                    </td>
+
+                    <td>
+
+                        <div class="d-flex gap-2">
+
+                            <a
+                               href="{{ gallery.image.url }}"
+                               target="_blank"
+                               class="btn btn-light btn-action">
+
+                                <i class="fas fa-eye"></i>
+
+                            </a>
+
+                            <a
+                               href="{% url 'gallery_edit' gallery.id %}"
+                               class="btn btn-warning btn-action">
+
+                                <i class="fas fa-edit"></i>
+
+                            </a>
+
+                            <button
+                                class="btn btn-info btn-action">
+
+                                <i class="fas fa-copy"></i>
+
+                            </button>
+
+                            <a
+                               href="{% url 'gallery_delete' gallery.id %}"
+                               class="btn btn-danger btn-action">
+
+                                <i class="fas fa-trash"></i>
+
+                            </a>
+
+                        </div>
+
+                    </td>
+
+                </tr>
+
+            {% empty %}
+
+                <tr>
+
+                    <td colspan="7">
+
+                        <div class="text-center py-5">
+
+                            <i class="fas fa-images fa-4x text-secondary mb-4"></i>
+
+                            <h4 class="fw-bold">
+
+                                No Gallery Images Found
+
+                            </h4>
+
+                            <p class="text-muted">
+
+                                Upload your first gallery image.
+
+                            </p>
+
+                            <a
+                               href="{% url 'gallery_add' %}"
+                               class="btn btn-warning">
+
+                                <i class="fas fa-plus me-2"></i>
+
+                                Upload Image
+
+                            </a>
+
+                        </div>
+
+                    </td>
+
+                </tr>
+
+            {% endfor %}
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+    <div class="card-footer bg-white">
+
+        <div class="d-flex justify-content-between align-items-center flex-wrap">
+
+            <small class="text-muted">
+
+                Showing
+
+                <strong>
+
+                    {{ galleries|length }}
+
+                </strong>
+
+                Images
+
+            </small>
+
+            <nav>
+
+                <ul class="pagination pagination-sm mb-0">
+
+                    <li class="page-item disabled">
+
+                        <a class="page-link">
+
+                            Previous
+
+                        </a>
+
+                    </li>
+
+                    <li class="page-item active">
+
+                        <a class="page-link">
+
+                            1
+
+                        </a>
+
+                    </li>
+
+                    <li class="page-item">
+
+                        <a class="page-link">
+
+                            2
+
+                        </a>
+
+                    </li>
+
+                    <li class="page-item">
+
+                        <a class="page-link">
+
+                            3
+
+                        </a>
+
+                    </li>
+
+                    <li class="page-item">
+
+                        <a class="page-link">
+
+                            Next
+
+                        </a>
+
+                    </li>
+
+                </ul>
+
+            </nav>
+
+        </div>
+
+    </div>
+
+</div>
+<!-- ======================================
+
+        GALLERY ANALYTICS
+
+=======================================-->
+
+<div class="row mt-4">
+
+    <div class="col-lg-8">
+
+        <div class="card border-0 shadow rounded-4">
+
+            <div class="card-header bg-white">
+
+                <h5 class="fw-bold mb-0">
+
+                    <i class="fas fa-chart-bar text-warning me-2"></i>
+
+                    Gallery Analytics
+
+                </h5>
+
+            </div>
+
+            <div class="card-body">
+
+                <canvas id="galleryChart" height="120"></canvas>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <div class="col-lg-4">
+
+        <div class="card border-0 shadow rounded-4">
+
+            <div class="card-header bg-white">
+
+                <h5 class="fw-bold mb-0">
+
+                    Storage Usage
+
+                </h5>
+
+            </div>
+
+            <div class="card-body">
+
+                <h2 class="fw-bold text-warning">
+
+                    3.42 GB
+
+                </h2>
+
+                <small class="text-muted">
+
+                    Used of 5 GB
+
+                </small>
+
+                <div class="progress mt-3" style="height:12px;">
+
+                    <div class="progress-bar bg-warning"
+
+                         style="width:68%">
+
+                    </div>
+
+                </div>
+
+                <div class="mt-4">
+
+                    <p>
+
+                        Images
+
+                        <span class="float-end fw-bold">
+
+                            68%
+
+                        </span>
+
+                    </p>
+
+                    <p>
+
+                        Videos
+
+                        <span class="float-end fw-bold">
+
+                            22%
+
+                        </span>
+
+                    </p>
+
+                    <p>
+
+                        Documents
+
+                        <span class="float-end fw-bold">
+
+                            10%
+
+                        </span>
+
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<!-- ======================================
+
+        QUICK ACTIONS
+
+=======================================-->
+
+<div class="row mt-4">
+
+    <div class="col-lg-4">
+
+        <div class="quick-card">
+
+            <i class="fas fa-cloud-upload-alt"></i>
+
+            <h5>
+
+                Upload Images
+
+            </h5>
+
+            <p>
+
+                Upload single or multiple images.
+
+            </p>
+
+            <a href="{% url 'gallery_add' %}"
+
+               class="btn btn-warning">
+
+                Upload
+
+            </a>
+
+        </div>
+
+    </div>
+
+    <div class="col-lg-4">
+
+        <div class="quick-card">
+
+            <i class="fas fa-folder-tree"></i>
+
+            <h5>
+
+                Manage Albums
+
+            </h5>
+
+            <p>
+
+                Organize gallery albums.
+
+            </p>
+
+            <button class="btn btn-primary">
+
+                Open
+
+            </button>
+
+        </div>
+
+    </div>
+
+    <div class="col-lg-4">
+
+        <div class="quick-card">
+
+            <i class="fas fa-download"></i>
+
+            <h5>
+
+                Export Gallery
+
+            </h5>
+
+            <p>
+
+                Download gallery report.
+
+            </p>
+
+            <button class="btn btn-success">
+
+                Export
+
+            </button>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+
+<!-- ======================================
+
+        RECENT ACTIVITY
+
+=======================================-->
+
+<div class="card border-0 shadow rounded-4 mt-4">
+
+    <div class="card-header bg-white">
+
+        <h5 class="fw-bold mb-0">
+
+            Recent Upload Activity
+
+        </h5>
+
+    </div>
+
+    <div class="card-body">
+
+        <ul class="activity-list">
+
+            <li>
+
+                <span class="dot bg-success"></span>
+
+                Village Visit Album uploaded
+
+                <small class="text-muted float-end">
+
+                    5 min ago
+
+                </small>
+
+            </li>
+
+            <li>
+
+                <span class="dot bg-warning"></span>
+
+                New Banner Image updated
+
+                <small class="text-muted float-end">
+
+                    1 hour ago
+
+                </small>
+
+            </li>
+
+            <li>
+
+                <span class="dot bg-primary"></span>
+
+                Gallery Category created
+
+                <small class="text-muted float-end">
+
+                    Yesterday
+
+                </small>
+
+            </li>
+
+            <li>
+
+                <span class="dot bg-danger"></span>
+
+                Old Image deleted
+
+                <small class="text-muted float-end">
+
+                    2 days ago
+
+                </small>
+
+            </li>
+
+        </ul>
+
+    </div>
+
+</div>
+<style>
+    .quick-card{
+
+    background:#fff;
+
+    border-radius:22px;
+
+    padding:35px;
+
+    text-align:center;
+
+    box-shadow:0 10px 25px rgba(0,0,0,.05);
+
+    transition:.35s;
+
+}
+
+.quick-card:hover{
+
+    transform:translateY(-8px);
+
+    box-shadow:0 20px 45px rgba(243,112,33,.15);
+
+}
+
+.quick-card i{
+
+    width:75px;
+
+    height:75px;
+
+    line-height:75px;
+
+    border-radius:20px;
+
+    font-size:30px;
+
+    color:#fff;
+
+    background:linear-gradient(135deg,#f37021,#ff9800);
+
+    margin-bottom:20px;
+
+}
+
+.activity-list{
+
+    list-style:none;
+
+    padding:0;
+
+    margin:0;
+
+}
+
+.activity-list li{
+
+    padding:18px;
+
+    border-bottom:1px solid #eee;
+
+}
+
+.activity-list li:last-child{
+
+    border:none;
+
+}
+
+.dot{
+
+    width:12px;
+
+    height:12px;
+
+    display:inline-block;
+
+    border-radius:50%;
+
+    margin-right:12px;
+
+}
+
+.progress{
+
+    border-radius:30px;
+
+}
+</style>
+{% endblock %}

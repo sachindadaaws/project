@@ -1,0 +1,633 @@
+{% extends "app/base_mr.html" %}
+{% load static %}
+
+{% block title %}वारंवार विचारले जाणारे प्रश्न{% endblock %}
+
+{% block content %}
+
+<style>
+
+:root{
+  --lotus:#f37021;
+  --dark:#1f2a33;
+  --light:#fff8f2;
+}
+
+/* ================= HERO ================= */
+
+.faq-hero{
+  background:
+    linear-gradient(rgba(31,42,51,.88), rgba(31,42,51,.88)),
+    url("{% static 'images/s8.jpg' %}") center/cover;
+  color:white;
+  padding:100px 0;
+  text-align:center;
+}
+
+.faq-hero h1{
+  font-size:48px;
+  font-weight:700;
+}
+
+.faq-hero p{
+  max-width:700px;
+  margin:auto;
+  opacity:0.95;
+}
+
+/* ================= SEARCH ================= */
+
+.search-wrapper{
+  max-width:700px;
+  margin:auto;
+  margin-top:-35px;
+  position:relative;
+  z-index:10;
+}
+
+.search-box{
+  background:white;
+  border-radius:14px;
+  padding:15px;
+  box-shadow:0 10px 30px rgba(0,0,0,0.08);
+}
+
+.search-input{
+  border:none;
+  padding:14px 16px;
+  border-radius:10px;
+  background:#f8f9fa;
+}
+
+.search-input:focus{
+  box-shadow:none;
+  border:1px solid #f37021;
+}
+
+/* ================= CATEGORY ================= */
+
+.category-title{
+  font-weight:700;
+  color:var(--dark);
+  margin-bottom:20px;
+  padding-left:14px;
+  border-left:5px solid var(--lotus);
+}
+
+/* ================= FAQ CARD ================= */
+
+.faq-card{
+  background:white;
+  border:none;
+  border-radius:14px;
+  overflow:hidden;
+  box-shadow:0 8px 25px rgba(0,0,0,0.08);
+}
+
+/* ACCORDION */
+
+.accordion-item{
+  border:none;
+  border-bottom:1px solid #f1f1f1;
+}
+
+.accordion-button{
+  font-weight:600;
+  padding:20px;
+  background:white;
+  color:var(--dark);
+}
+
+.accordion-button:not(.collapsed){
+  background:#fff5ee;
+  color:#f37021;
+  box-shadow:none;
+}
+
+.accordion-button:focus{
+  box-shadow:none;
+}
+
+.accordion-body{
+  padding:20px;
+  color:#666;
+  line-height:1.7;
+}
+
+/* ================= QUICK HELP ================= */
+
+.help-card{
+  background:white;
+  border-radius:14px;
+  padding:30px;
+  text-align:center;
+  box-shadow:0 8px 25px rgba(0,0,0,0.08);
+  transition:0.3s;
+  height:100%;
+}
+
+.help-card:hover{
+  transform:translateY(-6px);
+}
+
+.help-card i{
+  font-size:40px;
+  color:#f37021;
+  margin-bottom:15px;
+}
+
+/* ================= CTA ================= */
+
+.cta-section{
+  background:linear-gradient(135deg,#ff9933,#f37021);
+  color:white;
+  border-radius:18px;
+  padding:50px 30px;
+}
+
+.cta-btn{
+  background:white;
+  color:#f37021;
+  border:none;
+  padding:12px 28px;
+  border-radius:8px;
+  font-weight:600;
+  text-decoration:none;
+  transition:0.3s;
+}
+
+.cta-btn:hover{
+  background:#1f2a33;
+  color:white;
+}
+
+/* ================= RESPONSIVE ================= */
+
+@media(max-width:768px){
+
+  .faq-hero{
+    padding:80px 0;
+  }
+
+  .faq-hero h1{
+    font-size:36px;
+  }
+
+}
+
+</style>
+
+<!-- ================= HERO ================= -->
+
+<section class="faq-hero">
+  <div class="container">
+
+    <h1>वारंवार विचारले जाणारे प्रश्न</h1>
+
+    <p class="lead mt-3">
+      नागरी सेवा, शासकीय योजना, सार्वजनिक तक्रारी, मतदारसंघ विकास
+      आणि कार्यालय सहाय्यांशी संबंधित सामान्य प्रश्नांची उत्तरे शोधा.
+    </p>
+
+  </div>
+</section>
+
+<!-- ================= SEARCH ================= -->
+
+<div class="container">
+  <div class="search-wrapper">
+
+    <div class="search-box">
+      <input type="text"
+             id="faqSearch"
+             class="form-control search-input"
+             placeholder="तुमचा प्रश्न येथे शोधा...">
+    </div>
+
+  </div>
+</div>
+
+<!-- ================= QUICK HELP ================= -->
+
+<section class="py-5">
+  <div class="container">
+
+    <div class="row g-4">
+
+      <div class="col-md-4">
+        <div class="help-card">
+          <i class="bi bi-megaphone"></i>
+          <h5 class="fw-bold">सार्वजनिक तक्रारी</h5>
+          <p class="text-muted">
+            रस्ते, वीज, स्वच्छता, पाणीपुरवठा आणि नागरी समस्यांशी संबंधित मुद्दे सबमिट करा.
+          </p>
+        </div>
+      </div>
+
+      <div class="col-md-4">
+        <div class="help-card">
+          <i class="bi bi-bank"></i>
+          <h5 class="fw-bold">शासकीय योजना</h5>
+          <p class="text-muted">
+            कल्याणकारी योजना, अनुदाने, शिष्यवृत्ती आणि नागरिक लाभांबाबत माहिती मिळवा.
+          </p>
+        </div>
+      </div>
+
+      <div class="col-md-4">
+        <div class="help-card">
+          <i class="bi bi-people"></i>
+          <h5 class="fw-bold">नागरिक सहाय्य</h5>
+          <p class="text-muted">
+            मदत आणि मार्गदर्शनासाठी मतदारसंघ कार्यालयाशी संपर्क साधा.
+          </p>
+        </div>
+      </div>
+
+    </div>
+
+  </div>
+</section>
+
+<!-- ================= FAQ SECTION ================= -->
+
+<section class="pb-5">
+  <div class="container">
+
+    <!-- ================= GENERAL ================= -->
+
+    <h4 class="category-title">
+      सामान्य प्रश्न
+    </h4>
+
+    <div class="faq-card mb-5">
+
+      <div class="accordion" id="faqAccordion1">
+
+        <!-- FAQ 1 -->
+        <div class="accordion-item faq-item">
+          <h2 class="accordion-header">
+            <button class="accordion-button"
+                    type="button"
+                    data-bs-toggle="collapse"
+                    data-bs-target="#faq1">
+              या मतदारसंघाचे आमदार कोण आहेत?
+            </button>
+          </h2>
+
+          <div id="faq1"
+               class="accordion-collapse collapse show"
+               data-bs-parent="#faqAccordion1">
+
+            <div class="accordion-body">
+              आमदार विधानसभेत मतदारसंघाचे प्रतिनिधित्व करतात आणि विकास, प्रशासन आणि सार्वजनिक कल्याण उपक्रमांसाठी कार्य करतात.
+            </div>
+
+          </div>
+        </div>
+
+        <!-- FAQ 2 -->
+        <div class="accordion-item faq-item">
+          <h2 class="accordion-header">
+            <button class="accordion-button collapsed"
+                    type="button"
+                    data-bs-toggle="collapse"
+                    data-bs-target="#faq2">
+              मतदारसंघ कार्यालय कोणत्या सेवा देतं?
+            </button>
+          </h2>
+
+          <div id="faq2"
+               class="accordion-collapse collapse"
+               data-bs-parent="#faqAccordion1">
+
+            <div class="accordion-body">
+              या कार्यालयात नागरिकांना तक्रार सहकार्य, शासकीय योजना, सार्वजनिक कल्याण मार्गदर्शन, स्थानिक विकास विषयक आणि मतदारसंघ सेवांमध्ये मदत केली जाते.
+            </div>
+
+          </div>
+        </div>
+
+        <!-- FAQ 3 -->
+        <div class="accordion-item faq-item">
+          <h2 class="accordion-header">
+            <button class="accordion-button collapsed"
+                    type="button"
+                    data-bs-toggle="collapse"
+                    data-bs-target="#faq3">
+              कार्यालयाचे कामाचे वेळापत्रक काय आहे?
+            </button>
+          </h2>
+
+          <div id="faq3"
+               class="accordion-collapse collapse"
+               data-bs-parent="#faqAccordion1">
+
+            <div class="accordion-body">
+              कार्यालयाचे वेळापत्रक सामान्यतः सोमवार ते शनिवार,
+              सकाळी 10:00 ते संध्याकाळी 6:00 पर्यंत असते. आपत्कालीन परिस्थितीत मदत उपलब्ध असू शकते.
+            </div>
+
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+
+    <!-- ================= SCHEMES ================= -->
+
+    <h4 class="category-title">
+      शासकीय योजना आणि कल्याण
+    </h4>
+
+    <div class="faq-card mb-5">
+
+      <div class="accordion" id="faqAccordion2">
+
+        <!-- FAQ -->
+        <div class="accordion-item faq-item">
+          <h2 class="accordion-header">
+            <button class="accordion-button collapsed"
+                    type="button"
+                    data-bs-toggle="collapse"
+                    data-bs-target="#faq4">
+              मी शासकीय योजनांसाठी अर्ज कसा करु शकतो?
+            </button>
+          </h2>
+
+          <div id="faq4"
+               class="accordion-collapse collapse"
+               data-bs-parent="#faqAccordion2">
+
+            <div class="accordion-body">
+              आपण अधिकृत शासकीय पोर्टल्सद्वारे ऑनलाइन अर्ज करू शकता किंवा पात्रता, कागदपत्रे आणि अर्ज प्रक्रियेबाबत मार्गदर्शनासाठी मतदारसंघ कार्यालयाला भेट देऊ शकता.
+            </div>
+
+          </div>
+        </div>
+
+        <!-- FAQ -->
+        <div class="accordion-item faq-item">
+          <h2 class="accordion-header">
+            <button class="accordion-button collapsed"
+                    type="button"
+                    data-bs-toggle="collapse"
+                    data-bs-target="#faq5">
+              सामान्यतः कोणते कागदपत्र आवश्यक असतात?
+            </button>
+          </h2>
+
+          <div id="faq5"
+               class="accordion-collapse collapse"
+               data-bs-parent="#faqAccordion2">
+
+            <div class="accordion-body">
+              सामान्यतः आधार कार्ड, उत्पन्नाचे प्रमाणपत्र, अधिवास प्रमाणपत्र, जात प्रमाणपत्र, पासपोर्ट आकाराची छायाचित्रे आणि बँक खाते तपशील आवश्यक असतात.
+            </div>
+
+          </div>
+        </div>
+
+        <!-- FAQ -->
+        <div class="accordion-item faq-item">
+          <h2 class="accordion-header">
+            <button class="accordion-button collapsed"
+                    type="button"
+                    data-bs-toggle="collapse"
+                    data-bs-target="#faq6">
+              मी योजना पात्रता कशी तपासू शकतो?
+            </button>
+          </h2>
+
+          <div id="faq6"
+               class="accordion-collapse collapse"
+               data-bs-parent="#faqAccordion2">
+
+            <div class="accordion-body">
+              पात्रता收入, वय, व्यवसाय, जात, शिक्षण आणि स्थान यांसारख्या घटकांवर अवलंबून असते. प्रत्येक योजनेच्या पानावर विस्तृत पात्रता माहिती उपलब्ध आहे.
+            </div>
+
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+
+    <!-- ================= PUBLIC ISSUES ================= -->
+
+    <h4 class="category-title">
+      सार्वजनिक समस्या आणि तक्रारी
+    </h4>
+
+    <div class="faq-card mb-5">
+
+      <div class="accordion" id="faqAccordion3">
+
+        <!-- FAQ -->
+        <div class="accordion-item faq-item">
+          <h2 class="accordion-header">
+            <button class="accordion-button collapsed"
+                    type="button"
+                    data-bs-toggle="collapse"
+                    data-bs-target="#faq7">
+              मी स्थानिक समस्या कशी नोंदवू शकतो?
+            </button>
+          </h2>
+
+          <div id="faq7"
+               class="accordion-collapse collapse"
+               data-bs-parent="#faqAccordion3">
+
+            <div class="accordion-body">
+              नागरिक रस्ते, पाणीपुरवठा, ड्रेनेज, स्वच्छता, वीज आणि सार्वजनिक पायाभूत सुविधांशी संबंधित तक्रारी संपर्क फॉर्म किंवा कार्यालयाच्या हेल्पडेस्कद्वारे सबमिट करू शकतात.
+            </div>
+
+          </div>
+        </div>
+
+        <!-- FAQ -->
+        <div class="accordion-item faq-item">
+          <h2 class="accordion-header">
+            <button class="accordion-button collapsed"
+                    type="button"
+                    data-bs-toggle="collapse"
+                    data-bs-target="#faq8">
+              मी माझी तक्रार स्थिती ट्रॅक करू शकतो का?
+            </button>
+          </h2>
+
+          <div id="faq8"
+               class="accordion-collapse collapse"
+               data-bs-parent="#faqAccordion3">
+
+            <div class="accordion-body">
+              होय, प्रणालीद्वारे तक्रार ट्रॅकिंग सक्षम केली जाऊ शकते, ज्यामुळे नागरिक अद्यतने आणि निराकरण प्रगती पाहू शकतात.
+            </div>
+
+          </div>
+        </div>
+
+        <!-- FAQ -->
+        <div class="accordion-item faq-item">
+          <h2 class="accordion-header">
+            <button class="accordion-button collapsed"
+                    type="button"
+                    data-bs-toggle="collapse"
+                    data-bs-target="#faq9">
+              समस्या निराकरणास किती वेळ लागतो?
+            </button>
+          </h2>
+
+          <div id="faq9"
+               class="accordion-collapse collapse"
+               data-bs-parent="#faqAccordion3">
+
+            <div class="accordion-body">
+              निराकरणाचा कालावधी समस्या प्रकार, विभागीय समन्वय आणि तातडीच्या स्तरावर अवलंबून असतो. गंभीर सार्वजनिक समस्यांना तात्काळ प्राधान्य दिले जाते.
+            </div>
+
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+
+    <!-- ================= WEBSITE ================= -->
+
+    <h4 class="category-title">
+      वेबसाइट आणि डिजिटल सेवा
+    </h4>
+
+    <div class="faq-card">
+
+      <div class="accordion" id="faqAccordion4">
+
+        <!-- FAQ -->
+        <div class="accordion-item faq-item">
+          <h2 class="accordion-header">
+            <button class="accordion-button collapsed"
+                    type="button"
+                    data-bs-toggle="collapse"
+                    data-bs-target="#faq10">
+              ही वेबसाइट मोबाइलसाठी अनुकूल आहे का?
+            </button>
+          </h2>
+
+          <div id="faq10"
+               class="accordion-collapse collapse"
+               data-bs-parent="#faqAccordion4">
+
+            <div class="accordion-body">
+              होय, ही वेबसाइट पूर्णपणे अनुक्रिया करण्यायोग्य आहे आणि मोबाइल, टॅबलेट आणि डेस्कटॉप उपकरणांवर सहज कार्य करते.
+            </div>
+
+          </div>
+        </div>
+
+        <!-- FAQ -->
+        <div class="accordion-item faq-item">
+          <h2 class="accordion-header">
+            <button class="accordion-button collapsed"
+                    type="button"
+                    data-bs-toggle="collapse"
+                    data-bs-target="#faq11">
+              या वेबसाइटवर नागरिकांचा डेटा सुरक्षित आहे का?
+            </button>
+          </h2>
+
+          <div id="faq11"
+               class="accordion-collapse collapse"
+               data-bs-parent="#faqAccordion4">
+
+            <div class="accordion-body">
+              होय, नागरिकांच्या माहितीचे रक्षण करण्यासाठी आणि गोपनीयता सुनिश्चित करण्यासाठी योग्य सुरक्षा उपायांचे पालन केले जाते.
+            </div>
+
+          </div>
+        </div>
+
+        <!-- FAQ -->
+        <div class="accordion-item faq-item">
+          <h2 class="accordion-header">
+            <button class="accordion-button collapsed"
+                    type="button"
+                    data-bs-toggle="collapse"
+                    data-bs-target="#faq12">
+              बहुभाषी समर्थन उपलब्ध आहे का?
+            </button>
+          </h2>
+
+          <div id="faq12"
+               class="accordion-collapse collapse"
+               data-bs-parent="#faqAccordion4">
+
+            <div class="accordion-body">
+              होय, सर्व नागरिकांसाठी प्रवेशसुलभता वाढविण्यासाठी इंग्रजी आणि मराठी भाषांसाठी समर्थन एकत्र केले जाऊ शकते.
+            </div>
+
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+</section>
+
+<!-- ================= CTA ================= -->
+
+<section class="pb-5">
+  <div class="container">
+
+    <div class="cta-section text-center">
+
+      <h2 class="fw-bold mb-3">
+        अजूनही प्रश्न आहेत?
+      </h2>
+
+      <p class="mb-4">
+        अतिरिक्त मदत, मार्गदर्शन आणि नागरिक सहाय्यासाठी मतदारसंघ कार्यालयाशी संपर्क साधा.
+      </p>
+
+      <a href="{% url 'contact' %}" class="cta-btn">
+        कार्यालयाशी संपर्क साधा
+      </a>
+
+    </div>
+
+  </div>
+</section>
+
+<!-- ================= SCRIPT ================= -->
+
+<script>
+
+const searchInput = document.getElementById("faqSearch");
+const faqItems = document.querySelectorAll(".faq-item");
+
+searchInput.addEventListener("keyup", function(){
+
+  let value = this.value.toLowerCase();
+
+  faqItems.forEach(item => {
+
+    let text = item.innerText.toLowerCase();
+
+    if(text.includes(value)){
+      item.style.display = "block";
+    }
+    else{
+      item.style.display = "none";
+    }
+
+  });
+
+});
+
+</script>
+
+{% endblock %}
