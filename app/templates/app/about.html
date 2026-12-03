@@ -1,1013 +1,950 @@
 {% extends 'app/base.html' %}
 {% load static %}
-{% load i18n %}
-{% block title %}About Sachin Kalyanshetti{% endblock %}
+
+{% block title %}Sachin Kalyanshetti | Biography & Public Service{% endblock %}
+{% block meta_description %}Learn about Sachin Panchappa Kalyanshetti, MLA for Akkalkot, and his public service work in Solapur district, Maharashtra.{% endblock %}
 
 {% block content %}
+<main class="about-page">
+  <section class="about-hero" aria-labelledby="about-title">
+    <div class="container">
+      <div class="row align-items-center g-5">
+        <div class="col-lg-7">
+          <span class="about-hero-kicker">
+            <span aria-hidden="true"></span>
+            Leadership Profile
+          </span>
+          <h1 id="about-title">Sachin Panchappa <span>Kalyanshetti</span></h1>
+          <p class="about-role">Member of Legislative Assembly <span aria-hidden="true">·</span> Akkalkot</p>
+          <p class="about-hero-intro">
+            Public service starts with listening. My focus is on practical work that supports families,
+            improves everyday services, and helps Akkalkot move forward.
+          </p>
+
+          <div class="about-hero-actions">
+            <a href="{% url 'contact' %}" class="about-button about-button-primary">
+              Contact the office <i class="fas fa-arrow-right" aria-hidden="true"></i>
+            </a>
+            <a href="#biography" class="about-button about-button-secondary">
+              Read my story <i class="fas fa-arrow-down" aria-hidden="true"></i>
+            </a>
+          </div>
+
+          <dl class="about-profile-facts" aria-label="Leadership profile details">
+            <div>
+              <dt>Role</dt>
+              <dd>MLA – Akkalkot</dd>
+            </div>
+            <div>
+              <dt>District</dt>
+              <dd>Solapur</dd>
+            </div>
+            <div>
+              <dt>Party</dt>
+              <dd>Bharatiya Janata Party</dd>
+            </div>
+            <div>
+              <dt>First elected</dt>
+              <dd>2019</dd>
+            </div>
+            <div>
+              <dt>Re-elected</dt>
+              <dd>2024</dd>
+            </div>
+          </dl>
+        </div>
+
+        <div class="col-lg-5">
+          <div class="about-portrait-frame">
+            <div class="about-portrait-accent" aria-hidden="true"></div>
+            <img
+              src="{% static 'images/sachin.jpg' %}"
+              class="about-portrait"
+              alt="Sachin Kalyanshetti speaking at a public event"
+              width="2048"
+              height="1536"
+              fetchpriority="high"
+              decoding="async">
+            <div class="about-portrait-caption">
+              <span class="about-location-icon" aria-hidden="true"><i class="fas fa-map-marker-alt"></i></span>
+              <span><strong>Akkalkot</strong><small>Solapur district, Maharashtra</small></span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="about-biography" id="biography" aria-labelledby="biography-title">
+    <div class="container">
+      <div class="row align-items-center g-4 g-lg-5">
+        <div class="col-lg-7">
+          <span class="about-section-kicker">Professional Biography</span>
+          <h2 id="biography-title">Rooted here. Working for progress that reaches people.</h2>
+          <p>
+            Born and raised in Akkalkot, I understand how much dependable services, opportunity,
+            and local infrastructure matter in everyday life. My work starts by listening to residents
+            and understanding what families and communities need.
+          </p>
+          <p>
+            First elected in 2019 and re-elected in 2024, I work to connect local priorities with
+            practical action. My focus is on infrastructure, accessible welfare support, and
+            opportunities that help people build a stronger future.
+          </p>
+          <p class="about-biography-close">
+            I believe public service should be approachable, transparent, and accountable.
+          </p>
+          <div class="about-signoff">
+            <span class="about-signoff-mark" aria-hidden="true">SK</span>
+            <span><strong>Sachin Kalyanshetti</strong><small>MLA, Akkalkot Constituency</small></span>
+          </div>
+        </div>
+
+        <div class="col-lg-5">
+          <aside class="about-focus-card" aria-labelledby="focus-title">
+            <span class="about-focus-icon" aria-hidden="true"><i class="fas fa-handshake"></i></span>
+            <span class="about-section-kicker">What matters most</span>
+            <h3 id="focus-title">A practical focus on everyday needs</h3>
+            <ul class="about-focus-list">
+              <li>
+                <i class="fas fa-road" aria-hidden="true"></i>
+                <span><strong>Infrastructure</strong><small>Reliable roads, water, and local facilities.</small></span>
+              </li>
+              <li>
+                <i class="fas fa-hands-helping" aria-hidden="true"></i>
+                <span><strong>Public welfare</strong><small>Clearer access to services and support.</small></span>
+              </li>
+              <li>
+                <i class="fas fa-seedling" aria-hidden="true"></i>
+                <span><strong>Opportunity</strong><small>Education, skills, and stronger livelihoods.</small></span>
+              </li>
+            </ul>
+            <a href="{% url 'services' %}" class="about-focus-link">
+              Explore citizen services <i class="fas fa-arrow-right" aria-hidden="true"></i>
+            </a>
+          </aside>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="about-timeline" aria-labelledby="timeline-title">
+    <div class="container">
+      <div class="about-section-heading">
+        <span class="about-section-kicker">Political Journey</span>
+        <h2 id="timeline-title">A continued commitment to Akkalkot</h2>
+        <p>Two milestones in the journey of representing the people of Akkalkot.</p>
+      </div>
+
+      <ol class="about-timeline-list">
+        <li>
+          <article class="about-timeline-card">
+            <span class="about-timeline-year">2019</span>
+            <h3>First elected</h3>
+            <p>Elected to represent Akkalkot in the Maharashtra Legislative Assembly.</p>
+          </article>
+        </li>
+        <li>
+          <article class="about-timeline-card">
+            <span class="about-timeline-year">2024</span>
+            <h3>Re-elected</h3>
+            <p>Re-elected by the people of Akkalkot to continue serving the constituency.</p>
+          </article>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="about-impact" aria-labelledby="impact-title">
+    <div class="container">
+      <div class="about-section-heading">
+        <span class="about-section-kicker">Leadership Impact</span>
+        <h2 id="impact-title">A snapshot of public support and development work</h2>
+        <p>Every figure represents a responsibility to keep listening and working for Akkalkot.</p>
+      </div>
+
+      <div class="row g-3 g-lg-4">
+        <div class="col-md-4">
+          <article class="about-stat-card">
+            <span class="about-stat-icon" aria-hidden="true"><i class="fas fa-users"></i></span>
+            <strong class="about-stat-value">1,48,000+</strong>
+            <h3>Votes secured</h3>
+          </article>
+        </div>
+        <div class="col-md-4">
+          <article class="about-stat-card">
+            <span class="about-stat-icon" aria-hidden="true"><i class="fas fa-building"></i></span>
+            <strong class="about-stat-value">₹100+ crore</strong>
+            <h3>Development projects</h3>
+          </article>
+        </div>
+        <div class="col-md-4">
+          <article class="about-stat-card">
+            <span class="about-stat-icon" aria-hidden="true"><i class="fas fa-lightbulb"></i></span>
+            <strong class="about-stat-value">25+</strong>
+            <h3>Major initiatives</h3>
+          </article>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="about-connect" aria-labelledby="connect-title">
+    <div class="container">
+      <div class="about-connect-card">
+        <div>
+          <span class="about-connect-kicker">Your voice matters</span>
+          <h2 id="connect-title">Have a question, concern, or idea?</h2>
+          <p>Share what matters to you. Let’s keep building a better Akkalkot together.</p>
+        </div>
+        <a href="{% url 'contact' %}" class="about-button about-connect-button">
+          Get in touch <i class="fas fa-arrow-right" aria-hidden="true"></i>
+        </a>
+      </div>
+    </div>
+  </section>
+</main>
 
 <style>
-
-/* Lotus Theme */
-:root{
---lotus:#f37021;
---dark:#1f2a33;
-}
-
-/* Hero Banner */
-.about-hero{
-background:linear-gradient(rgba(31,42,51,.85),rgba(31,42,51,.85)),
-url("{% static 'images/s8.jpg' %}") center/cover;
-color:white;
-padding:120px 0;
-text-align:center;
-}
-
-/* Scroll reveal */
-.reveal{
-opacity:0;
-transform:translateY(60px);
-transition:1s;
-}
-
-.reveal.active{
-opacity:1;
-transform:translateY(0);
-}
-
-/* Counter */
-.counter{
-font-size:60px;
-font-weight:bold;
-}
-
-/* Timeline */
-.timeline{
-position:relative;
-padding:40px 0;
-}
-
-.timeline::before{
-content:"";
-position:absolute;
-left:50%;
-top:0;
-width:4px;
-height:100%;
-background:var(--lotus);
-}
-
-.timeline-item{
-position:relative;
-width:50%;
-padding:20px 40px;
-}
-
-.timeline-item.left{
-left:0;
-text-align:right;
-}
-
-.timeline-item.right{
-left:50%;
-}
-
-.timeline-item::before{
-content:"";
-position:absolute;
-top:25px;
-width:20px;
-height:20px;
-background:var(--lotus);
-border-radius:50%;
-}
-
-.timeline-item.left::before{
-right:-10px;
-}
-
-.timeline-item.right::before{
-left:-10px;
-}
-
-/* Cards hover */
-.card:hover{
-transform:translateY(-6px);
-transition:.4s;
-}
-
-/* Quote Banner */
-.quote{
-background:linear-gradient(135deg,#ff9933,#f37021);
-color:white;
-padding:80px 0;
-font-size:24px;
-font-style:italic;
-}
-
-/* Achievement Icons */
-.achieve i{
-font-size:40px;
-color:var(--lotus);
-margin-bottom:15px;
-}
-
-</style>
-
-
-<!-- HERO -->
-<section class="about-hero">
-<div class="container">
-
-<h1 class="display-4 fw-bold">
-Sachin Panchappa Kalyanshetti
-</h1>
-
-<p class="lead">
-Member of Legislative Assembly – Akkalkot Constituency
-</p>
-
-</div>
-</section>
-
-
-
-<!-- PROFILE -->
-<section class="py-5 reveal">
-<div class="container">
-<div class="row align-items-center">
-
-<div class="col-md-6">
-
-<h2 class="fw-bold mb-4" style="color:#f37021;">
-Leadership Profile
-</h2>
-
-<ul class="list-group list-group-flush fs-5">
-
-<li class="list-group-item"><strong>Role:</strong> MLA – Akkalkot</li>
-
-<li class="list-group-item"><strong>District:</strong> Solapur</li>
-
-<li class="list-group-item"><strong>Party:</strong> Bharatiya Janata Party</li>
-
-<li class="list-group-item"><strong>First Elected:</strong> 2019</li>
-
-<li class="list-group-item"><strong>Re-elected:</strong> 2024</li>
-
-</ul>
-
-</div>
-
-<div class="col-md-6 text-center">
-
-<img src="{% static 'images/sachin.jpg' %}"
-class="img-fluid rounded shadow"
-style="max-height:500px">
-
-</div>
-
-</div>
-</div>
-</section>
-
-
-
-
-<!-- BIOGRAPHY -->
- <!-- ================= PROFESSIONAL BIOGRAPHY ================= -->
-<section class="py-5 biography-section reveal">
-  <div class="container">
-
-    <div class="row align-items-center">
-
-      <!-- LEFT IMAGE -->
-      <div class="col-md-5 text-center mb-4 mb-md-0">
-        <img src="{% static 'images/sachin.jpg' %}" 
-             class="img-fluid rounded shadow-lg bio-img"
-             alt="Sachin Kalyanshetti">
-      </div>
-
-      <!-- RIGHT CONTENT -->
-      <div class="col-md-7">
-
-        <h2 class="fw-bold mb-3 section-title">
-          Professional Biography
-        </h2>
-
-        <p class="text-muted">
-          Born and raised in this constituency, I have witnessed firsthand the challenges and aspirations of our community. My journey in public service began with grassroots social work, where I learned the importance of listening to people's voices and translating their needs into actionable solutions.
-        </p>
-
-        <p class="text-muted">
-          With a background in public administration and a deep commitment to democratic values, I entered electoral politics with a vision to bridge the gap between government and citizens. Over the past 12 years as your elected representative, I have worked tirelessly to ensure that development reaches every corner of our constituency.
-        </p>
-
-        <p class="text-muted">
-          My legislative work focuses on three core areas: infrastructure modernization, social welfare programs, and economic empowerment. I believe in data-driven policy making and participatory governance, where every stakeholder has a voice in shaping our collective future.
-        </p>
-
-        <!-- Signature Style -->
-        <div class="mt-4">
-          <img src="{% static 'images/signature.png' %}" height="40">
-          <p class="fw-semibold mt-2 mb-0">Sachin Kalyanshetti</p>
-          <small class="text-muted">MLA, Akkalkot Constituency</small>
-        </div>
-
-      </div>
-
-    </div>
-
-  </div>
-</section>
-<style>/* Section title */
-.section-title {
-  color: #f37021;
-}
-
-/* Biography image */
-.bio-img {
-  max-height: 450px;
-  object-fit: cover;
-}
-
-/* Profile card */
-.profile-card {
-  background: white;
-  border-radius: 12px;
-  box-shadow: 0 10px 25px rgba(0,0,0,0.1);
-  font-size: 15px;
-}
-
-/* Profile image */
-.profile-img {
-  max-height: 400px;
-  object-fit: cover;
-}
-
-/* Reveal animation */
-.reveal {
-  opacity: 0;
-  transform: translateY(40px);
-  transition: 1s ease;
-}
-
-.reveal.active {
-  opacity: 1;
-  transform: translateY(0);
-}</style>
-
-<!-- COUNTERS -->
-
-<section class="py-5 text-white counter-section reveal"
-style="background:linear-gradient(135deg,#ff9933,#f37021);">
-
-<div class="container text-center">
-
-<h2 class="fw-bold mb-5">Leadership Impact</h2>
-
-<div class="row">
-
-<div class="col-md-4">
-<h1 class="counter" data-target="148000">0</h1>
-<p>Votes Secured</p>
-</div>
-
-<div class="col-md-4">
-<h1 class="counter" data-target="168">0</h1>
-<p>₹ Crore Development Projects</p>
-</div>
-
-<div class="col-md-4">
-<h1 class="counter" data-target="25">0</h1>
-<p>Major Initiatives</p>
-</div>
-
-</div>
-
-</div>
-</section>
-
-
-
-<!-- ACHIEVEMENTS -->
-<section class="py-5 reveal">
-
-<div class="container">
-
-<h2 class="text-center fw-bold mb-5" style="color:#f37021;">
-Key Achievements
-</h2>
-
-<div class="row text-center achieve">
-
-<div class="col-md-4">
-<i class="bi bi-building"></i>
-<h5>Infrastructure Development</h5>
-<p>Major sewerage and road infrastructure modernization.</p>
-</div>
-
-<div class="col-md-4">
-<i class="bi bi-droplet"></i>
-<h5>Water Projects</h5>
-<p>Improved water supply systems across villages.</p>
-</div>
-
-<div class="col-md-4">
-<i class="bi bi-mortarboard"></i>
-<h5>Education Support</h5>
-<p>Upgrading schools and supporting youth education.</p>
-</div>
-
-</div>
-
-</div>
-
-</section>
-
-
-
-<!-- TIMELINE -->
- <section class="py-5 bg-light reveal">
-  <div class="container">
-
-    <!-- Heading -->
-    <div class="text-center mb-5">
-      <h2 class="fw-bold" style="color:#f37021;">
-        {% trans "Political Journey" %}
-      </h2>
-      <p class="text-muted">
-        {% trans "A decade of dedicated service and meaningful change" %}
-      </p>
-    </div>
-
-    <!-- Timeline -->
-    <div class="timeline">
-
-      <!-- ITEM 1 -->
-      <div class="timeline-item left">
-        <div class="timeline-content">
-          <span class="timeline-year">2014</span>
-          <h5>First elected to legislative assembly</h5>
-          <p>Won with 58.3% of the vote, starting a journey of public service</p>
-        </div>
-      </div>
-
-      <!-- ITEM 2 -->
-      <div class="timeline-item right">
-        <div class="timeline-content">
-          <span class="timeline-year">2016</span>
-          <h5>Education reform initiative</h5>
-          <p>Launched digital learning program benefiting 12,400 students</p>
-        </div>
-      </div>
-
-      <!-- ITEM 3 -->
-      <div class="timeline-item left">
-        <div class="timeline-content">
-          <span class="timeline-year">2018</span>
-          <h5>Healthcare expansion</h5>
-          <p>Established three new health centers in underserved areas</p>
-        </div>
-      </div>
-
-      <!-- ITEM 4 -->
-      <div class="timeline-item right">
-        <div class="timeline-content">
-          <span class="timeline-year">2020</span>
-          <h5>Re-elected with increased mandate</h5>
-          <p>Secured 64.7% of votes, reflecting public trust</p>
-        </div>
-      </div>
-
-      <!-- ITEM 5 -->
-      <div class="timeline-item left">
-        <div class="timeline-content">
-          <span class="timeline-year">2022</span>
-          <h5>Infrastructure modernization</h5>
-          <p>Completed 47km of highway expansion and urban development</p>
-        </div>
-      </div>
-
-      <!-- ITEM 6 -->
-      <div class="timeline-item right">
-        <div class="timeline-content">
-          <span class="timeline-year">2024</span>
-          <h5>Agricultural development program</h5>
-          <p>Implemented water conservation projects serving 8,200 farmers</p>
-        </div>
-      </div>
-
-    </div>
-
-  </div>
-</section>
-<style>/* TIMELINE MAIN */
-.timeline {
-  position: relative;
-  margin: 50px 0;
-  padding: 0;
-}
-
-/* CENTER LINE */
-.timeline::before {
-  content: '';
-  position: absolute;
-  width: 4px;
-  background: linear-gradient(to bottom, #f37021, #ff9933);
-  top: 0;
-  bottom: 0;
-  left: 50%;
-  margin-left: -2px;
-}
-
-/* ITEM */
-.timeline-item {
-  position: relative;
-  width: 50%;
-  padding: 20px 40px;
-}
-
-/* LEFT SIDE */
-.timeline-item.left {
-  left: 0;
-  text-align: right;
-}
-
-/* RIGHT SIDE */
-.timeline-item.right {
-  left: 50%;
-}
-
-/* CONTENT BOX */
-.timeline-content {
-  background: white;
-  padding: 20px;
-  border-radius: 12px;
-  box-shadow: 0 8px 25px rgba(0,0,0,0.1);
-  position: relative;
-  transition: 0.3s;
-}
-
-/* HOVER EFFECT */
-.timeline-content:hover {
-  transform: translateY(-8px);
-  box-shadow: 0 15px 40px rgba(0,0,0,0.2);
-}
-
-/* YEAR BADGE */
-.timeline-year {
-  display: inline-block;
-  background: #f37021;
-  color: white;
-  padding: 6px 14px;
-  border-radius: 6px;
-  font-weight: bold;
-  margin-bottom: 10px;
-}
-
-/* DOT */
-.timeline-item::before {
-  content: '';
-  position: absolute;
-  top: 25px;
-  width: 16px;
-  height: 16px;
-  background: white;
-  border: 4px solid #f37021;
-  border-radius: 50%;
-  z-index: 1;
-}
-
-/* DOT POSITION */
-.timeline-item.left::before {
-  right: -8px;
-}
-
-.timeline-item.right::before {
-  left: -8px;
-}
-
-/* MOBILE RESPONSIVE */
-@media screen and (max-width: 768px) {
-
-  .timeline::before {
-    left: 10px;
+  .about-page {
+    --about-saffron: #f37021;
+    --about-saffron-light: #ffb274;
+    --about-ink: #1d2b34;
+    --about-muted: #63717c;
+    --about-border: rgba(31, 42, 51, 0.1);
+    overflow: hidden;
+    color: var(--about-ink);
+    background: #fff;
   }
 
-  .timeline-item {
+  .about-hero {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    padding: clamp(3.5rem, 7vw, 6.5rem) 0;
+    background:
+      radial-gradient(ellipse at 86% 16%, rgba(243, 112, 33, 0.2), transparent 34%),
+      linear-gradient(125deg, #17242c 0%, #263c49 58%, #1b2b35 100%);
+    color: #fff;
+  }
+
+  .about-hero::before,
+  .about-hero::after {
+    position: absolute;
+    z-index: -1;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 50%;
+    content: "";
+    pointer-events: none;
+  }
+
+  .about-hero::before {
+    top: -230px;
+    right: -100px;
+    width: 580px;
+    height: 580px;
+  }
+
+  .about-hero::after {
+    right: -25px;
+    bottom: -315px;
+    width: 470px;
+    height: 470px;
+    border-color: rgba(243, 112, 33, 0.22);
+  }
+
+  .about-hero-kicker,
+  .about-section-kicker,
+  .about-connect-kicker {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    color: var(--about-saffron);
+    font-size: 0.76rem;
+    font-weight: 800;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+  }
+
+  .about-hero-kicker {
+    margin-bottom: 18px;
+    color: #ffd1ad;
+  }
+
+  .about-hero-kicker span {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--about-saffron);
+    box-shadow: 0 0 0 5px rgba(243, 112, 33, 0.16);
+  }
+
+  .about-hero h1 {
+    max-width: 720px;
+    margin: 0;
+    color: #fff;
+    font-size: clamp(2.4rem, 5vw, 4.5rem);
+    font-weight: 800;
+    letter-spacing: -0.045em;
+    line-height: 1.05;
+  }
+
+  .about-hero h1 span {
+    color: var(--about-saffron-light);
+  }
+
+  .about-role {
+    margin: 16px 0 12px;
+    color: rgba(255, 255, 255, 0.86);
+    font-size: 1rem;
+    font-weight: 700;
+  }
+
+  .about-hero-intro {
+    max-width: 600px;
+    margin: 0;
+    color: rgba(255, 255, 255, 0.74);
+    font-size: 1.05rem;
+    line-height: 1.75;
+  }
+
+  .about-hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 24px;
+  }
+
+  .about-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    min-height: 48px;
+    padding: 12px 18px;
+    border: 1px solid transparent;
+    border-radius: 12px;
+    font-size: 0.92rem;
+    font-weight: 800;
+    transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+  }
+
+  .about-button:hover {
+    transform: translateY(-2px);
+  }
+
+  .about-button:focus-visible,
+  .about-focus-link:focus-visible {
+    outline: 3px solid #ffc08e;
+    outline-offset: 3px;
+  }
+
+  .about-button-primary {
+    background: linear-gradient(135deg, #ff9f5b, var(--about-saffron));
+    box-shadow: 0 10px 24px rgba(243, 112, 33, 0.23);
+    color: #fff;
+  }
+
+  .about-button-primary:hover {
+    box-shadow: 0 15px 28px rgba(243, 112, 33, 0.3);
+    color: #fff;
+  }
+
+  .about-button-secondary {
+    border-color: rgba(255, 255, 255, 0.22);
+    background: rgba(255, 255, 255, 0.06);
+    color: #fff;
+  }
+
+  .about-button-secondary:hover {
+    background: rgba(255, 255, 255, 0.13);
+    color: #fff;
+  }
+
+  .about-profile-facts {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+    margin: 28px 0 0;
+  }
+
+  .about-profile-facts > div {
+    min-width: 0;
+    padding: 12px 14px;
+    border: 1px solid rgba(255, 255, 255, 0.11);
+    border-radius: 12px;
+    background: rgba(255, 255, 255, 0.055);
+  }
+
+  .about-profile-facts > div:last-child {
+    grid-column: 1 / -1;
+  }
+
+  .about-profile-facts dt {
+    margin-bottom: 3px;
+    color: rgba(255, 255, 255, 0.56);
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  .about-profile-facts dd {
+    margin: 0;
+    color: #fff;
+    font-size: 0.92rem;
+    font-weight: 700;
+    line-height: 1.4;
+    overflow-wrap: anywhere;
+  }
+
+  .about-portrait-frame {
+    position: relative;
+    max-width: 450px;
+    margin: 0 auto;
+    padding: 11px;
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    border-radius: 26px;
+    background: rgba(255, 255, 255, 0.08);
+    box-shadow: 0 28px 70px rgba(0, 0, 0, 0.28);
+  }
+
+  .about-portrait-accent {
+    position: absolute;
+    top: -14px;
+    right: -13px;
+    width: 82px;
+    height: 82px;
+    border-top: 4px solid var(--about-saffron);
+    border-right: 4px solid var(--about-saffron);
+    border-radius: 0 18px 0 0;
+    pointer-events: none;
+  }
+
+  .about-portrait {
+    display: block;
     width: 100%;
-    padding-left: 30px;
-    padding-right: 15px;
+    height: auto;
+    aspect-ratio: 4 / 4.65;
+    border-radius: 18px;
+    object-fit: cover;
+    object-position: 43% center;
   }
 
-  .timeline-item.right {
-    left: 0;
+  .about-portrait-caption {
+    position: absolute;
+    right: 22px;
+    bottom: 22px;
+    left: 22px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 13px 15px;
+    border: 1px solid rgba(255, 255, 255, 0.24);
+    border-radius: 15px;
+    background: rgba(22, 35, 44, 0.78);
+    color: #fff;
+    backdrop-filter: blur(12px);
   }
 
-  .timeline-item.left {
-    text-align: left;
+  .about-location-icon {
+    display: grid;
+    flex: 0 0 38px;
+    width: 38px;
+    height: 38px;
+    place-items: center;
+    border-radius: 12px;
+    background: rgba(243, 112, 33, 0.2);
+    color: #ffc08e;
   }
 
-  .timeline-item::before {
-    left: 2px;
+  .about-portrait-caption strong,
+  .about-portrait-caption small,
+  .about-signoff strong,
+  .about-signoff small {
+    display: block;
   }
-}</style>
-
-<!-- ================= MISSION & VISION ================= -->
-<section class="py-5 mission-vision-section">
-  <div class="container">
-
-    <!-- Heading -->
-    <div class="text-center mb-5">
-      <h2 class="fw-bold" style="color:#f37021;">
-        Our Mission & Vision
-      </h2>
-      <p class="text-muted">
-        Driving inclusive development with clear purpose and long-term vision
-      </p>
-    </div>
-
-    <div class="row g-4">
-
-      <!-- MISSION -->
-      <div class="col-md-6">
-        <div class="mv-card h-100">
-          
-          <div class="mv-icon">
-            <i class="bi bi-bullseye"></i>
-          </div>
-
-          <h4 class="fw-bold mb-3">Our Mission</h4>
-
-          <p>
-            To serve as an effective bridge between the people and the government, ensuring that every voice is heard and every need is addressed. We are committed to creating an inclusive, prosperous, and sustainable constituency where development reaches all sections of society.
-          </p>
-
-          <p class="mb-0">
-            Our mission is to facilitate holistic development by focusing on infrastructure, education, healthcare, and economic opportunities while maintaining the highest standards of transparency and accountability.
-          </p>
-
-        </div>
-      </div>
-
-      <!-- VISION -->
-      <div class="col-md-6">
-        <div class="mv-card h-100">
-          
-          <div class="mv-icon">
-            <i class="bi bi-eye"></i>
-          </div>
-
-          <h4 class="fw-bold mb-3">Our Vision</h4>
-
-          <p>
-            We envision a constituency where every citizen has access to quality education, affordable healthcare, modern infrastructure, and economic opportunities.
-          </p>
-
-          <p>
-            A place where traditional values coexist with progressive development, and where the youth have the tools and resources to build a better future.
-          </p>
-
-          <p class="mb-0">
-            Through collaborative governance and community participation, we aim to create a model constituency that serves as a benchmark for inclusive and sustainable development.
-          </p>
-
-        </div>
-      </div>
-
-    </div>
-
-  </div>
-</section>
-<style>/* SECTION BACKGROUND */
-.mission-vision-section {
-  background: linear-gradient(to right, #fff8f2, #ffffff);
-}
-
-/* CARD DESIGN */
-.mv-card {
-  background: rgba(255, 255, 255, 0.7);
-  backdrop-filter: blur(12px);
-  border-radius: 15px;
-  padding: 30px;
-  box-shadow: 0 10px 30px rgba(0,0,0,0.1);
-  transition: 0.4s;
-  border: 1px solid rgba(243,112,33,0.2);
-}
-
-/* HOVER EFFECT */
-.mv-card:hover {
-  transform: translateY(-10px) scale(1.02);
-  box-shadow: 0 20px 50px rgba(0,0,0,0.2);
-}
-
-/* ICON */
-.mv-icon {
-  font-size: 40px;
-  color: #f37021;
-  margin-bottom: 15px;
-}</style>
-
-
-<!-- core values -->
- <section class="py-5 bg-light">
-  <div class="container">
-
-    <!-- Heading -->
-    <div class="text-center mb-5">
-      <h2 class="fw-bold" style="color:#f37021;">
-        Core Values
-      </h2>
-      <p class="text-muted">
-        Principles that guide every decision and action
-      </p>
-    </div>
-
-    <div class="row g-4">
-
-      <!-- CARD 1 -->
-      <div class="col-md-6">
-        <div class="value-card d-flex align-items-start">
-          <div class="icon-box">
-            <i class="bi bi-heart"></i>
-          </div>
-          <div>
-            <h5 class="fw-bold">Service to people</h5>
-            <p class="text-muted mb-0">
-              Putting the needs and welfare of constituents above all else
-            </p>
-          </div>
-        </div>
-      </div>
-
-      <!-- CARD 2 -->
-      <div class="col-md-6">
-        <div class="value-card d-flex align-items-start">
-          <div class="icon-box">
-            <i class="bi bi-shield-check"></i>
-          </div>
-          <div>
-            <h5 class="fw-bold">Transparency</h5>
-            <p class="text-muted mb-0">
-              Maintaining open communication and accountability in all actions
-            </p>
-          </div>
-        </div>
-      </div>
-
-      <!-- CARD 3 -->
-      <div class="col-md-6">
-        <div class="value-card d-flex align-items-start">
-          <div class="icon-box">
-            <i class="bi bi-bullseye"></i>
-          </div>
-          <div>
-            <h5 class="fw-bold">Results-driven approach</h5>
-            <p class="text-muted mb-0">
-              Focusing on measurable outcomes that improve quality of life
-            </p>
-          </div>
-        </div>
-      </div>
-
-      <!-- CARD 4 -->
-      <div class="col-md-6">
-        <div class="value-card d-flex align-items-start">
-          <div class="icon-box">
-            <i class="bi bi-award"></i>
-          </div>
-          <div>
-            <h5 class="fw-bold">Excellence</h5>
-            <p class="text-muted mb-0">
-              Striving for the highest standards in governance and development
-            </p>
-          </div>
-        </div>
-      </div>
-
-    </div>
-
-  </div>
-<style>.value-card {
-  background: #ffffff;
-  padding: 20px;
-  border-radius: 12px;
-  border: 1px solid #eaeaea;
-  box-shadow: 0 5px 15px rgba(0,0,0,0.05);
-  transition: 0.3s;
-  gap: 15px;
-}
-
-.value-card:hover {
-  transform: translateY(-6px);
-  box-shadow: 0 15px 30px rgba(0,0,0,0.1);
-}
-
-/* Icon box */
-.icon-box {
-  min-width: 55px;
-  height: 55px;
-  background: #fff4ec;
-  border-radius: 12px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-
-.icon-box i {
-  font-size: 22px;
-  color: #f37021;
-}</style>
-<!-- QUOTE -->
-
-
-<section class="py-5 bg-light">
-  <div class="container">
-
-    <!-- Heading -->
-    <div class="text-center mb-5">
-      <h2 class="fw-bold" style="color:#f37021;">
-        Major Achievements & Awards
-      </h2>
-      <p class="text-muted">
-        Recognitions earned through dedication and impactful governance
-      </p>
-    </div>
-
-    <!-- Center Card -->
-    <div class="row justify-content-center">
-      <div class="col-md-8">
-
-        <div class="award-card">
-
-          <!-- ITEM 1 -->
-          <div class="award-item d-flex align-items-center">
-            <div class="award-icon">
-              <i class="bi bi-award"></i>
-            </div>
-            <p class="mb-0">State Award for Best Constituency Development (2019)</p>
-          </div>
-
-          <!-- ITEM 2 -->
-          <div class="award-item d-flex align-items-center">
-            <div class="award-icon">
-              <i class="bi bi-award"></i>
-            </div>
-            <p class="mb-0">Recognition for Digital Literacy Initiative (2020)</p>
-          </div>
-
-          <!-- ITEM 3 -->
-          <div class="award-item d-flex align-items-center">
-            <div class="award-icon">
-              <i class="bi bi-award"></i>
-            </div>
-            <p class="mb-0">Outstanding Contribution to Rural Healthcare (2021)</p>
-          </div>
-
-          <!-- ITEM 4 -->
-          <div class="award-item d-flex align-items-center">
-            <div class="award-icon">
-              <i class="bi bi-award"></i>
-            </div>
-            <p class="mb-0">Excellence in Infrastructure Development (2023)</p>
-          </div>
-
-          <!-- ITEM 5 -->
-          <div class="award-item d-flex align-items-center">
-            <div class="award-icon">
-              <i class="bi bi-award"></i>
-            </div>
-            <p class="mb-0">Community Service Award (2024)</p>
-          </div>
-
-        </div>
-
-      </div>
-    </div>
-
-  </div>
-</section>
-<style>/* Main card */
-.award-card {
-  background: #ffffff;
-  border-radius: 14px;
-  padding: 25px 30px;
-  box-shadow: 0 10px 30px rgba(0,0,0,0.08);
-}
-
-/* Each item */
-.award-item {
-  padding: 15px 0;
-  border-bottom: 1px solid #eee;
-  gap: 15px;
-}
-
-/* Remove last border */
-.award-item:last-child {
-  border-bottom: none;
-}
-
-/* Icon */
-.award-icon {
-  min-width: 45px;
-  height: 45px;
-  background: #fff4ec;
-  border-radius: 10px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-
-.award-icon i {
-  color: #f37021;
-  font-size: 20px;
-}
-
-/* Hover effect */
-.award-item:hover {
-  transform: translateX(5px);
-  transition: 0.3s;
-}</style>
-
-<section class="py-5">
-  <div class="container">
-
-    <div class="row align-items-center">
-
-      <!-- LEFT CONTENT -->
-      <div class="col-md-6">
-
-        <h2 class="fw-bold mb-3" style="color:#f37021;">
-          Constituency Development Agenda
-        </h2>
-
-        <p class="text-muted">
-          Our comprehensive plan focuses on sustainable infrastructure, quality education, accessible healthcare, economic growth, and environmental conservation. Every initiative is designed with input from community stakeholders to ensure it addresses real needs and creates lasting impact.
-        </p>
-
-        <p class="text-muted">
-          Through systematic planning, efficient execution, and continuous monitoring, we are building a constituency that offers opportunity and prosperity for all its residents.
-        </p>
-
-      </div>
-
-      <!-- RIGHT VISUAL / ICON BLOCKS -->
-      <div class="col-md-6">
-
-        <div class="row g-3">
-
-          <div class="col-6">
-            <div class="agenda-box text-center">
-              <i class="bi bi-building"></i>
-              <p>Infrastructure</p>
-            </div>
-          </div>
-
-          <div class="col-6">
-            <div class="agenda-box text-center">
-              <i class="bi bi-mortarboard"></i>
-              <p>Education</p>
-            </div>
-          </div>
-
-          <div class="col-6">
-            <div class="agenda-box text-center">
-              <i class="bi bi-heart-pulse"></i>
-              <p>Healthcare</p>
-            </div>
-          </div>
-
-          <div class="col-6">
-            <div class="agenda-box text-center">
-              <i class="bi bi-graph-up"></i>
-              <p>Economic Growth</p>
-            </div>
-          </div>
-
-        </div>
-
-      </div>
-
-    </div>
-
-  </div>
-</section>
-<style>.agenda-box {
-  background: #fff;
-  padding: 25px;
-  border-radius: 12px;
-  border: 1px solid #eee;
-  transition: 0.3s;
-}
-
-.agenda-box i {
-  font-size: 30px;
-  color: #f37021;
-  margin-bottom: 10px;
-}
-
-.agenda-box:hover {
-  transform: translateY(-5px);
-  box-shadow: 0 10px 25px rgba(0,0,0,0.1);
-}</style>
-
-<section class="quote-section text-center">
-
-  <div class="container">
-
-    <div class="quote-box">
-
-      <!-- Quote Icon -->
-      <div class="quote-icon">
-        <i class="bi bi-quote"></i>
-      </div>
-
-      <!-- Quote Text -->
-      <p class="quote-text">
-        “Development with transparency and service to people 
-        is the foundation of true leadership.”
-      </p>
-
-      <!-- Signature -->
-      <div class="quote-author">
-        <img src="{% static 'images/signature.png' %}" alt="Signature">
-        <h6 class="mt-2 mb-0 fw-bold">Sachin Kalyanshetti</h6>
-        <small>MLA, Akkalkot Constituency</small>
-      </div>
-
-    </div>
-
-  </div>
-
-</section>
-<style>.quote-section {
-  background: linear-gradient(135deg, #ff9933, #f37021);
-  padding: 80px 0;
-  color: white;
-}
-
-.quote-box {
-  max-width: 800px;
-  margin: auto;
-}
-
-.quote-icon i {
-  font-size: 40px;
-  opacity: 0.8;
-  margin-bottom: 20px;
-}
-
-.quote-text {
-  font-size: 24px;
-  font-style: italic;
-  line-height: 1.6;
-}
-
-.quote-author img {
-  height: 40px;
-  margin-top: 20px;
-}</style>
-<script>
-
-/* Reveal animation */
-
-function reveal(){
-document.querySelectorAll(".reveal").forEach(el=>{
-const top=el.getBoundingClientRect().top;
-if(top<window.innerHeight-100){
-el.classList.add("active");
-}
-});
-}
-
-window.addEventListener("scroll",reveal);
-reveal();
-
-
-/* Counter animation */
-
-const counters=document.querySelectorAll(".counter");
-
-counters.forEach(counter=>{
-
-const update=()=>{
-const target=+counter.getAttribute("data-target");
-const count=+counter.innerText;
-const inc=target/200;
-
-if(count<target){
-counter.innerText=Math.ceil(count+inc);
-setTimeout(update,10);
-}
-else{
-counter.innerText=target.toLocaleString();
-}
-}
-
-update();
-
-});
-
-</script>
 
+  .about-portrait-caption strong {
+    font-size: 0.9rem;
+  }
+
+  .about-portrait-caption small {
+    margin-top: 2px;
+    color: rgba(255, 255, 255, 0.72);
+    font-size: 0.78rem;
+  }
+
+  .about-biography,
+  .about-impact,
+  .about-connect {
+    padding: clamp(3.5rem, 7vw, 5.5rem) 0;
+  }
+
+  .about-biography {
+    background: #fff;
+  }
+
+  .about-biography h2,
+  .about-section-heading h2,
+  .about-connect h2 {
+    color: var(--about-ink);
+    font-size: clamp(1.8rem, 3.2vw, 2.65rem);
+    font-weight: 800;
+    letter-spacing: -0.035em;
+    line-height: 1.18;
+  }
+
+  .about-biography h2 {
+    max-width: 680px;
+    margin: 10px 0 20px;
+  }
+
+  .about-biography p {
+    max-width: 700px;
+    color: #596873;
+    font-size: 1rem;
+    line-height: 1.8;
+  }
+
+  .about-biography .about-biography-close {
+    margin-bottom: 22px;
+    color: var(--about-ink);
+    font-weight: 700;
+  }
+
+  .about-signoff {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-top: 24px;
+  }
+
+  .about-signoff-mark {
+    display: grid;
+    flex: 0 0 46px;
+    width: 46px;
+    height: 46px;
+    place-items: center;
+    border: 1px solid rgba(243, 112, 33, 0.18);
+    border-radius: 50%;
+    background: #fff2e8;
+    color: #c85a18;
+    font-size: 0.8rem;
+    font-weight: 800;
+  }
+
+  .about-signoff strong {
+    color: var(--about-ink);
+    font-size: 0.94rem;
+  }
+
+  .about-signoff small {
+    margin-top: 2px;
+    color: var(--about-muted);
+    font-size: 0.8rem;
+  }
+
+  .about-focus-card {
+    height: 100%;
+    padding: clamp(24px, 3vw, 34px);
+    border: 1px solid rgba(243, 112, 33, 0.14);
+    border-radius: 22px;
+    background: linear-gradient(145deg, #fffaf6, #fff);
+    box-shadow: 0 18px 44px rgba(31, 42, 51, 0.08);
+  }
+
+  .about-focus-icon {
+    display: grid;
+    width: 48px;
+    height: 48px;
+    margin-bottom: 20px;
+    place-items: center;
+    border-radius: 15px;
+    background: #fff0e4;
+    color: #d85f15;
+    font-size: 1.15rem;
+  }
+
+  .about-focus-card h3 {
+    margin: 8px 0 20px;
+    color: var(--about-ink);
+    font-size: 1.35rem;
+    font-weight: 800;
+    line-height: 1.3;
+  }
+
+  .about-focus-list {
+    display: grid;
+    gap: 17px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .about-focus-list li {
+    display: flex;
+    align-items: flex-start;
+    gap: 13px;
+  }
+
+  .about-focus-list li > i {
+    display: grid;
+    flex: 0 0 36px;
+    width: 36px;
+    height: 36px;
+    margin-top: 1px;
+    place-items: center;
+    border-radius: 11px;
+    background: #f1f5f7;
+    color: #526977;
+    font-size: 0.9rem;
+  }
+
+  .about-focus-list strong,
+  .about-focus-list small {
+    display: block;
+  }
+
+  .about-focus-list strong {
+    color: var(--about-ink);
+    font-size: 0.92rem;
+  }
+
+  .about-focus-list small {
+    margin-top: 2px;
+    color: var(--about-muted);
+    font-size: 0.84rem;
+    line-height: 1.55;
+  }
+
+  .about-focus-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    margin-top: 24px;
+    color: #c85a18;
+    font-size: 0.9rem;
+    font-weight: 800;
+  }
+
+  .about-focus-link i {
+    transition: transform 0.2s ease;
+  }
+
+  .about-focus-link:hover {
+    color: #a9430d;
+  }
+
+  .about-focus-link:hover i {
+    transform: translateX(4px);
+  }
+
+  .about-timeline {
+    padding: clamp(3.5rem, 7vw, 5.5rem) 0;
+    background: #f7f9fa;
+  }
+
+  .about-timeline-list {
+    position: relative;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 22px;
+    max-width: 860px;
+    margin: 0 auto;
+    padding: 0;
+    list-style: none;
+  }
+
+  .about-timeline-list::before {
+    position: absolute;
+    top: 24px;
+    right: 25%;
+    left: 25%;
+    height: 2px;
+    background: linear-gradient(90deg, #f37021, #cdd7dc);
+    content: "";
+  }
+
+  .about-timeline-list li {
+    position: relative;
+    padding-top: 52px;
+  }
+
+  .about-timeline-list li::before {
+    position: absolute;
+    top: 15px;
+    left: calc(50% - 9px);
+    z-index: 1;
+    width: 20px;
+    height: 20px;
+    border: 5px solid #fff;
+    border-radius: 50%;
+    background: var(--about-saffron);
+    box-shadow: 0 0 0 1px rgba(243, 112, 33, 0.3);
+    content: "";
+  }
+
+  .about-timeline-card {
+    height: 100%;
+    padding: 23px;
+    border: 1px solid var(--about-border);
+    border-radius: 18px;
+    background: #fff;
+    box-shadow: 0 12px 30px rgba(31, 42, 51, 0.06);
+    text-align: center;
+    transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+  }
+
+  .about-timeline-card:hover {
+    transform: translateY(-5px);
+    border-color: rgba(243, 112, 33, 0.28);
+    box-shadow: 0 19px 36px rgba(31, 42, 51, 0.1);
+  }
+
+  .about-timeline-year {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 76px;
+    min-height: 34px;
+    margin-bottom: 12px;
+    padding: 6px 12px;
+    border-radius: 999px;
+    background: #fff0e4;
+    color: #c85a18;
+    font-size: 0.83rem;
+    font-weight: 800;
+  }
+
+  .about-timeline-card h3 {
+    margin: 0 0 7px;
+    color: var(--about-ink);
+    font-size: 1.1rem;
+    font-weight: 800;
+  }
+
+  .about-timeline-card p {
+    max-width: 340px;
+    margin: 0 auto;
+    color: var(--about-muted);
+    font-size: 0.9rem;
+    line-height: 1.65;
+  }
+
+  .about-impact {
+    background: linear-gradient(140deg, #f6f8fa 0%, #fff8f1 100%);
+  }
+
+  .about-section-heading {
+    max-width: 700px;
+    margin: 0 auto 30px;
+    text-align: center;
+  }
+
+  .about-section-heading h2 {
+    margin: 10px 0;
+  }
+
+  .about-section-heading p {
+    margin: 0;
+    color: var(--about-muted);
+  }
+
+  .about-stat-card {
+    height: 100%;
+    padding: 25px 22px;
+    border: 1px solid var(--about-border);
+    border-radius: 20px;
+    background: #fff;
+    box-shadow: 0 12px 30px rgba(31, 42, 51, 0.06);
+    text-align: center;
+    transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+  }
+
+  .about-stat-card:hover {
+    transform: translateY(-6px);
+    border-color: rgba(243, 112, 33, 0.28);
+    box-shadow: 0 20px 38px rgba(31, 42, 51, 0.12);
+  }
+
+  .about-stat-icon {
+    display: grid;
+    width: 48px;
+    height: 48px;
+    margin: 0 auto 14px;
+    place-items: center;
+    border-radius: 15px;
+    background: #fff0e4;
+    color: #d85f15;
+    font-size: 1.1rem;
+  }
+
+  .about-stat-value {
+    display: block;
+    color: var(--about-ink);
+    font-size: clamp(1.8rem, 3.2vw, 2.5rem);
+    font-weight: 800;
+    letter-spacing: -0.04em;
+    line-height: 1.15;
+  }
+
+  .about-stat-card h3 {
+    margin: 8px 0 0;
+    color: var(--about-muted);
+    font-size: 0.92rem;
+    font-weight: 700;
+  }
+
+  .about-connect {
+    background: #fff;
+  }
+
+  .about-connect-card {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 28px;
+    padding: clamp(26px, 5vw, 44px);
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    border-radius: 24px;
+    background:
+      radial-gradient(circle at 90% 12%, rgba(243, 112, 33, 0.2), transparent 27%),
+      linear-gradient(120deg, #172630, #2b4652);
+    box-shadow: 0 20px 45px rgba(23, 38, 48, 0.16);
+  }
+
+  .about-connect-kicker {
+    color: #ffc08e;
+  }
+
+  .about-connect h2 {
+    margin: 8px 0;
+    color: #fff;
+    font-size: clamp(1.6rem, 3vw, 2.2rem);
+  }
+
+  .about-connect p {
+    margin: 0;
+    color: rgba(255, 255, 255, 0.76);
+  }
+
+  .about-connect-button {
+    flex: 0 0 auto;
+    background: var(--about-saffron);
+    color: #fff;
+  }
+
+  .about-connect-button:hover {
+    background: #df6419;
+    box-shadow: 0 12px 24px rgba(243, 112, 33, 0.25);
+    color: #fff;
+  }
+
+  @media (max-width: 991.98px) {
+    .about-portrait-frame {
+      max-width: 520px;
+    }
+
+  }
+
+  @media (max-width: 575.98px) {
+    .about-hero {
+      padding: 3.25rem 0 3.75rem;
+    }
+
+    .about-hero-actions {
+      display: grid;
+      grid-template-columns: 1fr;
+    }
+
+    .about-button {
+      width: 100%;
+    }
+
+    .about-profile-facts {
+      gap: 8px;
+      margin-top: 22px;
+    }
+
+    .about-profile-facts > div {
+      padding: 10px;
+    }
+
+    .about-profile-facts dd {
+      font-size: 0.84rem;
+    }
+
+    .about-portrait-frame {
+      padding: 8px;
+      border-radius: 20px;
+    }
+
+    .about-portrait {
+      border-radius: 14px;
+    }
+
+    .about-portrait-caption {
+      right: 17px;
+      bottom: 17px;
+      left: 17px;
+    }
+
+    .about-connect-card {
+      align-items: stretch;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .about-timeline-list {
+      grid-template-columns: 1fr;
+      gap: 13px;
+      padding-left: 30px;
+    }
+
+    .about-timeline-list::before {
+      top: 20px;
+      right: auto;
+      bottom: 20px;
+      left: 8px;
+      width: 2px;
+      height: auto;
+      background: linear-gradient(180deg, #f37021, #cdd7dc);
+    }
+
+    .about-timeline-list li {
+      padding: 0;
+    }
+
+    .about-timeline-list li::before {
+      top: 18px;
+      left: -30px;
+    }
+
+    .about-timeline-card {
+      padding: 19px;
+      text-align: left;
+    }
+
+    .about-timeline-card p {
+      margin: 0;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .about-page *,
+    .about-page *::before,
+    .about-page *::after {
+      scroll-behavior: auto !important;
+      transition-duration: 0.01ms !important;
+    }
+
+    .about-button:hover,
+    .about-stat-card:hover,
+    .about-timeline-card:hover,
+    .about-focus-link:hover i {
+      transform: none;
+    }
+  }
+</style>
 {% endblock %}

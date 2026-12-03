@@ -682,10 +682,10 @@ Manage, monitor and resolve citizen complaints efficiently.
                         class="form-select">
 
                     <option value="">All Status</option>
-                    <option value="Pending">Pending</option>
-                    <option value="In Progress">In Progress</option>
-                    <option value="Completed">Completed</option>
-                    <option value="Rejected">Rejected</option>
+                    <option value="Pending" {% if request.GET.status == "Pending" %}selected{% endif %}>Pending</option>
+                    <option value="In Progress" {% if request.GET.status == "In Progress" %}selected{% endif %}>In Progress</option>
+                    <option value="Completed" {% if request.GET.status == "Completed" %}selected{% endif %}>Completed</option>
+                    <option value="Rejected" {% if request.GET.status == "Rejected" %}selected{% endif %}>Rejected</option>
 
                 </select>
 
@@ -695,6 +695,7 @@ Manage, monitor and resolve citizen complaints efficiently.
 
                 <input type="date"
                        name="date"
+                       value="{{ request.GET.date }}"
                        class="form-control">
 
             </div>
@@ -728,6 +729,43 @@ Manage, monitor and resolve citizen complaints efficiently.
 
     </form>
 
+</div>
+
+<div class="table-responsive mt-4">
+    <table class="table table-hover align-middle">
+        <thead class="table-dark">
+            <tr>
+                <th>Citizen</th>
+                <th>Contact</th>
+                <th>Village / subject</th>
+                <th>Priority</th>
+                <th>Status</th>
+                <th>Submitted</th>
+                <th></th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for issue in issues %}
+            <tr>
+                <td>{{ issue.name }}</td>
+                <td>
+                    <a href="tel:{{ issue.mobile }}">{{ issue.mobile }}</a>
+                    {% if issue.email %}<br><a href="mailto:{{ issue.email }}">{{ issue.email }}</a>{% endif %}
+                </td>
+                <td>{{ issue.village }}<br><strong>{{ issue.subject }}</strong></td>
+                <td>{{ issue.priority }}</td>
+                <td>{{ issue.status }}</td>
+                <td>{{ issue.created_at|date:"d M Y, H:i" }}</td>
+                <td class="text-nowrap">
+                    <a class="btn btn-sm btn-outline-primary" href="{% url 'issue_detail' issue.pk %}">View</a>
+                    <a class="btn btn-sm btn-outline-warning" href="{% url 'issue_edit' issue.pk %}">Edit</a>
+                </td>
+            </tr>
+            {% empty %}
+            <tr><td class="text-center text-muted py-4" colspan="7">No public issues found.</td></tr>
+            {% endfor %}
+        </tbody>
+    </table>
 </div>
 
 {% endblock %}

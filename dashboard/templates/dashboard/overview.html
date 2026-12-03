@@ -1,0 +1,147 @@
+{% extends 'dashboard/base.html' %}
+
+{% block title %}Dashboard overview{% endblock %}
+{% block page_title %}Overview{% endblock %}
+{% block page_subtitle %}Welcome back, {{ request.user.username }}. Here is what needs attention today.{% endblock %}
+
+{% block content %}
+<div class="row g-3 mb-4">
+    <div class="col-sm-6 col-xl-3">
+        <a class="metric-card" href="{% url 'issue_list' %}?status=Pending">
+            <span class="metric-icon"><i class="fa-solid fa-clipboard-list"></i></span>
+            <span>
+                <span class="metric-value">{{ pending_issue_count }}</span>
+                <span class="metric-label d-block">Issues awaiting action</span>
+                <span class="metric-note d-block">of {{ issue_count }} total issues</span>
+            </span>
+        </a>
+    </div>
+    <div class="col-sm-6 col-xl-3">
+        <a class="metric-card" href="{% url 'contact_list' %}?status=Unread">
+            <span class="metric-icon"><i class="fa-solid fa-envelope"></i></span>
+            <span>
+                <span class="metric-value">{{ unread_contact_count }}</span>
+                <span class="metric-label d-block">Unread messages</span>
+                <span class="metric-note d-block">of {{ contact_count }} total messages</span>
+            </span>
+        </a>
+    </div>
+    <div class="col-sm-6 col-xl-3">
+        <a class="metric-card" href="{% url 'join_list' %}?reviewed=no">
+            <span class="metric-icon"><i class="fa-solid fa-user-clock"></i></span>
+            <span>
+                <span class="metric-value">{{ join_pending_count }}</span>
+                <span class="metric-label d-block">Registrations to review</span>
+                <span class="metric-note d-block">of {{ join_count }} total registrations</span>
+            </span>
+        </a>
+    </div>
+    <div class="col-sm-6 col-xl-3">
+        <a class="metric-card" href="{% url 'service_list' %}">
+            <span class="metric-icon"><i class="fa-solid fa-layer-group"></i></span>
+            <span>
+                <span class="metric-value">{{ service_count }}</span>
+                <span class="metric-label d-block">Active services</span>
+                <span class="metric-note d-block">Currently published</span>
+            </span>
+        </a>
+    </div>
+</div>
+
+<section class="admin-card p-3 p-lg-4 mb-4">
+    <div class="d-flex flex-wrap align-items-center justify-content-between gap-3 mb-3">
+        <div>
+            <h2 class="h6 fw-bold mb-1">Content at a glance</h2>
+            <p class="text-secondary small mb-0">Manage the information visitors see on your website.</p>
+        </div>
+        <div class="d-flex flex-wrap gap-2">
+            <a class="btn btn-sm btn-outline-secondary" href="{% url 'visitor_analytics' %}">
+                <i class="fa-solid fa-chart-line me-1"></i> Visitors today <span class="badge text-bg-light ms-1">{{ today_visitor_count }}</span>
+            </a>
+            <a class="btn btn-sm btn-outline-secondary" href="{% url 'gallery_list' %}">
+                <i class="fa-solid fa-images me-1"></i> Gallery <span class="badge text-bg-light ms-1">{{ gallery_count }}</span>
+            </a>
+            <a class="btn btn-sm btn-outline-secondary" href="{% url 'news_list' %}">
+                <i class="fa-solid fa-newspaper me-1"></i> News <span class="badge text-bg-light ms-1">{{ news_count }}</span>
+            </a>
+            <a class="btn btn-sm btn-outline-secondary" href="{% url 'service_list' %}">
+                <i class="fa-solid fa-layer-group me-1"></i> Services <span class="badge text-bg-light ms-1">{{ service_count }}</span>
+            </a>
+        </div>
+    </div>
+    <div class="d-flex flex-wrap gap-2">
+        <a class="btn btn-warning btn-sm" href="{% url 'news_add' %}"><i class="fa-solid fa-plus me-1"></i> Add news</a>
+        <a class="btn btn-outline-secondary btn-sm" href="{% url 'service_add' %}"><i class="fa-solid fa-plus me-1"></i> Add service</a>
+        <a class="btn btn-outline-secondary btn-sm" href="{% url 'gallery_add' %}"><i class="fa-solid fa-plus me-1"></i> Add gallery image</a>
+    </div>
+</section>
+
+<div class="row g-3">
+    <div class="col-xl-4">
+        <section class="admin-card queue-card">
+            <div class="queue-card-header">
+                <h2><i class="fa-solid fa-clipboard-list text-warning me-2"></i>Recent public issues</h2>
+                <a href="{% url 'issue_list' %}">All issues <i class="fa-solid fa-arrow-right ms-1"></i></a>
+            </div>
+            {% if latest_issues %}
+                <ul class="queue-list">
+                    {% for issue in latest_issues %}
+                        <li>
+                            <a href="{% url 'issue_detail' issue.pk %}">
+                                <span class="queue-item-title">{{ issue.subject }}</span>
+                                <span class="queue-item-meta">{{ issue.village }} · {{ issue.created_at|date:"d M Y" }} · {{ issue.status }}</span>
+                            </a>
+                        </li>
+                    {% endfor %}
+                </ul>
+            {% else %}
+                <p class="queue-empty mb-0">No public issues have been submitted yet.</p>
+            {% endif %}
+        </section>
+    </div>
+    <div class="col-xl-4">
+        <section class="admin-card queue-card">
+            <div class="queue-card-header">
+                <h2><i class="fa-solid fa-envelope text-warning me-2"></i>Recent messages</h2>
+                <a href="{% url 'contact_list' %}">All messages <i class="fa-solid fa-arrow-right ms-1"></i></a>
+            </div>
+            {% if latest_contacts %}
+                <ul class="queue-list">
+                    {% for contact in latest_contacts %}
+                        <li>
+                            <a href="{% url 'contact_detail' contact.pk %}">
+                                <span class="queue-item-title">{{ contact.subject }}</span>
+                                <span class="queue-item-meta">{{ contact.name }} · {{ contact.created_at|date:"d M Y" }} · {{ contact.status }}</span>
+                            </a>
+                        </li>
+                    {% endfor %}
+                </ul>
+            {% else %}
+                <p class="queue-empty mb-0">No contact messages have been received yet.</p>
+            {% endif %}
+        </section>
+    </div>
+    <div class="col-xl-4">
+        <section class="admin-card queue-card">
+            <div class="queue-card-header">
+                <h2><i class="fa-solid fa-users text-warning me-2"></i>Needs review</h2>
+                <a href="{% url 'join_list' %}?reviewed=no">All registrations <i class="fa-solid fa-arrow-right ms-1"></i></a>
+            </div>
+            {% if pending_joins %}
+                <ul class="queue-list">
+                    {% for member in pending_joins %}
+                        <li>
+                            <a href="{% url 'join_detail' member.pk %}">
+                                <span class="queue-item-title">{{ member.name }}</span>
+                                <span class="queue-item-meta">{{ member.address|truncatechars:50 }} · {{ member.created_at|date:"d M Y" }}</span>
+                            </a>
+                        </li>
+                    {% endfor %}
+                </ul>
+            {% else %}
+                <p class="queue-empty mb-0">All registrations have been reviewed.</p>
+            {% endif %}
+        </section>
+    </div>
+</div>
+{% endblock %}

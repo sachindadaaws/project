@@ -1,0 +1,68 @@
+{% extends 'dashboard/base.html' %}
+
+{% block title %}Join Registrations{% endblock %}
+{% block page_title %}Join Registrations{% endblock %}
+{% block page_subtitle %}Review requests from people who want to support community initiatives.{% endblock %}
+
+{% block content %}
+<div class="card shadow-sm border-0 rounded-4">
+    <div class="card-body">
+        <form method="get" class="row g-3 mb-4">
+            <div class="col-md-6">
+                <input class="form-control" type="search" name="search" value="{{ request.GET.search }}" placeholder="Search name, email, phone or area">
+            </div>
+            <div class="col-md-3">
+                <select class="form-select" name="reviewed">
+                    <option value="">All registrations</option>
+                    <option value="no" {% if request.GET.reviewed == "no" %}selected{% endif %}>Needs review</option>
+                    <option value="yes" {% if request.GET.reviewed == "yes" %}selected{% endif %}>Reviewed</option>
+                </select>
+            </div>
+            <div class="col-md-3 d-flex gap-2">
+                <button class="btn btn-primary" type="submit">Filter</button>
+                <a class="btn btn-outline-secondary" href="{% url 'join_list' %}">Reset</a>
+            </div>
+        </form>
+
+        <p class="text-muted">{{ total_count }} registration{{ total_count|pluralize }} shown · {{ pending_count }} need review</p>
+
+        <div class="table-responsive">
+            <table class="table table-hover align-middle">
+                <thead>
+                    <tr>
+                        <th>Name</th>
+                        <th>Contact</th>
+                        <th>Area</th>
+                        <th>Submitted</th>
+                        <th>Review status</th>
+                        <th></th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for member in members %}
+                    <tr>
+                        <td>{{ member.name }}</td>
+                        <td>
+                            <a href="mailto:{{ member.email }}">{{ member.email }}</a><br>
+                            <a href="tel:{{ member.mobile_no }}">{{ member.mobile_no }}</a>
+                        </td>
+                        <td>{{ member.address }}</td>
+                        <td>{{ member.created_at|date:"d M Y, H:i" }}</td>
+                        <td>
+                            {% if member.is_reviewed %}
+                                <span class="badge bg-success">Reviewed</span>
+                            {% else %}
+                                <span class="badge bg-warning text-dark">Needs review</span>
+                            {% endif %}
+                        </td>
+                        <td><a class="btn btn-sm btn-outline-primary" href="{% url 'join_detail' member.pk %}">View</a></td>
+                    </tr>
+                    {% empty %}
+                    <tr><td class="text-center text-muted py-4" colspan="6">No join registrations found.</td></tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+{% endblock %}

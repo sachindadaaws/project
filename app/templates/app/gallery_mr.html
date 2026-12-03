@@ -1,587 +1,977 @@
 {% extends "app/base_mr.html" %}
 {% load static %}
 
-{% block title %}गॅलरी - सचिन{% endblock %}
+{% block title %}छायाचित्र संग्रह | सचिन कल्याणशेट्टी{% endblock %}
 
 {% block content %}
+<main class="photo-gallery">
+  <section class="gallery-hero" aria-labelledby="gallery-title">
+    <div class="container">
+      <span class="gallery-eyebrow"><span aria-hidden="true"></span> समाजासोबतचे काही क्षण</span>
+      <h1 id="gallery-title">छायाचित्र संग्रह</h1>
+      <p>महाराष्ट्रातील संस्मरणीय क्षण, विकास उपक्रम, सार्वजनिक कार्यक्रम, सामाजिक उपक्रम आणि मतदारसंघातील विविध कार्यक्रमांची छायाचित्रे पाहा.</p>
+    </div>
+  </section>
+
+  <section class="gallery-content" aria-labelledby="gallery-collection-title">
+    <div class="container">
+      <div class="gallery-section-heading">
+        <span class="gallery-section-kicker">संग्रह पाहा</span>
+        <h2 id="gallery-collection-title">लोक, ठिकाणे आणि सामूहिक प्रगती</h2>
+        <p>श्रेणी निवडा किंवा छायाचित्रावर क्लिक करून ते पूर्ण आकारात पाहा.</p>
+      </div>
+
+      <div class="gallery-filters" role="group" aria-label="छायाचित्र संग्रहातील श्रेणी निवडा">
+        <button type="button" class="gallery-filter-button is-active" data-filter="all" aria-pressed="true">सर्व छायाचित्रे</button>
+        <button type="button" class="gallery-filter-button" data-filter="development" aria-pressed="false">विकासकामे</button>
+        <button type="button" class="gallery-filter-button" data-filter="meetings" aria-pressed="false">सार्वजनिक सभा</button>
+        <button type="button" class="gallery-filter-button" data-filter="social" aria-pressed="false">सामाजिक कार्य</button>
+        <button type="button" class="gallery-filter-button" data-filter="campaigns" aria-pressed="false">प्रचार</button>
+      </div>
+
+      <p class="gallery-result-count" id="gallery-result-count" aria-live="polite">२७ पैकी ८ छायाचित्रे दाखवत आहोत</p>
+
+      <div class="row g-4" id="gallery-grid">
+        <div class="col-sm-6 col-lg-4 gallery-item" data-category="events">
+          <figure class="gallery-card">
+            <button
+              type="button"
+              class="gallery-image-button"
+              data-gallery-image="{% static 'images/g1.jpg' %}"
+              data-gallery-alt="समुदायाच्या मेळाव्यातील सार्वजनिक कार्यक्रमाचे छायाचित्र"
+              data-gallery-category="कार्यक्रम"
+              data-gallery-title="सार्वजनिक कार्यक्रम"
+              data-gallery-description="समुदायाचा मेळावा आणि नागरिकांशी संवाद"
+              aria-label="पूर्ण आकारात छायाचित्र पाहा: सार्वजनिक कार्यक्रम"
+              aria-haspopup="dialog">
+              <img src="{% static 'images/g1.jpg' %}" alt="समुदायाच्या मेळाव्यातील सार्वजनिक कार्यक्रमाचे छायाचित्र" loading="lazy" decoding="async">
+              <span class="gallery-zoom-icon" aria-hidden="true"><i class="fas fa-expand"></i></span>
+            </button>
+            <figcaption class="gallery-card-content">
+              <span class="gallery-category-label">कार्यक्रम</span>
+              <h3>सार्वजनिक कार्यक्रम</h3>
+              <p>समुदायाचा मेळावा आणि नागरिकांशी संवाद</p>
+            </figcaption>
+          </figure>
+        </div>
+
+        <div class="col-sm-6 col-lg-4 gallery-item" data-category="development">
+          <figure class="gallery-card">
+            <button
+              type="button"
+              class="gallery-image-button"
+              data-gallery-image="{% static 'images/g2.jpg' %}"
+              data-gallery-alt="विकास आणि जनकल्याण उपक्रमाचे छायाचित्र"
+              data-gallery-category="विकासकामे"
+              data-gallery-title="विकासकाम"
+              data-gallery-description="पायाभूत सुविधा आणि जनकल्याणाचा उपक्रम"
+              aria-label="पूर्ण आकारात छायाचित्र पाहा: विकासकाम"
+              aria-haspopup="dialog">
+              <img src="{% static 'images/g2.jpg' %}" alt="विकास आणि जनकल्याण उपक्रमाचे छायाचित्र" loading="lazy" decoding="async">
+              <span class="gallery-zoom-icon" aria-hidden="true"><i class="fas fa-expand"></i></span>
+            </button>
+            <figcaption class="gallery-card-content">
+              <span class="gallery-category-label">विकासकामे</span>
+              <h3>विकासकाम</h3>
+              <p>पायाभूत सुविधा आणि जनकल्याणाचा उपक्रम</p>
+            </figcaption>
+          </figure>
+        </div>
+
+        <div class="col-sm-6 col-lg-4 gallery-item" data-category="meetings">
+          <figure class="gallery-card">
+            <button
+              type="button"
+              class="gallery-image-button"
+              data-gallery-image="{% static 'images/g3.jpg' %}"
+              data-gallery-alt="समुदायातील नागरिकांसोबतची सार्वजनिक सभा"
+              data-gallery-category="सार्वजनिक सभा"
+              data-gallery-title="नागरिक बैठक"
+              data-gallery-description="स्थानिक नागरिक आणि प्रतिनिधींसोबत चर्चा"
+              aria-label="पूर्ण आकारात छायाचित्र पाहा: नागरिक बैठक"
+              aria-haspopup="dialog">
+              <img src="{% static 'images/g3.jpg' %}" alt="समुदायातील नागरिकांसोबतची सार्वजनिक सभा" loading="lazy" decoding="async">
+              <span class="gallery-zoom-icon" aria-hidden="true"><i class="fas fa-expand"></i></span>
+            </button>
+            <figcaption class="gallery-card-content">
+              <span class="gallery-category-label">सार्वजनिक सभा</span>
+              <h3>नागरिक बैठक</h3>
+              <p>स्थानिक नागरिक आणि प्रतिनिधींसोबत चर्चा</p>
+            </figcaption>
+          </figure>
+        </div>
+
+        <div class="col-sm-6 col-lg-4 gallery-item" data-category="social">
+          <figure class="gallery-card">
+            <button
+              type="button"
+              class="gallery-image-button"
+              data-gallery-image="{% static 'images/g4.jpg' %}"
+              data-gallery-alt="समुदाय कल्याण उपक्रमाचे छायाचित्र"
+              data-gallery-category="सामाजिक कार्य"
+              data-gallery-title="सामाजिक कल्याण"
+              data-gallery-description="नागरिक सहाय्य आणि कल्याणकारी मदतीचा उपक्रम"
+              aria-label="पूर्ण आकारात छायाचित्र पाहा: सामाजिक कल्याण"
+              aria-haspopup="dialog">
+              <img src="{% static 'images/g4.jpg' %}" alt="समुदाय कल्याण उपक्रमाचे छायाचित्र" loading="lazy" decoding="async">
+              <span class="gallery-zoom-icon" aria-hidden="true"><i class="fas fa-expand"></i></span>
+            </button>
+            <figcaption class="gallery-card-content">
+              <span class="gallery-category-label">सामाजिक कार्य</span>
+              <h3>सामाजिक कल्याण</h3>
+              <p>नागरिक सहाय्य आणि कल्याणकारी मदतीचा उपक्रम</p>
+            </figcaption>
+          </figure>
+        </div>
+
+        <div class="col-sm-6 col-lg-4 gallery-item" data-category="campaigns">
+          <figure class="gallery-card">
+            <button
+              type="button"
+              class="gallery-image-button"
+              data-gallery-image="{% static 'images/g5.jpg' %}"
+              data-gallery-alt="प्रचार आणि जनसंपर्क उपक्रम"
+              data-gallery-category="प्रचार"
+              data-gallery-title="प्रचार उपक्रम"
+              data-gallery-description="जनसंपर्क आणि मतदारसंघातील सहभागाचा उपक्रम"
+              aria-label="पूर्ण आकारात छायाचित्र पाहा: प्रचार उपक्रम"
+              aria-haspopup="dialog">
+              <img src="{% static 'images/g5.jpg' %}" alt="प्रचार आणि जनसंपर्क उपक्रम" loading="lazy" decoding="async">
+              <span class="gallery-zoom-icon" aria-hidden="true"><i class="fas fa-expand"></i></span>
+            </button>
+            <figcaption class="gallery-card-content">
+              <span class="gallery-category-label">प्रचार</span>
+              <h3>प्रचार उपक्रम</h3>
+              <p>जनसंपर्क आणि मतदारसंघातील सहभागाचा उपक्रम</p>
+            </figcaption>
+          </figure>
+        </div>
+
+        <div class="col-sm-6 col-lg-4 gallery-item" data-category="campaigns">
+          <figure class="gallery-card">
+            <button
+              type="button"
+              class="gallery-image-button"
+              data-gallery-image="{% static 'images/g6.jpg' %}"
+              data-gallery-alt="प्रचार आणि जनसंपर्क उपक्रम"
+              data-gallery-category="प्रचार"
+              data-gallery-title="प्रचार उपक्रम"
+              data-gallery-description="जनसंपर्क आणि मतदारसंघातील सहभागाचा उपक्रम"
+              aria-label="पूर्ण आकारात छायाचित्र पाहा: प्रचार उपक्रम"
+              aria-haspopup="dialog">
+              <img src="{% static 'images/g6.jpg' %}" alt="प्रचार आणि जनसंपर्क उपक्रम" loading="lazy" decoding="async">
+              <span class="gallery-zoom-icon" aria-hidden="true"><i class="fas fa-expand"></i></span>
+            </button>
+            <figcaption class="gallery-card-content">
+              <span class="gallery-category-label">प्रचार</span>
+              <h3>प्रचार उपक्रम</h3>
+              <p>जनसंपर्क आणि मतदारसंघातील सहभागाचा उपक्रम</p>
+            </figcaption>
+          </figure>
+        </div>
+
+        <div class="col-sm-6 col-lg-4 gallery-item" data-category="campaigns">
+          <figure class="gallery-card">
+            <button
+              type="button"
+              class="gallery-image-button"
+              data-gallery-image="{% static 'images/g7.jpg' %}"
+              data-gallery-alt="प्रचार आणि जनसंपर्क उपक्रम"
+              data-gallery-category="प्रचार"
+              data-gallery-title="प्रचार उपक्रम"
+              data-gallery-description="जनसंपर्क आणि मतदारसंघातील सहभागाचा उपक्रम"
+              aria-label="पूर्ण आकारात छायाचित्र पाहा: प्रचार उपक्रम"
+              aria-haspopup="dialog">
+              <img src="{% static 'images/g7.jpg' %}" alt="प्रचार आणि जनसंपर्क उपक्रम" loading="lazy" decoding="async">
+              <span class="gallery-zoom-icon" aria-hidden="true"><i class="fas fa-expand"></i></span>
+            </button>
+            <figcaption class="gallery-card-content">
+              <span class="gallery-category-label">प्रचार</span>
+              <h3>प्रचार उपक्रम</h3>
+              <p>जनसंपर्क आणि मतदारसंघातील सहभागाचा उपक्रम</p>
+            </figcaption>
+          </figure>
+        </div>
+
+        <div class="col-sm-6 col-lg-4 gallery-item" data-category="campaigns">
+          <figure class="gallery-card">
+            <button
+              type="button"
+              class="gallery-image-button"
+              data-gallery-image="{% static 'images/g8.jpg' %}"
+              data-gallery-alt="प्रचार आणि जनसंपर्क उपक्रम"
+              data-gallery-category="प्रचार"
+              data-gallery-title="प्रचार उपक्रम"
+              data-gallery-description="जनसंपर्क आणि मतदारसंघातील सहभागाचा उपक्रम"
+              aria-label="पूर्ण आकारात छायाचित्र पाहा: प्रचार उपक्रम"
+              aria-haspopup="dialog">
+              <img src="{% static 'images/g8.jpg' %}" alt="प्रचार आणि जनसंपर्क उपक्रम" loading="lazy" decoding="async">
+              <span class="gallery-zoom-icon" aria-hidden="true"><i class="fas fa-expand"></i></span>
+            </button>
+            <figcaption class="gallery-card-content">
+              <span class="gallery-category-label">प्रचार</span>
+              <h3>प्रचार उपक्रम</h3>
+              <p>जनसंपर्क आणि मतदारसंघातील सहभागाचा उपक्रम</p>
+            </figcaption>
+          </figure>
+        </div>
+
+        <div class="col-sm-6 col-lg-4 gallery-item" data-category="events" hidden>
+          <figure class="gallery-card">
+            <button type="button" class="gallery-image-button" data-gallery-image="{% static 'images/1773209547824.jpg' %}" data-gallery-alt="मतदारसंघातील कार्यक्रमाचे छायाचित्र" data-gallery-category="कार्यक्रम" data-gallery-title="समुदायातील क्षण ०१" data-gallery-description="मतदारसंघातील कार्यक्रमातील एक क्षण." aria-label="पूर्ण आकारात छायाचित्र पाहा: समुदायातील क्षण ०१" aria-haspopup="dialog">
+              <img src="{% static 'images/1773209547824.jpg' %}" alt="मतदारसंघातील कार्यक्रमाचे छायाचित्र" loading="lazy" decoding="async">
+              <span class="gallery-zoom-icon" aria-hidden="true"><i class="fas fa-expand"></i></span>
+            </button>
+            <figcaption class="gallery-card-content"><span class="gallery-category-label">कार्यक्रम</span><h3>समुदायातील क्षण ०१</h3><p>मतदारसंघातील कार्यक्रमातील एक क्षण.</p></figcaption>
+          </figure>
+        </div>
+
+        <div class="col-sm-6 col-lg-4 gallery-item" data-category="events" hidden>
+          <figure class="gallery-card">
+            <button type="button" class="gallery-image-button" data-gallery-image="{% static 'images/1773209547829.jpg' %}" data-gallery-alt="मतदारसंघातील कार्यक्रमाचे छायाचित्र" data-gallery-category="कार्यक्रम" data-gallery-title="समुदायातील क्षण ०२" data-gallery-description="मतदारसंघातील कार्यक्रमातील एक क्षण." aria-label="पूर्ण आकारात छायाचित्र पाहा: समुदायातील क्षण ०२" aria-haspopup="dialog">
+              <img src="{% static 'images/1773209547829.jpg' %}" alt="मतदारसंघातील कार्यक्रमाचे छायाचित्र" loading="lazy" decoding="async">
+              <span class="gallery-zoom-icon" aria-hidden="true"><i class="fas fa-expand"></i></span>
+            </button>
+            <figcaption class="gallery-card-content"><span class="gallery-category-label">कार्यक्रम</span><h3>समुदायातील क्षण ०२</h3><p>मतदारसंघातील कार्यक्रमातील एक क्षण.</p></figcaption>
+          </figure>
+        </div>
+
+        <div class="col-sm-6 col-lg-4 gallery-item" data-category="events" hidden>
+          <figure class="gallery-card">
+            <button type="button" class="gallery-image-button" data-gallery-image="{% static 'images/1773209547838.jpg' %}" data-gallery-alt="मतदारसंघातील कार्यक्रमाचे छायाचित्र" data-gallery-category="कार्यक्रम" data-gallery-title="समुदायातील क्षण ०३" data-gallery-description="मतदारसंघातील कार्यक्रमातील एक क्षण." aria-label="पूर्ण आकारात छायाचित्र पाहा: समुदायातील क्षण ०३" aria-haspopup="dialog">
+              <img src="{% static 'images/1773209547838.jpg' %}" alt="मतदारसंघातील कार्यक्रमाचे छायाचित्र" loading="lazy" decoding="async">
+              <span class="gallery-zoom-icon" aria-hidden="true"><i class="fas fa-expand"></i></span>
+            </button>
+            <figcaption class="gallery-card-content"><span class="gallery-category-label">कार्यक्रम</span><h3>समुदायातील क्षण ०३</h3><p>मतदारसंघातील कार्यक्रमातील एक क्षण.</p></figcaption>
+          </figure>
+        </div>
+
+        <div class="col-sm-6 col-lg-4 gallery-item" data-category="events" hidden>
+          <figure class="gallery-card">
+            <button type="button" class="gallery-image-button" data-gallery-image="{% static 'images/1773209547852.jpg' %}" data-gallery-alt="मतदारसंघातील कार्यक्रमाचे छायाचित्र" data-gallery-category="कार्यक्रम" data-gallery-title="समुदायातील क्षण ०४" data-gallery-description="मतदारसंघातील कार्यक्रमातील एक क्षण." aria-label="पूर्ण आकारात छायाचित्र पाहा: समुदायातील क्षण ०४" aria-haspopup="dialog">
+              <img src="{% static 'images/1773209547852.jpg' %}" alt="मतदारसंघातील कार्यक्रमाचे छायाचित्र" loading="lazy" decoding="async">
+              <span class="gallery-zoom-icon" aria-hidden="true"><i class="fas fa-expand"></i></span>
+            </button>
+            <figcaption class="gallery-card-content"><span class="gallery-category-label">कार्यक्रम</span><h3>समुदायातील क्षण ०४</h3><p>मतदारसंघातील कार्यक्रमातील एक क्षण.</p></figcaption>
+          </figure>
+        </div>
+
+        <div class="col-sm-6 col-lg-4 gallery-item" data-category="events" hidden>
+          <figure class="gallery-card">
+            <button type="button" class="gallery-image-button" data-gallery-image="{% static 'images/1773209547856.jpg' %}" data-gallery-alt="मतदारसंघातील कार्यक्रमाचे छायाचित्र" data-gallery-category="कार्यक्रम" data-gallery-title="समुदायातील क्षण ०५" data-gallery-description="मतदारसंघातील कार्यक्रमातील एक क्षण." aria-label="पूर्ण आकारात छायाचित्र पाहा: समुदायातील क्षण ०५" aria-haspopup="dialog">
+              <img src="{% static 'images/1773209547856.jpg' %}" alt="मतदारसंघातील कार्यक्रमाचे छायाचित्र" loading="lazy" decoding="async">
+              <span class="gallery-zoom-icon" aria-hidden="true"><i class="fas fa-expand"></i></span>
+            </button>
+            <figcaption class="gallery-card-content"><span class="gallery-category-label">कार्यक्रम</span><h3>समुदायातील क्षण ०५</h3><p>मतदारसंघातील कार्यक्रमातील एक क्षण.</p></figcaption>
+          </figure>
+        </div>
+
+        <div class="col-sm-6 col-lg-4 gallery-item" data-category="events" hidden>
+          <figure class="gallery-card">
+            <button type="button" class="gallery-image-button" data-gallery-image="{% static 'images/1773209547869.jpg' %}" data-gallery-alt="मतदारसंघातील कार्यक्रमाचे छायाचित्र" data-gallery-category="कार्यक्रम" data-gallery-title="समुदायातील क्षण ०६" data-gallery-description="मतदारसंघातील कार्यक्रमातील एक क्षण." aria-label="पूर्ण आकारात छायाचित्र पाहा: समुदायातील क्षण ०६" aria-haspopup="dialog">
+              <img src="{% static 'images/1773209547869.jpg' %}" alt="मतदारसंघातील कार्यक्रमाचे छायाचित्र" loading="lazy" decoding="async">
+              <span class="gallery-zoom-icon" aria-hidden="true"><i class="fas fa-expand"></i></span>
+            </button>
+            <figcaption class="gallery-card-content"><span class="gallery-category-label">कार्यक्रम</span><h3>समुदायातील क्षण ०६</h3><p>मतदारसंघातील कार्यक्रमातील एक क्षण.</p></figcaption>
+          </figure>
+        </div>
+
+        <div class="col-sm-6 col-lg-4 gallery-item" data-category="events" hidden>
+          <figure class="gallery-card">
+            <button type="button" class="gallery-image-button" data-gallery-image="{% static 'images/1773209547873.jpg' %}" data-gallery-alt="मतदारसंघातील कार्यक्रमाचे छायाचित्र" data-gallery-category="कार्यक्रम" data-gallery-title="समुदायातील क्षण ०७" data-gallery-description="मतदारसंघातील कार्यक्रमातील एक क्षण." aria-label="पूर्ण आकारात छायाचित्र पाहा: समुदायातील क्षण ०७" aria-haspopup="dialog">
+              <img src="{% static 'images/1773209547873.jpg' %}" alt="मतदारसंघातील कार्यक्रमाचे छायाचित्र" loading="lazy" decoding="async">
+              <span class="gallery-zoom-icon" aria-hidden="true"><i class="fas fa-expand"></i></span>
+            </button>
+            <figcaption class="gallery-card-content"><span class="gallery-category-label">कार्यक्रम</span><h3>समुदायातील क्षण ०७</h3><p>मतदारसंघातील कार्यक्रमातील एक क्षण.</p></figcaption>
+          </figure>
+        </div>
+
+        <div class="col-sm-6 col-lg-4 gallery-item" data-category="events" hidden>
+          <figure class="gallery-card">
+            <button type="button" class="gallery-image-button" data-gallery-image="{% static 'images/1773209547883.jpg' %}" data-gallery-alt="मतदारसंघातील कार्यक्रमाचे छायाचित्र" data-gallery-category="कार्यक्रम" data-gallery-title="समुदायातील क्षण ०८" data-gallery-description="मतदारसंघातील कार्यक्रमातील एक क्षण." aria-label="पूर्ण आकारात छायाचित्र पाहा: समुदायातील क्षण ०८" aria-haspopup="dialog">
+              <img src="{% static 'images/1773209547883.jpg' %}" alt="मतदारसंघातील कार्यक्रमाचे छायाचित्र" loading="lazy" decoding="async">
+              <span class="gallery-zoom-icon" aria-hidden="true"><i class="fas fa-expand"></i></span>
+            </button>
+            <figcaption class="gallery-card-content"><span class="gallery-category-label">कार्यक्रम</span><h3>समुदायातील क्षण ०८</h3><p>मतदारसंघातील कार्यक्रमातील एक क्षण.</p></figcaption>
+          </figure>
+        </div>
+
+        <div class="col-sm-6 col-lg-4 gallery-item" data-category="development" hidden>
+          <figure class="gallery-card">
+            <button type="button" class="gallery-image-button" data-gallery-image="{% static 'images/project1.jpg' %}" data-gallery-alt="विकासकाम आणि जनसंपर्क उपक्रमाचे छायाचित्र" data-gallery-category="विकासकामे" data-gallery-title="विकास उपक्रम ०१" data-gallery-description="स्थानिक विकास आणि जनकल्याणाच्या कामातील एक क्षण." aria-label="पूर्ण आकारात छायाचित्र पाहा: विकास उपक्रम ०१" aria-haspopup="dialog">
+              <img src="{% static 'images/project1.jpg' %}" alt="विकासकाम आणि जनसंपर्क उपक्रमाचे छायाचित्र" loading="lazy" decoding="async">
+              <span class="gallery-zoom-icon" aria-hidden="true"><i class="fas fa-expand"></i></span>
+            </button>
+            <figcaption class="gallery-card-content"><span class="gallery-category-label">विकासकामे</span><h3>विकास उपक्रम ०१</h3><p>स्थानिक विकास आणि जनकल्याणाच्या कामातील एक क्षण.</p></figcaption>
+          </figure>
+        </div>
+
+        <div class="col-sm-6 col-lg-4 gallery-item" data-category="development" hidden>
+          <figure class="gallery-card">
+            <button type="button" class="gallery-image-button" data-gallery-image="{% static 'images/project2.jpg' %}" data-gallery-alt="विकासकाम आणि जनसंपर्क उपक्रमाचे छायाचित्र" data-gallery-category="विकासकामे" data-gallery-title="विकास उपक्रम ०२" data-gallery-description="स्थानिक विकास आणि जनकल्याणाच्या कामातील एक क्षण." aria-label="पूर्ण आकारात छायाचित्र पाहा: विकास उपक्रम ०२" aria-haspopup="dialog">
+              <img src="{% static 'images/project2.jpg' %}" alt="विकासकाम आणि जनसंपर्क उपक्रमाचे छायाचित्र" loading="lazy" decoding="async">
+              <span class="gallery-zoom-icon" aria-hidden="true"><i class="fas fa-expand"></i></span>
+            </button>
+            <figcaption class="gallery-card-content"><span class="gallery-category-label">विकासकामे</span><h3>विकास उपक्रम ०२</h3><p>स्थानिक विकास आणि जनकल्याणाच्या कामातील एक क्षण.</p></figcaption>
+          </figure>
+        </div>
+
+        <div class="col-sm-6 col-lg-4 gallery-item" data-category="events" hidden>
+          <figure class="gallery-card">
+            <button type="button" class="gallery-image-button" data-gallery-image="{% static 'images/sachin-about.jpg' %}" data-gallery-alt="सार्वजनिक कार्यक्रमात बोलताना सचिन कल्याणशेट्टी यांचे छायाचित्र" data-gallery-category="कार्यक्रम" data-gallery-title="जनसंपर्क ०१" data-gallery-description="सार्वजनिक कार्यक्रमात सचिन कल्याणशेट्टी." aria-label="पूर्ण आकारात छायाचित्र पाहा: जनसंपर्क ०१" aria-haspopup="dialog">
+              <img src="{% static 'images/sachin-about.jpg' %}" alt="सार्वजनिक कार्यक्रमात बोलताना सचिन कल्याणशेट्टी यांचे छायाचित्र" loading="lazy" decoding="async">
+              <span class="gallery-zoom-icon" aria-hidden="true"><i class="fas fa-expand"></i></span>
+            </button>
+            <figcaption class="gallery-card-content"><span class="gallery-category-label">कार्यक्रम</span><h3>जनसंपर्क ०१</h3><p>सार्वजनिक कार्यक्रमात सचिन कल्याणशेट्टी.</p></figcaption>
+          </figure>
+        </div>
+
+        <div class="col-sm-6 col-lg-4 gallery-item" data-category="events" hidden>
+          <figure class="gallery-card">
+            <button type="button" class="gallery-image-button" data-gallery-image="{% static 'images/sachin.jpg' %}" data-gallery-alt="सार्वजनिक कार्यक्रमात बोलताना सचिन कल्याणशेट्टी यांचे छायाचित्र" data-gallery-category="कार्यक्रम" data-gallery-title="जनसंपर्क ०२" data-gallery-description="सार्वजनिक कार्यक्रमात सचिन कल्याणशेट्टी." aria-label="पूर्ण आकारात छायाचित्र पाहा: जनसंपर्क ०२" aria-haspopup="dialog">
+              <img src="{% static 'images/sachin.jpg' %}" alt="सार्वजनिक कार्यक्रमात बोलताना सचिन कल्याणशेट्टी यांचे छायाचित्र" loading="lazy" decoding="async">
+              <span class="gallery-zoom-icon" aria-hidden="true"><i class="fas fa-expand"></i></span>
+            </button>
+            <figcaption class="gallery-card-content"><span class="gallery-category-label">कार्यक्रम</span><h3>जनसंपर्क ०२</h3><p>सार्वजनिक कार्यक्रमात सचिन कल्याणशेट्टी.</p></figcaption>
+          </figure>
+        </div>
+
+        <div class="col-sm-6 col-lg-4 gallery-item" data-category="campaigns" hidden>
+          <figure class="gallery-card">
+            <button type="button" class="gallery-image-button" data-gallery-image="{% static 'images/s2.jpg' %}" data-gallery-alt="जनसंपर्क कार्यक्रमाचे छायाचित्र" data-gallery-category="प्रचार" data-gallery-title="जनसंपर्क उपक्रम ०१" data-gallery-description="जनसंपर्क आणि मतदारसंघातील सहभागाचा एक क्षण." aria-label="पूर्ण आकारात छायाचित्र पाहा: जनसंपर्क उपक्रम ०१" aria-haspopup="dialog">
+              <img src="{% static 'images/s2.jpg' %}" alt="जनसंपर्क कार्यक्रमाचे छायाचित्र" loading="lazy" decoding="async">
+              <span class="gallery-zoom-icon" aria-hidden="true"><i class="fas fa-expand"></i></span>
+            </button>
+            <figcaption class="gallery-card-content"><span class="gallery-category-label">प्रचार</span><h3>जनसंपर्क उपक्रम ०१</h3><p>जनसंपर्क आणि मतदारसंघातील सहभागाचा एक क्षण.</p></figcaption>
+          </figure>
+        </div>
+
+        <div class="col-sm-6 col-lg-4 gallery-item" data-category="campaigns" hidden>
+          <figure class="gallery-card">
+            <button type="button" class="gallery-image-button" data-gallery-image="{% static 'images/s3.jpg' %}" data-gallery-alt="जनसंपर्क कार्यक्रमाचे छायाचित्र" data-gallery-category="प्रचार" data-gallery-title="जनसंपर्क उपक्रम ०२" data-gallery-description="जनसंपर्क आणि मतदारसंघातील सहभागाचा एक क्षण." aria-label="पूर्ण आकारात छायाचित्र पाहा: जनसंपर्क उपक्रम ०२" aria-haspopup="dialog">
+              <img src="{% static 'images/s3.jpg' %}" alt="जनसंपर्क कार्यक्रमाचे छायाचित्र" loading="lazy" decoding="async">
+              <span class="gallery-zoom-icon" aria-hidden="true"><i class="fas fa-expand"></i></span>
+            </button>
+            <figcaption class="gallery-card-content"><span class="gallery-category-label">प्रचार</span><h3>जनसंपर्क उपक्रम ०२</h3><p>जनसंपर्क आणि मतदारसंघातील सहभागाचा एक क्षण.</p></figcaption>
+          </figure>
+        </div>
+
+        <div class="col-sm-6 col-lg-4 gallery-item" data-category="campaigns" hidden>
+          <figure class="gallery-card">
+            <button type="button" class="gallery-image-button" data-gallery-image="{% static 'images/s4.jpg' %}" data-gallery-alt="जनसंपर्क कार्यक्रमाचे छायाचित्र" data-gallery-category="प्रचार" data-gallery-title="जनसंपर्क उपक्रम ०३" data-gallery-description="जनसंपर्क आणि मतदारसंघातील सहभागाचा एक क्षण." aria-label="पूर्ण आकारात छायाचित्र पाहा: जनसंपर्क उपक्रम ०३" aria-haspopup="dialog">
+              <img src="{% static 'images/s4.jpg' %}" alt="जनसंपर्क कार्यक्रमाचे छायाचित्र" loading="lazy" decoding="async">
+              <span class="gallery-zoom-icon" aria-hidden="true"><i class="fas fa-expand"></i></span>
+            </button>
+            <figcaption class="gallery-card-content"><span class="gallery-category-label">प्रचार</span><h3>जनसंपर्क उपक्रम ०३</h3><p>जनसंपर्क आणि मतदारसंघातील सहभागाचा एक क्षण.</p></figcaption>
+          </figure>
+        </div>
+
+        <div class="col-sm-6 col-lg-4 gallery-item" data-category="campaigns" hidden>
+          <figure class="gallery-card">
+            <button type="button" class="gallery-image-button" data-gallery-image="{% static 'images/s5.jpg' %}" data-gallery-alt="जनसंपर्क कार्यक्रमाचे छायाचित्र" data-gallery-category="प्रचार" data-gallery-title="जनसंपर्क उपक्रम ०४" data-gallery-description="जनसंपर्क आणि मतदारसंघातील सहभागाचा एक क्षण." aria-label="पूर्ण आकारात छायाचित्र पाहा: जनसंपर्क उपक्रम ०४" aria-haspopup="dialog">
+              <img src="{% static 'images/s5.jpg' %}" alt="जनसंपर्क कार्यक्रमाचे छायाचित्र" loading="lazy" decoding="async">
+              <span class="gallery-zoom-icon" aria-hidden="true"><i class="fas fa-expand"></i></span>
+            </button>
+            <figcaption class="gallery-card-content"><span class="gallery-category-label">प्रचार</span><h3>जनसंपर्क उपक्रम ०४</h3><p>जनसंपर्क आणि मतदारसंघातील सहभागाचा एक क्षण.</p></figcaption>
+          </figure>
+        </div>
+
+        <div class="col-sm-6 col-lg-4 gallery-item" data-category="campaigns" hidden>
+          <figure class="gallery-card">
+            <button type="button" class="gallery-image-button" data-gallery-image="{% static 'images/s6.jpg' %}" data-gallery-alt="जनसंपर्क कार्यक्रमाचे छायाचित्र" data-gallery-category="प्रचार" data-gallery-title="जनसंपर्क उपक्रम ०५" data-gallery-description="जनसंपर्क आणि मतदारसंघातील सहभागाचा एक क्षण." aria-label="पूर्ण आकारात छायाचित्र पाहा: जनसंपर्क उपक्रम ०५" aria-haspopup="dialog">
+              <img src="{% static 'images/s6.jpg' %}" alt="जनसंपर्क कार्यक्रमाचे छायाचित्र" loading="lazy" decoding="async">
+              <span class="gallery-zoom-icon" aria-hidden="true"><i class="fas fa-expand"></i></span>
+            </button>
+            <figcaption class="gallery-card-content"><span class="gallery-category-label">प्रचार</span><h3>जनसंपर्क उपक्रम ०५</h3><p>जनसंपर्क आणि मतदारसंघातील सहभागाचा एक क्षण.</p></figcaption>
+          </figure>
+        </div>
+
+        <div class="col-sm-6 col-lg-4 gallery-item" data-category="campaigns" hidden>
+          <figure class="gallery-card">
+            <button type="button" class="gallery-image-button" data-gallery-image="{% static 'images/s8.jpg' %}" data-gallery-alt="जनसंपर्क कार्यक्रमाचे छायाचित्र" data-gallery-category="प्रचार" data-gallery-title="जनसंपर्क उपक्रम ०६" data-gallery-description="जनसंपर्क आणि मतदारसंघातील सहभागाचा एक क्षण." aria-label="पूर्ण आकारात छायाचित्र पाहा: जनसंपर्क उपक्रम ०६" aria-haspopup="dialog">
+              <img src="{% static 'images/s8.jpg' %}" alt="जनसंपर्क कार्यक्रमाचे छायाचित्र" loading="lazy" decoding="async">
+              <span class="gallery-zoom-icon" aria-hidden="true"><i class="fas fa-expand"></i></span>
+            </button>
+            <figcaption class="gallery-card-content"><span class="gallery-category-label">प्रचार</span><h3>जनसंपर्क उपक्रम ०६</h3><p>जनसंपर्क आणि मतदारसंघातील सहभागाचा एक क्षण.</p></figcaption>
+          </figure>
+        </div>
+
+        <div class="col-sm-6 col-lg-4 gallery-item" data-category="campaigns" hidden>
+          <figure class="gallery-card">
+            <button type="button" class="gallery-image-button" data-gallery-image="{% static 'images/lotus.png' %}" data-gallery-alt="भारतीय जनता पक्षाचे कमळ चिन्ह" data-gallery-category="प्रचार" data-gallery-title="भारतीय जनता पक्षाचे चिन्ह" data-gallery-description="प्रचार साहित्यात वापरलेले पक्षाचे चिन्ह." aria-label="पूर्ण आकारात छायाचित्र पाहा: भारतीय जनता पक्षाचे चिन्ह" aria-haspopup="dialog">
+              <img class="gallery-symbol-image" src="{% static 'images/lotus.png' %}" alt="भारतीय जनता पक्षाचे कमळ चिन्ह" loading="lazy" decoding="async">
+              <span class="gallery-zoom-icon" aria-hidden="true"><i class="fas fa-expand"></i></span>
+            </button>
+            <figcaption class="gallery-card-content"><span class="gallery-category-label">प्रचार</span><h3>भारतीय जनता पक्षाचे चिन्ह</h3><p>प्रचार साहित्यात वापरलेले पक्षाचे चिन्ह.</p></figcaption>
+          </figure>
+        </div>
+      </div>
+
+      <div class="gallery-show-all-wrap">
+        <button type="button" class="gallery-show-all" id="gallery-show-all" aria-expanded="false">
+          सर्व छायाचित्रे दाखवा <i class="fas fa-arrow-down" aria-hidden="true"></i>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <dialog class="gallery-lightbox" id="gallery-lightbox" aria-labelledby="gallery-lightbox-title" aria-describedby="gallery-lightbox-description">
+    <div class="gallery-lightbox-inner">
+      <button type="button" class="gallery-lightbox-close" aria-label="छायाचित्र पूर्वावलोकन बंद करा">
+        <i class="fas fa-times" aria-hidden="true"></i>
+      </button>
+      <img class="gallery-lightbox-image" id="gallery-lightbox-image" alt="">
+      <div class="gallery-lightbox-caption">
+        <div>
+          <span class="gallery-lightbox-category" id="gallery-lightbox-category"></span>
+          <h2 id="gallery-lightbox-title"></h2>
+          <p id="gallery-lightbox-description"></p>
+        </div>
+        <a class="gallery-download-link" id="gallery-download-link" href="" download>
+          <i class="fas fa-download" aria-hidden="true"></i>
+          डाउनलोड करा
+        </a>
+      </div>
+    </div>
+  </dialog>
+</main>
 
 <style>
-:root{
-  --lotus:#f37021;
-  --dark:#1f2a33;
-  --light:#f8f9fa;
-}
-
-/* ================= HERO ================= */
-.gallery-hero{
-  background:
-  linear-gradient(rgba(31,42,51,.88),rgba(31,42,51,.88)),
-  url("{% static 'images/s8.jpg' %}") center/cover;
-  min-height:340px;
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  text-align:center;
-  color:white;
-  position:relative;
-}
-
-.hero-overlay{
-  background:rgba(0,0,0,0.45);
-  padding:40px;
-  border-radius:18px;
-  backdrop-filter:blur(4px);
-  max-width:850px;
-}
-
-.hero-overlay h1{
-  font-weight:800;
-}
-
-.hero-overlay p{
-  opacity:0.95;
-}
-
-/* ================= FILTERS ================= */
-.gallery-filter{
-  text-align:center;
-  margin-bottom:40px;
-}
-
-.filter-btn{
-  border:1px solid #ddd;
-  background:white;
-  padding:10px 22px;
-  border-radius:30px;
-  margin:5px;
-  font-weight:600;
-  transition:0.3s;
-}
-
-.filter-btn.active,
-.filter-btn:hover{
-  background:linear-gradient(135deg,#ff9933,#f37021);
-  color:white;
-  border-color:transparent;
-  transform:translateY(-2px);
-}
-
-/* ================= GALLERY CARD ================= */
-.gallery-card{
-  border:none;
-  border-radius:18px;
-  overflow:hidden;
-  background:white;
-  box-shadow:0 10px 30px rgba(0,0,0,0.08);
-  transition:0.4s;
-  position:relative;
-  height:100%;
-}
-
-.gallery-card:hover{
-  transform:translateY(-8px);
-  box-shadow:0 20px 45px rgba(0,0,0,0.16);
-}
-
-.img-wrapper{
-  position:relative;
-  overflow:hidden;
-}
-
-.gallery-card img{
-  width:100%;
-  height:260px;
-  object-fit:cover;
-  transition:0.5s;
-}
-
-.gallery-card:hover img{
-  transform:scale(1.08);
-}
-
-/* ================= OVERLAY ================= */
-.gallery-overlay{
-  position:absolute;
-  bottom:0;
-  left:0;
-  width:100%;
-  padding:20px;
-  background:linear-gradient(to top,rgba(0,0,0,0.85),transparent);
-  color:white;
-  opacity:0;
-  transition:0.4s;
-}
-
-.gallery-card:hover .gallery-overlay{
-  opacity:1;
-}
-
-.gallery-overlay h6{
-  font-weight:700;
-  margin-bottom:5px;
-}
-
-.gallery-overlay p{
-  font-size:13px;
-  margin-bottom:0;
-  opacity:0.9;
-}
-
-/* ================= ACTION BUTTONS ================= */
-.gallery-actions{
-  position:absolute;
-  top:12px;
-  right:12px;
-  display:flex;
-  gap:10px;
-}
-
-.action-btn{
-  width:40px;
-  height:40px;
-  border-radius:50%;
-  background:rgba(0,0,0,0.6);
-  color:white;
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  text-decoration:none;
-  transition:0.3s;
-}
-
-.action-btn:hover{
-  background:var(--lotus);
-  color:white;
-  transform:scale(1.08);
-}
-
-/* ================= STATS ================= */
-.gallery-stats{
-  background:white;
-  border-radius:18px;
-  padding:30px;
-  margin-bottom:45px;
-  box-shadow:0 8px 24px rgba(0,0,0,0.08);
-}
-
-.stat-box{
-  text-align:center;
-}
-
-.stat-box h3{
-  color:var(--lotus);
-  font-weight:800;
-}
-
-.stat-box p{
-  margin:0;
-  color:#666;
-}
-
-/* ================= BUTTON ================= */
-.view-btn{
-  background:linear-gradient(135deg,#ff9933,#f37021);
-  border:none;
-  color:white;
-  padding:13px 32px;
-  border-radius:10px;
-  font-weight:700;
-  transition:0.3s;
-}
-
-.view-btn:hover{
-  transform:translateY(-3px);
-  color:white;
-  box-shadow:0 12px 25px rgba(243,112,33,0.3);
-}
-
-/* ================= LIGHTBOX ================= */
-.gallery-card{
-  cursor:pointer;
-}
-
-/* ================= RESPONSIVE ================= */
-@media(max-width:768px){
-
-  .gallery-card img{
-    height:220px;
+  .photo-gallery {
+    --gallery-saffron: #f37021;
+    --gallery-ink: #1d2b34;
+    --gallery-muted: #63717c;
+    overflow: hidden;
+    color: var(--gallery-ink);
+    background: #f7f9fa;
   }
 
-  .hero-overlay{
-    padding:25px;
+  .gallery-hero {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    padding: clamp(4.5rem, 8vw, 7rem) 0 clamp(4.25rem, 7vw, 6rem);
+    background:
+      radial-gradient(ellipse at 86% 16%, rgba(243, 112, 33, 0.2), transparent 34%),
+      linear-gradient(125deg, #17242c 0%, #263c49 58%, #1b2b35 100%);
+    color: #fff;
+    text-align: center;
   }
 
-  .gallery-hero{
-    min-height:280px;
+  .gallery-hero::before,
+  .gallery-hero::after {
+    position: absolute;
+    z-index: -1;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 50%;
+    content: "";
+    pointer-events: none;
   }
 
-}
+  .gallery-hero::before {
+    top: -260px;
+    right: -80px;
+    width: 580px;
+    height: 580px;
+  }
+
+  .gallery-hero::after {
+    bottom: -340px;
+    left: -100px;
+    width: 500px;
+    height: 500px;
+    border-color: rgba(243, 112, 33, 0.18);
+  }
+
+  .gallery-eyebrow,
+  .gallery-section-kicker {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    color: #ffd1ad;
+    font-size: 0.76rem;
+    font-weight: 800;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+  }
+
+  .gallery-eyebrow {
+    margin-bottom: 15px;
+  }
+
+  .gallery-eyebrow span {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--gallery-saffron);
+    box-shadow: 0 0 0 5px rgba(243, 112, 33, 0.16);
+  }
+
+  .gallery-hero h1 {
+    margin: 0;
+    color: #fff;
+    font-size: clamp(2.6rem, 6vw, 4.7rem);
+    font-weight: 800;
+    letter-spacing: -0.045em;
+    line-height: 1.05;
+  }
+
+  .gallery-hero p {
+    max-width: 760px;
+    margin: 18px auto 0;
+    color: rgba(255, 255, 255, 0.78);
+    font-size: clamp(1rem, 2vw, 1.12rem);
+    line-height: 1.75;
+  }
+
+  .gallery-content {
+    padding: clamp(3.5rem, 7vw, 5.5rem) 0;
+    background: linear-gradient(180deg, #f7f9fa, #fff 75%);
+  }
+
+  .gallery-section-heading {
+    max-width: 720px;
+    margin: 0 auto 25px;
+    text-align: center;
+  }
+
+  .gallery-section-kicker {
+    color: var(--gallery-saffron);
+  }
+
+  .gallery-section-heading h2 {
+    margin: 9px 0;
+    color: var(--gallery-ink);
+    font-size: clamp(1.75rem, 3.4vw, 2.6rem);
+    font-weight: 800;
+    letter-spacing: -0.035em;
+    line-height: 1.2;
+  }
+
+  .gallery-section-heading p {
+    margin: 0;
+    color: var(--gallery-muted);
+  }
+
+  .gallery-filters {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 9px;
+    margin: 25px 0 12px;
+  }
+
+  .gallery-filter-button {
+    min-height: 42px;
+    padding: 9px 16px;
+    border: 1px solid rgba(31, 42, 51, 0.12);
+    border-radius: 999px;
+    background: #fff;
+    color: #46545e;
+    font-size: 0.86rem;
+    font-weight: 700;
+    transition: color 0.2s ease, background 0.2s ease, border-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+  }
+
+  .gallery-filter-button:hover {
+    transform: translateY(-2px);
+    border-color: rgba(243, 112, 33, 0.42);
+    color: #c85a18;
+  }
+
+  .gallery-filter-button.is-active {
+    border-color: transparent;
+    background: linear-gradient(135deg, #ff9f5b, var(--gallery-saffron));
+    box-shadow: 0 8px 18px rgba(243, 112, 33, 0.2);
+    color: #fff;
+  }
+
+  .gallery-filter-button:focus-visible,
+  .gallery-image-button:focus-visible,
+  .gallery-lightbox-close:focus-visible,
+  .gallery-download-link:focus-visible {
+    outline: 3px solid #f37021;
+    outline-offset: 3px;
+  }
+
+  .gallery-result-count {
+    margin: 0 0 19px;
+    color: var(--gallery-muted);
+    font-size: 0.84rem;
+    text-align: center;
+  }
+
+  .gallery-show-all-wrap {
+    display: flex;
+    justify-content: center;
+    margin-top: 30px;
+  }
+
+  .gallery-show-all {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    min-height: 46px;
+    padding: 11px 20px;
+    border: 0;
+    border-radius: 12px;
+    background: linear-gradient(135deg, #ff9f5b, var(--gallery-saffron));
+    box-shadow: 0 10px 24px rgba(243, 112, 33, 0.2);
+    color: #fff;
+    font-size: 0.9rem;
+    font-weight: 800;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+  }
+
+  .gallery-show-all:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 14px 28px rgba(243, 112, 33, 0.27);
+  }
+
+  .gallery-show-all:focus-visible {
+    outline: 3px solid #f37021;
+    outline-offset: 3px;
+  }
+
+  .gallery-show-all[hidden],
+  .gallery-item[hidden] {
+    display: none !important;
+  }
+
+  .gallery-card {
+    height: 100%;
+    margin: 0;
+    overflow: hidden;
+    border: 1px solid rgba(31, 42, 51, 0.08);
+    border-radius: 20px;
+    background: #fff;
+    box-shadow: 0 12px 30px rgba(31, 42, 51, 0.07);
+    transition: transform 0.28s ease, box-shadow 0.28s ease, border-color 0.28s ease;
+  }
+
+  .gallery-card:hover {
+    transform: translateY(-6px);
+    border-color: rgba(243, 112, 33, 0.27);
+    box-shadow: 0 22px 42px rgba(31, 42, 51, 0.13);
+  }
+
+  .gallery-image-button {
+    position: relative;
+    display: block;
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    padding: 0;
+    overflow: hidden;
+    border: 0;
+    background: #e8edf0;
+    cursor: zoom-in;
+  }
+
+  .gallery-image-button::after {
+    position: absolute;
+    inset: 45% 0 0;
+    background: linear-gradient(180deg, transparent, rgba(15, 25, 32, 0.4));
+    content: "";
+    pointer-events: none;
+  }
+
+  .gallery-image-button img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.55s ease;
+  }
+
+  .gallery-image-button img.gallery-symbol-image {
+    padding: 28px;
+    object-fit: contain;
+    background: #f7f9fa;
+  }
+
+  .gallery-card:hover .gallery-image-button img,
+  .gallery-image-button:focus-visible img {
+    transform: scale(1.055);
+  }
+
+  .gallery-zoom-icon {
+    position: absolute;
+    right: 14px;
+    bottom: 14px;
+    z-index: 1;
+    display: grid;
+    width: 42px;
+    height: 42px;
+    place-items: center;
+    border: 1px solid rgba(255, 255, 255, 0.42);
+    border-radius: 14px;
+    background: rgba(24, 37, 46, 0.74);
+    color: #fff;
+    opacity: 0;
+    transform: translateY(5px);
+    transition: opacity 0.2s ease, transform 0.2s ease, background 0.2s ease;
+    backdrop-filter: blur(8px);
+  }
+
+  .gallery-card:hover .gallery-zoom-icon,
+  .gallery-image-button:focus-visible .gallery-zoom-icon {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  .gallery-zoom-icon:hover {
+    background: var(--gallery-saffron);
+  }
+
+  .gallery-card-content {
+    padding: 18px 19px 20px;
+  }
+
+  .gallery-category-label {
+    display: inline-flex;
+    margin-bottom: 8px;
+    padding: 5px 10px;
+    border-radius: 999px;
+    background: #fff1e6;
+    color: #c85a18;
+    font-size: 0.7rem;
+    font-weight: 800;
+    letter-spacing: 0.04em;
+  }
+
+  .gallery-card-content h3 {
+    margin: 0 0 6px;
+    color: var(--gallery-ink);
+    font-size: 1.08rem;
+    font-weight: 800;
+  }
+
+  .gallery-card-content p {
+    margin: 0;
+    color: var(--gallery-muted);
+    font-size: 0.88rem;
+    line-height: 1.6;
+  }
+
+  .gallery-lightbox {
+    position: fixed;
+    width: min(94vw, 1080px);
+    max-width: none;
+    max-height: 92vh;
+    padding: 0;
+    overflow: auto;
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    border-radius: 20px;
+    background: #17242c;
+    box-shadow: 0 28px 80px rgba(0, 0, 0, 0.45);
+    color: #fff;
+  }
+
+  .gallery-lightbox::backdrop {
+    background: rgba(8, 15, 20, 0.82);
+    backdrop-filter: blur(5px);
+  }
+
+  .gallery-lightbox-inner {
+    position: relative;
+  }
+
+  .gallery-lightbox-image {
+    display: block;
+    width: 100%;
+    max-height: 72vh;
+    object-fit: contain;
+    background: #0e171c;
+  }
+
+  .gallery-lightbox-close {
+    position: absolute;
+    top: 14px;
+    right: 14px;
+    z-index: 2;
+    display: grid;
+    width: 42px;
+    height: 42px;
+    place-items: center;
+    border: 1px solid rgba(255, 255, 255, 0.26);
+    border-radius: 50%;
+    background: rgba(20, 31, 39, 0.8);
+    color: #fff;
+    cursor: pointer;
+  }
+
+  .gallery-lightbox-caption {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 18px;
+    padding: 20px 24px;
+  }
+
+  .gallery-lightbox-category {
+    color: #ffc08e;
+    font-size: 0.7rem;
+    font-weight: 800;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+
+  .gallery-lightbox-caption h2 {
+    margin: 4px 0;
+    color: #fff;
+    font-size: 1.25rem;
+    font-weight: 800;
+  }
+
+  .gallery-lightbox-caption p {
+    margin: 0;
+    color: rgba(255, 255, 255, 0.72);
+    font-size: 0.9rem;
+  }
+
+  .gallery-download-link {
+    display: inline-flex;
+    flex: 0 0 auto;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 14px;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 11px;
+    color: #fff;
+    font-size: 0.85rem;
+    font-weight: 700;
+  }
+
+  .gallery-download-link:hover {
+    border-color: var(--gallery-saffron);
+    background: rgba(243, 112, 33, 0.15);
+    color: #fff;
+  }
+
+  @media (max-width: 575.98px) {
+    .gallery-hero {
+      padding: 4rem 0 3.7rem;
+    }
+
+    .gallery-filters {
+      gap: 7px;
+    }
+
+    .gallery-filter-button {
+      min-height: 39px;
+      padding: 8px 12px;
+      font-size: 0.8rem;
+    }
+
+    .gallery-lightbox-caption {
+      align-items: flex-start;
+      flex-direction: column;
+      padding: 18px;
+    }
+  }
+
+  @media (hover: none) {
+    .gallery-zoom-icon {
+      opacity: 1;
+      transform: none;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .photo-gallery *,
+    .photo-gallery *::before,
+    .photo-gallery *::after {
+      scroll-behavior: auto !important;
+      transition-duration: 0.01ms !important;
+    }
+
+    .gallery-card:hover,
+    .gallery-card:hover .gallery-image-button img,
+    .gallery-zoom-icon,
+    .gallery-filter-button:hover {
+      transform: none;
+    }
+  }
 </style>
 
-<!-- ================= HERO ================= -->
-<section class="gallery-hero">
-
-  <div class="container">
-
-    <div class="hero-overlay">
-
-      <h1 class="display-5 mb-3">
-        फोटो गॅलरी
-      </h1>
-
-      <p class="lead">
-        महाराष्ट्रातील संस्मरणीय क्षण, विकासकामे, सार्वजनिक कार्यक्रम, सामाजिक उपक्रम आणि मतदारसंघातील विविध कार्यक्रमांची छायाचित्रे येथे पाहा.
-      </p>
-
-    </div>
-
-  </div>
-
-</section>
-
-<!-- ================= GALLERY SECTION ================= -->
-<section class="py-5 bg-light">
-
-<div class="container">
-
-  <!-- ================= STATS ================= -->
-  <div class="gallery-stats">
-
-    <div class="row">
-
-      <div class="col-md-3 col-6 mb-3 mb-md-0">
-        <div class="stat-box">
-          <h3>500+</h3>
-          <p>सार्वजनिक कार्यक्रम</p>
-        </div>
-      </div>
-
-      <div class="col-md-3 col-6 mb-3 mb-md-0">
-        <div class="stat-box">
-          <h3>120+</h3>
-          <p>विकासकामे</p>
-        </div>
-      </div>
-
-      <div class="col-md-3 col-6">
-        <div class="stat-box">
-          <h3>50K+</h3>
-          <p>नागरिकांपर्यंत पोहोच</p>
-        </div>
-      </div>
-
-      <div class="col-md-3 col-6">
-        <div class="stat-box">
-          <h3>300+</h3>
-          <p>सामुदायिक उपक्रम</p>
-        </div>
-      </div>
-
-    </div>
-
-  </div>
-
-  <!-- ================= FILTERS ================= -->
-  <div class="gallery-filter">
-
-    <button class="filter-btn active" data-filter="all">
-      सर्व
-    </button>
-
-    <button class="filter-btn" data-filter="events">
-      कार्यक्रम
-    </button>
-
-    <button class="filter-btn" data-filter="development">
-      विकासकामे
-    </button>
-
-    <button class="filter-btn" data-filter="meetings">
-      सार्वजनिक बैठी
-    </button>
-
-    <button class="filter-btn" data-filter="social">
-      सामाजिक कार्य
-    </button>
-
-    <button class="filter-btn" data-filter="campaigns">
-      अभियान
-    </button>
-
-  </div>
-
-  <!-- ================= GALLERY GRID ================= -->
-  <div class="row g-4">
-
-    <!-- IMAGE 1 -->
-    <div class="col-lg-3 col-md-4 col-sm-6 gallery-item"
-         data-category="events">
-
-      <div class="gallery-card">
-
-        <div class="img-wrapper">
-
-          <img src="{% static 'images/g1.jpg' %}"
-               alt="Gallery Image">
-
-          <!-- ACTIONS -->
-          <div class="gallery-actions">
-
-            <a href="{% static 'images/g1.jpg' %}"
-               download
-               class="action-btn">
-
-              <i class="bi bi-download"></i>
-
-            </a>
-
-          </div>
-
-          <!-- OVERLAY -->
-          <div class="gallery-overlay">
-
-            <h6>
-              सार्वजनिक कार्यक्रम
-            </h6>
-
-            <p>
-              समुदायाची भेट आणि नागरिकांशी संवाद कार्यक्रम
-            </p>
-
-          </div>
-
-        </div>
-
-      </div>
-
-    </div>
-
-    <!-- IMAGE 2 -->
-    <div class="col-lg-3 col-md-4 col-sm-6 gallery-item"
-         data-category="development">
-
-      <div class="gallery-card">
-
-        <div class="img-wrapper">
-
-          <img src="{% static 'images/g2.jpg' %}"
-               alt="Gallery Image">
-
-          <div class="gallery-actions">
-
-            <a href="{% static 'images/g2.jpg' %}"
-               download
-               class="action-btn">
-
-              <i class="bi bi-download"></i>
-
-            </a>
-
-          </div>
-
-          <div class="gallery-overlay">
-
-            <h6>
-              विकासकामे
-            </h6>
-
-            <p>
-              पायाभूत सुविधा आणि जनकल्याणाचा उपक्रम
-            </p>
-
-          </div>
-
-        </div>
-
-      </div>
-
-    </div>
-
-    <!-- IMAGE 3 -->
-    <div class="col-lg-3 col-md-4 col-sm-6 gallery-item"
-         data-category="meetings">
-
-      <div class="gallery-card">
-
-        <div class="img-wrapper">
-
-          <img src="{% static 'images/g3.jpg' %}"
-               alt="Gallery Image">
-
-          <div class="gallery-actions">
-
-            <a href="{% static 'images/g3.jpg' %}"
-               download
-               class="action-btn">
-
-              <i class="bi bi-download"></i>
-
-            </a>
-
-          </div>
-
-          <div class="gallery-overlay">
-
-            <h6>
-              नागरिक बैठक
-            </h6>
-
-            <p>
-              स्थानिक नागरिक आणि प्रतिनिधींसोबत चर्चा व संवाद
-            </p>
-
-          </div>
-
-        </div>
-
-      </div>
-
-    </div>
-
-    <!-- IMAGE 4 -->
-    <div class="col-lg-3 col-md-4 col-sm-6 gallery-item"
-         data-category="social">
-
-      <div class="gallery-card">
-
-        <div class="img-wrapper">
-
-          <img src="{% static 'images/g4.jpg' %}"
-               alt="Gallery Image">
-
-          <div class="gallery-actions">
-
-            <a href="{% static 'images/g4.jpg' %}"
-               download
-               class="action-btn">
-
-              <i class="bi bi-download"></i>
-
-            </a>
-
-          </div>
-
-          <div class="gallery-overlay">
-
-            <h6>
-              सामाजिक कल्याण
-            </h6>
-
-            <p>
-              नागरिक सहाय्य आणि कल्याणकारी साहित्य वितरण उपक्रम
-            </p>
-
-          </div>
-
-        </div>
-
-      </div>
-
-    </div>
-
-    <!-- LOOP REMAINING -->
-    {% for i in "5678910111213141516" %}
-
-    <div class="col-lg-3 col-md-4 col-sm-6 gallery-item d-none"
-         data-category="campaigns">
-
-      <div class="gallery-card">
-
-        <div class="img-wrapper">
-
-          <img src="{% static 'images/g'|add:i|add:'.jpg' %}"
-               alt="Gallery Image">
-
-          <div class="gallery-actions">
-
-            <a href="{% static 'images/g'|add:i|add:'.jpg' %}"
-               download
-               class="action-btn">
-
-              <i class="bi bi-download"></i>
-
-            </a>
-
-          </div>
-
-          <div class="gallery-overlay">
-
-            <h6>
-              अभियान क्रियाकलाप
-            </h6>
-
-            <p>
-              नागरिकांशी संवाद आणि मतदारसंघातील जनसंपर्क उपक्रम
-            </p>
-
-          </div>
-
-        </div>
-
-      </div>
-
-    </div>
-
-    {% endfor %}
-
-  </div>
-
-  <!-- ================= BUTTON ================= -->
-  <div class="text-center mt-5">
-
-    <button id="viewAllBtn"
-            class="btn view-btn">
-
-      सर्व छायाचित्रे पहा
-
-    </button>
-
-  </div>
-
-</div>
-</section>
-
-<!-- ================= SCRIPT ================= -->
 <script>
+  (() => {
+    const filterButtons = [...document.querySelectorAll(".gallery-filter-button")];
+    const galleryItems = [...document.querySelectorAll(".gallery-item")];
+    const resultCount = document.getElementById("gallery-result-count");
+    const lightbox = document.getElementById("gallery-lightbox");
+    const lightboxImage = document.getElementById("gallery-lightbox-image");
+    const lightboxCategory = document.getElementById("gallery-lightbox-category");
+    const lightboxTitle = document.getElementById("gallery-lightbox-title");
+    const lightboxDescription = document.getElementById("gallery-lightbox-description");
+    const downloadLink = document.getElementById("gallery-download-link");
+    const closeButton = document.querySelector(".gallery-lightbox-close");
+    const showAllButton = document.getElementById("gallery-show-all");
+    const initialImageCount = 8;
+    let activeFilter = "all";
+    let allImagesShown = false;
 
-/* VIEW ALL */
-document.getElementById('viewAllBtn').addEventListener('click', function(){
+    const updateGallery = () => {
+      let visibleCount = 0;
 
-  document.querySelectorAll('.gallery-item.d-none').forEach(el => {
-      el.classList.remove('d-none');
-  });
+      galleryItems.forEach((item, index) => {
+        const matchesFilter = activeFilter === "all" || item.dataset.category === activeFilter;
+        const withinInitialSet = activeFilter !== "all" || allImagesShown || index < initialImageCount;
+        const isVisible = matchesFilter && withinInitialSet;
+        item.hidden = !isVisible;
+        if (isVisible) visibleCount += 1;
+      });
 
-  this.style.display = 'none';
+      const hasMoreImages = galleryItems.length > initialImageCount;
+      showAllButton.hidden = activeFilter !== "all" || allImagesShown || !hasMoreImages;
+      showAllButton.setAttribute("aria-expanded", String(allImagesShown));
 
-});
-
-/* FILTER */
-const filterBtns = document.querySelectorAll(".filter-btn");
-const galleryItems = document.querySelectorAll(".gallery-item");
-
-filterBtns.forEach(btn => {
-
-  btn.addEventListener("click", () => {
-
-    filterBtns.forEach(b => b.classList.remove("active"));
-    btn.classList.add("active");
-
-    const filter = btn.getAttribute("data-filter");
-
-    galleryItems.forEach(item => {
-
-      if(filter === "all" || item.dataset.category === filter){
-          item.style.display = "block";
-      }else{
-          item.style.display = "none";
+      if (activeFilter === "all" && !allImagesShown && hasMoreImages) {
+        resultCount.textContent = `${galleryItems.length} पैकी ${visibleCount} छायाचित्रे दाखवत आहोत`;
+      } else {
+        resultCount.textContent = `${visibleCount} ${visibleCount === 1 ? "छायाचित्र" : "छायाचित्रे"} दाखवत आहोत`;
       }
+    };
 
+    filterButtons.forEach((button) => {
+      button.addEventListener("click", () => {
+        filterButtons.forEach((filterButton) => {
+          const isActive = filterButton === button;
+          filterButton.classList.toggle("is-active", isActive);
+          filterButton.setAttribute("aria-pressed", String(isActive));
+        });
+
+        activeFilter = button.dataset.filter;
+        updateGallery();
+      });
     });
 
-  });
+    showAllButton.addEventListener("click", () => {
+      allImagesShown = true;
+      updateGallery();
+    });
 
-});
+    document.querySelectorAll(".gallery-image-button").forEach((button) => {
+      button.addEventListener("click", () => {
+        const imageSource = button.dataset.galleryImage;
+        lightboxImage.src = imageSource;
+        lightboxImage.alt = button.dataset.galleryAlt;
+        lightboxCategory.textContent = button.dataset.galleryCategory;
+        lightboxTitle.textContent = button.dataset.galleryTitle;
+        lightboxDescription.textContent = button.dataset.galleryDescription;
+        downloadLink.href = imageSource;
+        downloadLink.download = imageSource.split("/").pop() || "gallery-image";
+        lightbox.showModal();
+      });
+    });
 
+    closeButton.addEventListener("click", () => lightbox.close());
+    lightbox.addEventListener("click", (event) => {
+      if (event.target === lightbox) lightbox.close();
+    });
+
+    updateGallery();
+  })();
 </script>
-
 {% endblock %}

@@ -1,1583 +1,540 @@
 {% extends 'app/base_mr.html' %}
 {% load static %}
 
-{% block title %}मुख्यपृष्ठ | सचिन कल्याणशेट्टी{% endblock %}
+{% block title %}सचिन कल्याणशेट्टी | अक्कलकोटचे आमदार{% endblock %}
+{% block meta_description %}सचिन कल्याणशेट्टी, अक्कलकोटचे आमदार यांचे अधिकृत संकेतस्थळ. मतदारसंघातील बातम्या, नागरिक सेवा, विकासकामे आणि कार्यालयाशी संपर्काची माहिती मिळवा.{% endblock %}
 
 {% block content %}
 
-<!-- ================= HERO CAROUSEL ================= -->
-
 <section class="hero-section">
   <div class="top-bar">
-    <a href="/" class="lang-btn">🌐 English</a>
+    <nav class="language-switch" aria-label="भाषा निवडा">
+      <a class="lang-option" href="/" lang="en">English</a>
+      <a class="lang-option is-active" href="/mr/" lang="mr" aria-current="page">मराठी</a>
+    </nav>
   </div>
 
   <div id="heroCarousel" class="carousel slide carousel-fade" data-bs-ride="carousel" data-bs-interval="6000">
-
     <div class="carousel-indicators">
-      <button type="button" data-bs-target="#heroCarousel" data-bs-slide-to="0" class="active" aria-current="true" aria-label="Slide 1"></button>
-      <button type="button" data-bs-target="#heroCarousel" data-bs-slide-to="1" aria-label="Slide 2"></button>
-      <button type="button" data-bs-target="#heroCarousel" data-bs-slide-to="2" aria-label="Slide 3"></button>
+      <button type="button" data-bs-target="#heroCarousel" data-bs-slide-to="0" class="active" aria-current="true" aria-label="स्लाइड १"></button>
+      <button type="button" data-bs-target="#heroCarousel" data-bs-slide-to="1" aria-label="स्लाइड २"></button>
+      <button type="button" data-bs-target="#heroCarousel" data-bs-slide-to="2" aria-label="स्लाइड ३"></button>
     </div>
 
     <div class="carousel-inner">
-
-      <!-- ===== SLIDE 1 ===== -->
-
       <div class="carousel-item active">
-
-        <div class="hero-slide"
-             style="background-image:url('{% static "images/s8.jpg" %}');background-size:cover;background-position:center;background-repeat:no-repeat;">
-
-          <div class="overlay"></div>
-
-          <div class="container text-center text-white content">
-
-            <h1 class="display-4 fw-bold">
-              आपल्या मतदारसंघाचा उज्ज्वल भविष्य घडविण्याचा संकल्प
-            </h1>
-
-            <p class="lead mt-3">
-              सर्वांच्या सहकार्याने विकास, समृद्धी आणि प्रगतीचा नवा अध्याय
-            </p>
-
-            <a href="{% url 'contact' %}"
-               class="btn btn-warning btn-lg mt-4 px-5">
-
-              आमच्याशी संपर्क साधा
-
-            </a>
-
+        <img src="{% static 'images/s8.jpg' %}" class="d-block w-100 hero-image" alt="नेतृत्वाची दृष्टी">
+        <div class="carousel-overlay"></div>
+        <div class="container carousel-content">
+          <div class="row align-items-center g-5">
+            <div class="col-lg-7">
+              <span class="hero-badge">आमदार | अक्कलकोट</span>
+              <h1>प्रगत अक्कलकोट घडवूया</h1>
+              <p>पारदर्शक नेतृत्व, आधुनिक पायाभूत सुविधा आणि जनतेला केंद्रस्थानी ठेवणाऱ्या कारभारासाठी कटिबद्ध.</p>
+              <div class="hero-actions">
+                <a href="{% url 'about_mr' %}" class="btn btn-warning btn-lg px-4 me-3">परिचय वाचा</a>
+                <a href="{% url 'contact_mr' %}" class="btn btn-outline-light btn-lg px-4">आत्ताच संपर्क साधा</a>
+              </div>
+            </div>
+            <div class="col-lg-5">
+              <div class="hero-panel">
+                <h5>नेतृत्वाची दिशा</h5>
+                <ul>
+                  <li>सन्मानासह विकास</li>
+                  <li>जनकल्याणाला प्राधान्य</li>
+                  <li>तळागाळातील जनतेशी घट्ट नाते</li>
+                </ul>
+              </div>
+            </div>
           </div>
-
         </div>
-
       </div>
-
-      <!-- ===== SLIDE 2 ===== -->
 
       <div class="carousel-item">
-
-        <div class="hero-slide"
-             style="background-image:url('{% static "images/s3.jpg" %}');background-size:cover;background-position:center;background-repeat:no-repeat;">
-
-          <div class="overlay"></div>
-
-          <div class="container text-center text-white content">
-
-            <h1 class="display-4 fw-bold">
-              जनतेच्या सेवेसाठी सदैव कटिबद्ध
-            </h1>
-
-            <p class="lead mt-3">
-              आपल्या प्रत्येक प्रश्नाला विधानसभेत प्रभावी आवाज
-            </p>
-
-            <a href="{% url 'contact' %}"
-               class="btn btn-warning btn-lg mt-4 px-5">
-
-              आमच्याशी संपर्क साधा
-
-            </a>
-
+        <img src="{% static 'images/s3.jpg' %}" class="d-block w-100 hero-image" alt="समाजसेवा">
+        <div class="carousel-overlay"></div>
+        <div class="container carousel-content">
+          <div class="row align-items-center g-5">
+            <div class="col-lg-7">
+              <span class="hero-badge">जनसेवा</span>
+              <h1>प्रत्येक कुटुंबाच्या सेवेसाठी कटिबद्ध</h1>
+              <p>विधानसभेत आणि विकासाच्या प्रत्येक निर्णयात आपला आवाज महत्त्वाचा आहे.</p>
+              <div class="hero-actions">
+                <a href="{% url 'join_mr' %}" class="btn btn-warning btn-lg px-4 me-3">अभियानात सहभागी व्हा</a>
+                <a href="{% url 'services_mr' %}" class="btn btn-outline-light btn-lg px-4">सेवा पाहा</a>
+              </div>
+            </div>
+            <div class="col-lg-5">
+              <div class="hero-panel">
+                <h5>प्रमुख प्राधान्यक्रम</h5>
+                <ul>
+                  <li>शिक्षण आणि युवकांचे सक्षमीकरण</li>
+                  <li>आरोग्यसेवेची उपलब्धता</li>
+                  <li>ग्रामीण पायाभूत सुविधांचा विकास</li>
+                </ul>
+              </div>
+            </div>
           </div>
-
         </div>
-
       </div>
-
-      <!-- ===== SLIDE 3 ===== -->
 
       <div class="carousel-item">
-
-        <div class="hero-slide"
-             style="background-image:url('{% static "images/s6.jpg" %}');background-size:cover;background-position:center;background-repeat:no-repeat;">
-
-          <div class="overlay"></div>
-
-          <div class="container text-center text-white content">
-
-            <h1 class="display-4 fw-bold">
-              विकासासाठी भक्कम पायाभूत सुविधा
-            </h1>
-
-            <p class="lead mt-3">
-              आधुनिक रस्ते, दर्जेदार शिक्षण आणि सर्वांसाठी आरोग्य सुविधा
-            </p>
-
-            <a href="{% url 'contact' %}"
-               class="btn btn-warning btn-lg mt-4 px-5">
-
-              आमच्याशी संपर्क साधा
-
-            </a>
-
+        <img src="{% static 'images/s6.jpg' %}" class="d-block w-100 hero-image" alt="विकासाची प्रगती">
+        <div class="carousel-overlay"></div>
+        <div class="container carousel-content">
+          <div class="row align-items-center g-5">
+            <div class="col-lg-7">
+              <span class="hero-badge">विकास आणि प्रगती</span>
+              <h1>दृष्टीचे वास्तवात रूपांतर</h1>
+              <p>रस्ते, शाळा आणि आरोग्यसेवेपासून प्रत्येक उपक्रम दीर्घकालीन परिणाम साधण्यासाठी राबवला जातो.</p>
+              <div class="hero-actions">
+                <a href="{% url 'gallery_mr' %}" class="btn btn-warning btn-lg px-4 me-3">छायाचित्रे पाहा</a>
+                <a href="{% url 'contact_mr' %}" class="btn btn-outline-light btn-lg px-4">मदतीसाठी संपर्क करा</a>
+              </div>
+            </div>
+            <div class="col-lg-5">
+              <div class="hero-panel">
+                <h5>अलीकडील प्रगती</h5>
+                <ul>
+                  <li>नवीन सार्वजनिक प्रकल्प सुरू</li>
+                  <li>नागरिकांशी अधिक दृढ संवाद</li>
+                  <li>मतदारसंघाच्या विकासावर विशेष भर</li>
+                </ul>
+              </div>
+            </div>
           </div>
-
         </div>
-
       </div>
-
     </div>
 
-    <!-- ===== CONTROLS ===== -->
-
-    <button class="carousel-control-prev"
-            type="button"
-            data-bs-target="#heroCarousel"
-            data-bs-slide="prev">
-
-      <span class="carousel-control-prev-icon"></span>
-
+    <button class="carousel-control-prev" type="button" data-bs-target="#heroCarousel" data-bs-slide="prev">
+      <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+      <span class="visually-hidden">मागील</span>
     </button>
-
-    <button class="carousel-control-next"
-            type="button"
-            data-bs-target="#heroCarousel"
-            data-bs-slide="next">
-
-      <span class="carousel-control-next-icon"></span>
-
+    <button class="carousel-control-next" type="button" data-bs-target="#heroCarousel" data-bs-slide="next">
+      <span class="carousel-control-next-icon" aria-hidden="true"></span>
+      <span class="visually-hidden">पुढील</span>
     </button>
-
+    <div class="hero-progress" aria-hidden="true"><span></span></div>
   </div>
 </section>
 
-<style>
-
-/* HERO CAROUSEL */
-
-.hero-slide{
-    position:relative;
-    height:70vh;
-    display:flex;
-    align-items:center;
-    justify-content:center;
-}
-
-.hero-slide .overlay{
-    position:absolute;
-    width:100%;
-    height:100%;
-    background:rgba(0,0,0,.6);
-    top:0;
-    left:0;
-}
-
-.hero-slide .content{
-    position:relative;
-    z-index:2;
-    animation:fadeInUp 1s ease;
-}
-
-@keyframes fadeInUp{
-    from{
-        opacity:0;
-        transform:translateY(30px);
-    }
-    to{
-        opacity:1;
-        transform:translateY(0);
-    }
-}
-
-</style>
-
-<!-- ================= MAIN IMPACT COUNTERS ================= -->
- <!-- ================= MAIN IMPACT COUNTERS ================= -->
-
-<section class="py-5 section-surface" style="background: linear-gradient(135deg, #f8f9fa, #eef2f3);">
+<section class="py-5 stats-section section-surface">
   <div class="container">
-
+    <div class="impact-heading text-center mb-5">
+      <span class="section-badge">विकासाचा थोडक्यात आढावा</span>
+      <h2>जनतेपासून सुरू होणारी प्रगती</h2>
+      <p>प्रत्येक आकडा जनतेचे म्हणणे ऐकणे, उपयुक्त मदत आणि सक्षम समाज घडवण्याची बांधिलकी दर्शवतो.</p>
+    </div>
     <div class="row g-4 text-center">
-
-      <!-- CARD 1 -->
       <div class="col-sm-6 col-lg-3">
-        <div class="impact-card p-4">
-          <i class="fas fa-road icon"></i>
-          <h2 class="counter" data-target="150">0</h2>
-          <p class="fw-bold">विकासकामे</p>
+        <div class="impact-card">
+          <i class="fas fa-road icon" aria-hidden="true"></i>
+          <h2><span class="counter" data-target="150">0</span><span class="stat-suffix">+</span></h2>
+          <h3>विकास प्रकल्प</h3>
+          <p class="impact-detail">जनतेच्या गरजेचे रस्ते, सुविधा आणि सेवांवर लक्ष केंद्रित.</p>
         </div>
       </div>
-
-      <!-- CARD 2 -->
       <div class="col-sm-6 col-lg-3">
-        <div class="impact-card p-4">
-          <i class="fas fa-users icon"></i>
-          <h2 class="counter" data-target="50000">0</h2>
-          <p class="fw-bold">लाभार्थी कुटुंबे</p>
+        <div class="impact-card">
+          <i class="fas fa-users icon" aria-hidden="true"></i>
+          <h2><span class="counter" data-target="200000">0</span><span class="stat-suffix">+</span></h2>
+          <h3>लाभार्थी कुटुंबे</h3>
+          <p class="impact-detail">कुटुंबांचे कल्याण हा जनसेवेचा केंद्रबिंदू.</p>
         </div>
       </div>
-
-      <!-- CARD 3 -->
       <div class="col-sm-6 col-lg-3">
-        <div class="impact-card p-4">
-          <i class="fas fa-handshake icon"></i>
-          <h2 class="counter" data-target="200">0</h2>
-          <p class="fw-bold">जनसंवाद सभा</p>
+        <div class="impact-card">
+          <i class="fas fa-handshake icon" aria-hidden="true"></i>
+          <h2><span class="counter" data-target="200">0</span><span class="stat-suffix">+</span></h2>
+          <h3>जनसंवाद सभा</h3>
+          <p class="impact-detail">नागरिकांच्या समस्या आणि सूचना जाणून घेण्यासाठी नियमित संवाद.</p>
         </div>
       </div>
-
-      <!-- CARD 4 -->
       <div class="col-sm-6 col-lg-3">
-        <div class="impact-card p-4">
-          <i class="fas fa-chart-line icon"></i>
-          <h2 class="counter" data-target="100">0</h2>
-          <p class="fw-bold">जनतेचा विश्वास (%)</p>
+        <div class="impact-card">
+          <i class="fas fa-heart icon" aria-hidden="true"></i>
+          <h2><span class="counter" data-target="100">0</span><span class="stat-suffix">%</span></h2>
+          <h3>जनसेवेची बांधिलकी</h3>
+          <p class="impact-detail">जनतेसाठी उपलब्ध आणि तत्पर राहण्याची बांधिलकी.</p>
         </div>
       </div>
-
     </div>
-
   </div>
 </section>
-<style>
-  /* GLASS CARD */
-.impact-card {
-  background: rgba(255, 255, 255, 0.25);
-  backdrop-filter: blur(12px);
-  border-radius: 15px;
-  padding: 30px;
-  position: relative;
-  overflow: hidden;
-  transition: 0.4s;
-  border: 1px solid rgba(255,255,255,0.3);
-}
 
-/* GRADIENT BORDER EFFECT */
-.impact-card::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  border-radius: 15px;
-  padding: 2px;
-  background: linear-gradient(45deg, #f37021, #ffcc00, #138808);
-  -webkit-mask:
-    linear-gradient(#fff 0 0) content-box,
-    linear-gradient(#fff 0 0);
-  mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
-  -webkit-mask-composite: xor;
-  mask-composite: exclude;
-}
-
-/* ICON ANIMATION */
-.icon {
-  font-size: 35px;
-  color: #f37021;
-  margin-bottom: 10px;
-  display: inline-block;
-  animation: floatIcon 3s ease-in-out infinite;
-}
-
-/* FLOATING ICON EFFECT */
-@keyframes floatIcon {
-  0% { transform: translateY(0px); }
-  50% { transform: translateY(-8px); }
-  100% { transform: translateY(0px); }
-}
-
-/* NUMBER STYLE */
-.impact-card h2 {
-  font-size: 34px;
-  font-weight: 300;
-  color: #333;
-}
-
-/* TITLE */
-.impact-card p {
-  font-size: 16px;
-  margin-top: 8px;
-}
-
-/* HOVER EFFECT */
-.impact-card:hover {
-  transform: translateY(-10px) scale(1.03);
-  box-shadow: 0 20px 40px rgba(0,0,0,0.2);
-}
-</style>
-
-<!-- ================= ABOUT SECTION ================= -->
-
-<section class="py-5 about-section" style="background: linear-gradient(to right, #fff8f2, #ffffff);">
-
+<section class="py-5 about-portfolio section-surface">
   <div class="container">
-
-    <div class="row align-items-center">
-
-      <!-- LEFT IMAGE -->
-
-      <div class="col-md-5 mb-4 mb-md-0 text-center" data-aos="fade-right">
-
-        <img src="{% static 'images/sachin-about.jpg' %}"
-             class="img-fluid rounded shadow-lg about-img"
-             alt="Sachin Kalyanshetti">
-
-      </div>
-
-      <!-- RIGHT CONTENT -->
-
-      <div class="col-md-7" data-aos="fade-left">
-
-        <h2 class="fw-bold mb-3">
-          आपल्या लोकप्रतिनिधींची ओळख
-        </h2>
-
-        <p class="text-muted">
-          गेल्या १२ वर्षांहून अधिक काळ मी जनतेची निःस्वार्थ सेवा करण्यासाठी कार्यरत आहे.
-          अक्कलकोट मतदारसंघातील प्रत्येक नागरिकाचा आवाज विधानसभेत प्रभावीपणे पोहोचवणे,
-          पारदर्शक प्रशासन देणे आणि सर्वांगीण विकास साधणे हेच माझे जनसेवेचे जनसेवेचे ध्येय आहे.
-        </p>
-
-        <p class="text-muted">
-          ग्रामीण विकास, आधुनिक पायाभूत सुविधा, गुणवत्तापूर्ण शिक्षण,
-          सर्वांसाठी आरोग्य सेवा आणि युवकांना रोजगाराच्या संधी उपलब्ध करून देण्यासाठी
-          मी सातत्याने प्रयत्नशील आहे.
-          माझ्यासाठी जनतेचे हित हेच सर्वोच्च प्राधान्य आहे.
-        </p>
-
-        <!-- SIGNATURE -->
-
-        <div class="mt-3 signature">
-
-          <img src="{% static 'images/signature.png' %}"
-               alt="Signature"
-               height="50">
-
-          <p class="fw-bold mt-2 mb-0">
-            सचिन कल्याणशेट्टी
-          </p>
-
-          <small class="text-muted">
-            आमदार, अक्कलकोट विधानसभा मतदारसंघ
-          </small>
-
+    <div class="row g-5 align-items-center">
+      <div class="col-lg-5" data-aos="fade-right">
+        <div class="about-image-frame">
+          <img src="{% static 'images/sachin-about.jpg' %}" class="about-image" alt="सचिन कल्याणशेट्टी यांचे छायाचित्र">
         </div>
-
-        <a href="{% url 'about' %}"
-           class="btn btn-warning mt-4 px-4 fw-semibold">
-
-          संपूर्ण परिचय वाचा
-
-        </a>
-
       </div>
-
-    </div>
-
-    <!-- MESSAGE CARD -->
-
-    <div class="row mt-5">
-
-      <div class="col-md-10 mx-auto" data-aos="fade-up">
-
-        <div class="leader-card p-4 text-center">
-
-          <h4 class="fw-bold mb-3" style="color:#f37021;">
-            जनतेसाठी माझा संदेश
-          </h4>
-
-          <p class="text-muted">
-            अक्कलकोट मतदारसंघातील प्रत्येक नागरिकाचे जीवनमान उंचावणे,
-            युवकांना सक्षम बनवणे, महिलांचे सक्षमीकरण करणे,
-            शेतकऱ्यांच्या प्रगतीसाठी कार्य करणे आणि
-            प्रत्येक गावापर्यंत विकास पोहोचवणे हीच माझी बांधिलकी आहे.
-
-            आपल्या सर्वांच्या सहकार्याने आपण अक्कलकोटचा
-            सर्वांगीण, सक्षम आणि समृद्ध विकास निश्चितच घडवू.
-          </p>
-
+      <div class="col-lg-7" data-aos="fade-left">
+        <span class="section-badge">एकत्रितपणे अक्कलकोटची सेवा</span>
+        <h2 class="profile-title">जनतेचे म्हणणे ऐकून तिच्यासोबत काम करणारे नेतृत्व</h2>
+        <p class="profile-intro">जनसेवेची सुरुवात जनतेचे म्हणणे ऐकण्यापासून होते. स्थानिक पायाभूत सुविधा, शिक्षण, आरोग्यसेवा आणि शासकीय मदत अशा नागरिकांच्या दैनंदिन गरजांना कामात प्राधान्य दिले जाते.</p>
+        <p class="profile-copy">आपल्याला प्रश्न, सूचना किंवा समस्या आहे का? कार्यालय प्रत्येक गावातील आणि परिसरातील नागरिकांसाठी सहज उपलब्ध व तत्पर राहण्याचा प्रयत्न करते.</p>
+        <div class="profile-points">
+          <div class="profile-point"><i class="fas fa-check" aria-hidden="true"></i><span>स्थानिक समाजाशी घट्ट नाते</span></div>
+          <div class="profile-point"><i class="fas fa-check" aria-hidden="true"></i><span>आपल्या प्रश्नांसाठी आणि समस्यांसाठी सदैव उपलब्ध</span></div>
+          <div class="profile-point"><i class="fas fa-check" aria-hidden="true"></i><span>सर्वसमावेशक आणि कृतीशील विकासावर भर</span></div>
         </div>
-
+        <div class="profile-actions">
+          <a href="{% url 'about_mr' %}" class="btn btn-warning">सविस्तर परिचय वाचा</a>
+          <a href="{% url 'contact_mr' %}" class="btn btn-outline-dark">संपर्क साधा</a>
+        </div>
       </div>
-
     </div>
-
   </div>
-
 </section>
-<style>.about-img {
-  transition: 0.4s;
-}
-.about-img:hover {
-  transform: scale(1.05);
-}
 
-/* SIGNATURE */
-.signature img {
-  filter: contrast(120%);
-}
-
-/* MESSAGE CARD */
-.leader-card {
-  background: rgba(255,255,255,0.6);
-  backdrop-filter: blur(10px);
-  border-radius: 12px;
-  border: 1px solid #eee;
-  box-shadow: 0 10px 25px rgba(0,0,0,0.1);
-  transition: 0.3s;
-}
-
-.leader-card:hover {
-  transform: translateY(-5px);
-  box-shadow: 0 15px 35px rgba(0,0,0,0.2);
-}</style>
-
-
-<!-- ================= DEVELOPMENT IMPACT ================= -->
-
-<section class="py-5 section-surface position-relative"
-         style="background: linear-gradient(135deg, #eef2f3, #ffffff);">
-
-  <div class="container text-center">
-
+<section class="py-5 bg-light section-surface featured-initiatives">
+  <div class="container">
     <div class="text-center mb-5 section-heading">
-      <h2 class="fw-bold" style="color:#1f2a33;">
-        विकासाचा प्रभाव
-      </h2>
+      <span class="section-badge">प्रमुख उपक्रम</span>
+      <h2 class="fw-bold">स्थानिक गरजांना प्राधान्य. कृतीतून प्रगती.</h2>
+      <p class="text-muted">दळणवळण, शिक्षणाच्या संधी आणि समाजकल्याणासाठी सुरू असलेल्या कामांची माहिती घ्या.</p>
+    </div>
+
+    <div class="row g-4 align-items-center">
+      <div class="col-lg-5">
+        <div class="feature-card">
+          <span class="feature-kicker">समाजाच्या गरजांवर आधारित</span>
+          <h3>स्थानिक प्राधान्यक्रमांतून घडणारा विकास</h3>
+          <p>पायाभूत सुविधा, संधी आणि जनकल्याण यांवरील कामाला स्थानिक गरजा कशा दिशा देतात ते जाणून घ्या.</p>
+          <ul class="feature-list">
+            <li><i class="fas fa-check-circle" aria-hidden="true"></i><span>दर्जेदार रस्ते आणि स्थानिक पायाभूत सुविधा</span></li>
+            <li><i class="fas fa-check-circle" aria-hidden="true"></i><span>शिक्षण आणि युवकांसाठी संधी</span></li>
+            <li><i class="fas fa-check-circle" aria-hidden="true"></i><span>आरोग्य, कल्याण आणि सेवांची उपलब्धता</span></li>
+          </ul>
+          <a href="{% url 'gallery_mr' %}" class="feature-link">जनहिताची कामे पाहा <i class="fas fa-arrow-right" aria-hidden="true"></i></a>
+        </div>
+      </div>
+      <div class="col-lg-7">
+        <div id="featureCarousel" class="carousel slide initiative-carousel" data-bs-ride="carousel" data-bs-interval="6000">
+          <div class="carousel-indicators">
+            <button type="button" data-bs-target="#featureCarousel" data-bs-slide-to="0" class="active" aria-current="true" aria-label="रस्ते आणि दळणवळण प्रकल्प पाहा"></button>
+            <button type="button" data-bs-target="#featureCarousel" data-bs-slide-to="1" aria-label="शिक्षण आणि युवकांसाठीचे उपक्रम पाहा"></button>
+            <button type="button" data-bs-target="#featureCarousel" data-bs-slide-to="2" aria-label="आरोग्य आणि कल्याण उपक्रम पाहा"></button>
+          </div>
+          <div class="carousel-inner">
+            <div class="carousel-item active">
+              <img src="{% static 'images/g1.jpg' %}" class="d-block w-100 feature-image" alt="रस्ता आणि दळणवळण प्रकल्प">
+              <div class="carousel-caption">
+                <h5>रस्ते आणि दळणवळण प्रकल्प</h5>
+                <p>मतदारसंघात अधिक चांगली जोडणी आणि जलद प्रवासासाठी प्रयत्न.</p>
+              </div>
+            </div>
+            <div class="carousel-item">
+              <img src="{% static 'images/g2.jpg' %}" class="d-block w-100 feature-image" alt="शिक्षण आणि युवकांना पाठबळ">
+              <div class="carousel-caption">
+                <h5>शिक्षण आणि युवकांना पाठबळ</h5>
+                <p>आधुनिक शिक्षणाच्या मदतीने उज्ज्वल संधी निर्माण करणे.</p>
+              </div>
+            </div>
+            <div class="carousel-item">
+              <img src="{% static 'images/g3.jpg' %}" class="d-block w-100 feature-image" alt="आरोग्य आणि कल्याण सेवा">
+              <div class="carousel-caption">
+                <h5>आरोग्य आणि कल्याण सेवा</h5>
+                <p>आवश्यक सेवा अधिक सुलभ, उपयुक्त आणि विश्वासार्ह करणे.</p>
+              </div>
+            </div>
+          </div>
+          <button class="carousel-control-prev" type="button" data-bs-target="#featureCarousel" data-bs-slide="prev">
+            <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+            <span class="visually-hidden">मागील उपक्रम</span>
+          </button>
+          <button class="carousel-control-next" type="button" data-bs-target="#featureCarousel" data-bs-slide="next">
+            <span class="carousel-control-next-icon" aria-hidden="true"></span>
+            <span class="visually-hidden">पुढील उपक्रम</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="py-5 section-alt section-surface">
+  <div class="container">
+    <div class="text-center mb-5 section-heading">
+      <span class="section-badge">विकासाचा प्रभाव</span>
+      <h2 class="fw-bold">दैनंदिन जीवनात दिसणारी प्रगती</h2>
+      <p class="text-muted">दळणवळण, उत्तम संधी आणि समाजकल्याणासाठीच्या कामांची एक झलक.</p>
+    </div>
+    <div class="row g-4">
+      <div class="col-sm-6 col-lg-3">
+        <div class="impact-card-alt">
+          <i class="fas fa-road icon" aria-hidden="true"></i>
+          <h2><span class="counter" data-target="125">0</span><span class="stat-suffix">+</span></h2>
+          <h3>पूर्ण झालेले रस्ते प्रकल्प</h3>
+          <p>घरे, सेवा आणि समाज यांना जोडणारी दळणवळण व्यवस्था सुधारणे.</p>
+        </div>
+      </div>
+      <div class="col-sm-6 col-lg-3">
+        <div class="impact-card-alt">
+          <i class="fas fa-school icon" aria-hidden="true"></i>
+          <h2><span class="counter" data-target="48">0</span><span class="stat-suffix">+</span></h2>
+          <h3>सुधारित शाळा</h3>
+          <p>शिक्षण आणि संधींसाठी उत्तम सुविधा उपलब्ध करणे.</p>
+        </div>
+      </div>
+      <div class="col-sm-6 col-lg-3">
+        <div class="impact-card-alt">
+          <i class="fas fa-tint icon" aria-hidden="true"></i>
+          <h2><span class="counter" data-target="32">0</span><span class="stat-suffix">+</span></h2>
+          <h3>राबवलेल्या पाणीपुरवठा योजना</h3>
+          <p>विश्वसनीय जलस्रोतांची उपलब्धता बळकट करणे.</p>
+        </div>
+      </div>
+      <div class="col-sm-6 col-lg-3">
+        <div class="impact-card-alt">
+          <i class="fas fa-users icon" aria-hidden="true"></i>
+          <h2><span class="counter" data-target="150000">0</span><span class="stat-suffix">+</span></h2>
+          <h3>लाभ घेतलेले नागरिक</h3>
+          <p>समाजविकास आणि कल्याणकारी उपक्रमांचा लाभ घेणारे नागरिक.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="py-5 service-portfolio section-surface">
+  <div class="container">
+    <div class="text-center mb-5 section-heading">
+      <span class="section-badge">नागरिक सेवा</span>
+      <h2 class="fw-bold">आपल्यासाठी महत्त्वाच्या सेवांना मदत</h2>
+      <p class="text-muted">कोणती सेवा निवडावी हे समजत नसेल, तर योग्य मार्गदर्शनासाठी आमच्याशी संपर्क साधा.</p>
+    </div>
+    <div class="row g-4">
+      <div class="col-sm-6 col-lg-3">
+        <div class="service-card">
+          <div class="icon-box"><i class="fas fa-file-alt" aria-hidden="true"></i></div>
+          <h3>दाखला सेवा</h3>
+          <p>उत्पन्न, रहिवास, जात आणि इतर आवश्यक दाखल्यांची माहिती मिळवा.</p>
+          <a href="{% url 'services_mr' %}" class="service-link">सेवा पाहा <i class="fas fa-arrow-right" aria-hidden="true"></i></a>
+        </div>
+      </div>
+      <div class="col-sm-6 col-lg-3">
+        <div class="service-card">
+          <div class="icon-box"><i class="fas fa-comments" aria-hidden="true"></i></div>
+          <h3>तक्रार निवारणासाठी मदत</h3>
+          <p>आपल्या परिसरातील समस्या सांगा आणि योग्य मदत मिळवण्यासाठी संपर्क साधा.</p>
+          <a href="{% url 'contact_mr' %}" class="service-link">कार्यालयाशी संपर्क साधा <i class="fas fa-arrow-right" aria-hidden="true"></i></a>
+        </div>
+      </div>
+      <div class="col-sm-6 col-lg-3">
+        <div class="service-card">
+          <div class="icon-box"><i class="fas fa-hand-holding-heart" aria-hidden="true"></i></div>
+          <h3>कल्याणकारी योजना</h3>
+          <p>शेतकरी, महिला, युवक आणि कुटुंबांसाठीच्या मदतीची माहिती मिळवा.</p>
+          <a href="{% url 'schemes_mr' %}" class="service-link">योजना पाहा <i class="fas fa-arrow-right" aria-hidden="true"></i></a>
+        </div>
+      </div>
+      <div class="col-sm-6 col-lg-3">
+        <div class="service-card">
+          <div class="icon-box"><i class="fas fa-hands-helping" aria-hidden="true"></i></div>
+          <h3>स्वयंसेवक म्हणून सहभागी व्हा</h3>
+          <p>समाजोपयोगी उपक्रमांना मदत करण्यासाठी आपला वेळ आणि कौशल्ये द्या.</p>
+          <a href="{% url 'join_mr' %}" class="service-link">सहभागी व्हा <i class="fas fa-arrow-right" aria-hidden="true"></i></a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="py-5 project-portfolio section-surface">
+  <div class="container">
+    <div class="text-center mb-5 section-heading">
+      <span class="section-badge">विकासकामे</span>
+      <h2 class="fw-bold">मतदारसंघाचा कायापालट करणारे महत्त्वाचे पायाभूत आणि कल्याणकारी प्रकल्प</h2>
+      <p class="text-muted">दीर्घकालीन जनहित आणि समाजाच्या प्रत्यक्ष विकासावर भर.</p>
+    </div>
+    <div class="row g-4">
+      <div class="col-sm-6 col-lg-4">
+        <article class="project-card h-100">
+          <div class="project-img project-art highway-project-art" role="img" aria-label="महामार्ग विस्तार प्रकल्पाचे चित्र">
+            <i class="fas fa-road" aria-hidden="true"></i>
+            <span>रस्ता दळणवळण</span>
+            <span class="status-badge completed"><i class="fas fa-check-circle" aria-hidden="true"></i>पूर्ण</span>
+          </div>
+          <div class="project-info">
+            <h5 class="fw-bold">महामार्ग विस्तार प्रकल्प</h5>
+            <p class="project-description">प्रमुख शहरांना जोडणारा चार पदरी महामार्ग प्रवासाचा वेळ कमी करतो.</p>
+            <div class="project-meta"><i class="fas fa-map-marker-alt" aria-hidden="true"></i><span>जिल्हा महामार्ग ४७</span></div>
+            <div class="project-meta"><i class="fas fa-calendar-alt" aria-hidden="true"></i><span>मार्च २०२६</span></div>
+          </div>
+        </article>
+      </div>
+      <div class="col-sm-6 col-lg-4">
+        <article class="project-card h-100">
+          <div class="project-img project-art health-project-art" role="img" aria-label="सामुदायिक आरोग्य केंद्राचे चित्र">
+            <i class="fas fa-hospital" aria-hidden="true"></i>
+            <span>सामुदायिक आरोग्यसेवा</span>
+            <span class="status-badge ongoing"><i class="fas fa-clock" aria-hidden="true"></i>काम सुरू</span>
+          </div>
+          <div class="project-info">
+            <h5 class="fw-bold">सामुदायिक आरोग्य केंद्र</h5>
+            <p class="project-description">२४×७ आपत्कालीन सेवा आणि तज्ज्ञ उपचारांसह आधुनिक आरोग्य सुविधा.</p>
+            <div class="project-meta"><i class="fas fa-map-marker-alt" aria-hidden="true"></i><span>मध्यवर्ती परिसर</span></div>
+            <div class="project-meta"><i class="fas fa-calendar-alt" aria-hidden="true"></i><span>अपेक्षित ऑगस्ट २०२७</span></div>
+          </div>
+        </article>
+      </div>
+      <div class="col-sm-6 col-lg-4">
+        <article class="project-card h-100">
+          <div class="project-img digital-project-art" role="img" aria-label="पूर्ण झालेल्या डिजिटल साक्षरता कार्यक्रमाचे चित्र">
+            <i class="fas fa-laptop" aria-hidden="true"></i>
+            <span>डिजिटल शिक्षण</span>
+            <span class="status-badge completed"><i class="fas fa-check-circle" aria-hidden="true"></i>पूर्ण</span>
+          </div>
+          <div class="project-info">
+            <h5 class="fw-bold">डिजिटल साक्षरता कार्यक्रम</h5>
+            <p class="project-description">मोफत संगणक शिक्षण आणि डिजिटल कौशल्यांचे प्रशिक्षण देणारी केंद्रे.</p>
+            <div class="project-meta"><i class="fas fa-map-marker-alt" aria-hidden="true"></i><span>विविध ठिकाणी</span></div>
+            <div class="project-meta"><i class="fas fa-calendar-alt" aria-hidden="true"></i><span>जानेवारी २०२६</span></div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="py-5 section-surface social-portfolio">
+  <div class="container">
+    <div class="text-center mb-5 section-heading">
+      <span class="section-badge">जोडलेले राहा</span>
+      <h2 class="fw-bold">नवीन माहिती आणि व्हिडिओ पाहा; सुरू असलेल्या कामांशी जोडलेले राहा</h2>
+    </div>
+    <div class="row g-4">
+      <div class="col-sm-6 col-lg-4">
+        <a href="https://www.facebook.com/kalyanshettisachin/" target="_blank" rel="noopener noreferrer" class="social-card facebook" aria-label="नवीन टॅबमध्ये सचिन कल्याणशेट्टी यांचे Facebook पेज उघडा">
+          <span class="social-icon" aria-hidden="true"><i class="fab fa-facebook-f"></i></span>
+          <h3>Facebook</h3>
+          <p class="small">नवीन माहिती, कार्यक्रम आणि जनसंवाद.</p>
+          <span class="social-action">Facebook वर जोडा <i class="fas fa-arrow-right" aria-hidden="true"></i></span>
+        </a>
+      </div>
+      <div class="col-sm-6 col-lg-4">
+        <a href="https://x.com/Kalyanshetti_S" target="_blank" rel="noopener noreferrer" class="social-card twitter" aria-label="नवीन टॅबमध्ये सचिन कल्याणशेट्टी यांचे X पेज उघडा">
+          <span class="social-icon" aria-hidden="true"><i class="fab fa-x-twitter"></i></span>
+          <h3>X (Twitter)</h3>
+          <p class="small">तात्काळ माहिती आणि घोषणा.</p>
+          <span class="social-action">X वर जोडा <i class="fas fa-arrow-right" aria-hidden="true"></i></span>
+        </a>
+      </div>
+      <div class="col-sm-6 col-lg-4">
+        <a href="https://www.youtube.com/@SachinKalyanshettiOfficial" target="_blank" rel="noopener noreferrer" class="social-card youtube" aria-label="नवीन टॅबमध्ये अधिकृत YouTube चॅनेल उघडा">
+          <span class="social-icon" aria-hidden="true"><i class="fab fa-youtube"></i></span>
+          <h3>YouTube</h3>
+          <p class="small">भाषणे, विकासकामांचे व्हिडिओ आणि जनसंपर्कातील ठळक क्षण.</p>
+          <span class="social-action">YouTube चॅनेलची सदस्यता घ्या <i class="fas fa-arrow-right" aria-hidden="true"></i></span>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="py-5 section-surface video-updates">
+  <div class="container">
+    <div class="text-center mb-5 section-heading">
+      <span class="section-badge">ताजे व्हिडिओ अपडेट्स</span>
+      <h2 class="fw-bold">अलीकडील भाषणे, कार्यक्रम आणि विकासकामांची झलक पाहा</h2>
+    </div>
+    <div class="video-channel-card">
+      <div class="video-channel-mark" aria-hidden="true"><i class="fab fa-youtube"></i></div>
+      <div class="video-channel-copy">
+        <span class="feature-kicker">अधिकृत YouTube चॅनेल</span>
+        <h3>मतदारसंघातील घडामोडी आणि ताज्या बातम्या</h3>
+        <p>अधिकृत चॅनेलवर भाषणे, सार्वजनिक कार्यक्रम आणि विकासकामांचे अपडेट्स पाहा.</p>
+        <a href="https://www.youtube.com/@SachinKalyanshettiOfficial/videos" target="_blank" rel="noopener noreferrer" class="video-channel-link">
+          नवीन व्हिडिओ पाहा <i class="fas fa-arrow-right" aria-hidden="true"></i>
+        </a>
+      </div>
+      <a href="https://www.youtube.com/@SachinKalyanshettiOfficial/videos" target="_blank" rel="noopener noreferrer" class="video-play-link" aria-label="नवीन टॅबमध्ये YouTube वरील ताजे व्हिडिओ पाहा">
+        <i class="fas fa-play" aria-hidden="true"></i>
+      </a>
+    </div>
+  </div>
+</section>
+
+<section class="py-5 section-surface testimonials-portfolio">
+  <div class="container">
+    <div class="text-center mb-5 section-heading">
+      <span class="section-badge">नागरिकांचे अनुभव</span>
+      <h2 class="fw-bold">आपल्या सेवेतून नागरिकांचे अनुभव</h2>
     </div>
 
     <div class="row g-4">
-
-      <!-- ROAD -->
-
-      <div class="col-sm-6 col-lg-3" data-aos="zoom-in">
-
-        <div class="impact-card p-4">
-
-          <i class="fas fa-road icon"></i>
-
-          <h2 class="counter" data-target="125">0</h2>
-
-          <p class="fw-bold">
-            पूर्ण झालेले रस्ते प्रकल्प
-          </p>
-
-        </div>
-
-      </div>
-
-      <!-- SCHOOL -->
-
-      <div class="col-sm-6 col-lg-3" data-aos="zoom-in">
-
-        <div class="impact-card p-4">
-
-          <i class="fas fa-school icon"></i>
-
-          <h2 class="counter" data-target="48">0</h2>
-
-          <p class="fw-bold">
-            सुधारित शाळा
-          </p>
-
-        </div>
-
-      </div>
-
-      <!-- WATER -->
-
-      <div class="col-sm-6 col-lg-3" data-aos="zoom-in">
-
-        <div class="impact-card p-4">
-
-          <i class="fas fa-tint icon"></i>
-
-          <h2 class="counter" data-target="32">0</h2>
-
-          <p class="fw-bold">
-            पूर्ण झालेल्या पाणीपुरवठा योजना
-          </p>
-
-        </div>
-
-      </div>
-
-      <!-- PEOPLE -->
-
-      <div class="col-sm-6 col-lg-3" data-aos="zoom-in">
-
-        <div class="impact-card p-4">
-
-          <i class="fas fa-users icon"></i>
-
-          <h2 class="counter" data-target="15000">0</h2>
-
-          <p class="fw-bold">
-            लाभ घेतलेले नागरिक
-          </p>
-
-        </div>
-
-      </div>
-
-    </div>
-
-  </div>
-
-</section>
-
-<!-- ================= GALLERY SECTION STARTS NEXT ================= -->
- <!-- ================= GALLERY PREVIEW ================= -->
-
-<section class="py-5 section-surface">
-    <div class="container">
-
-        <div class="text-center mb-5 section-heading">
-            <h2 class="fw-bold">विकासाची झलक</h2>
-            <p class="text-muted">
-                अक्कलकोट मतदारसंघातील विविध विकासकामे व जनसंपर्क उपक्रमांची काही क्षणचित्रे
-            </p>
-        </div>
-
-        <div class="row">
-
-            <div class="col-md-4 mb-4">
-                <img src="{% static 'images/g1.jpg' %}"
-                     class="img-fluid rounded shadow"
-                     alt="Gallery Image">
-            </div>
-
-            <div class="col-md-4 mb-4">
-                <img src="{% static 'images/g2.jpg' %}"
-                     class="img-fluid rounded shadow"
-                     alt="Gallery Image">
-            </div>
-
-            <div class="col-md-4 mb-4">
-                <img src="{% static 'images/g3.jpg' %}"
-                     class="img-fluid rounded shadow"
-                     alt="Gallery Image">
-            </div>
-
-        </div>
-
-        <div class="text-center mt-4">
-
-            <a href="{% url 'stock' %}"
-               class="btn btn-warning px-4">
-
-                संपूर्ण गॅलरी पहा
-
-            </a>
-
-        </div>
-
-    </div>
-</section>
-
-
-<!-- ================= DEVELOPMENT WORKS ================= -->
-
-<section class="py-5 section-surface" style="background:#f9fafc;">
-
-    <div class="container">
-
-        <div class="text-center mb-5 section-heading">
-
-            <h2 class="fw-bold" style="color:#f37021;">
-                विकासकामे
-            </h2>
-
-            <p class="text-muted">
-                अक्कलकोट मतदारसंघातील महत्त्वपूर्ण पायाभूत सुविधा आणि लोककल्याणकारी प्रकल्प
-            </p>
-
-        </div>
-
-        <div class="row g-4">
-
-            <!-- PROJECT 1 -->
-
-            <div class="col-md-4">
-
-                <div class="project-card h-100">
-
-                    <div class="project-img">
-
-                        <img src="{% static 'images/project1.jpg' %}"
-                             class="img-fluid rounded">
-
-                        <span class="status-badge completed">
-                            पूर्ण
-                        </span>
-
-                    </div>
-
-                    <div class="p-3">
-
-                        <h5 class="fw-bold">
-                            महामार्ग विस्तार प्रकल्प
-                        </h5>
-
-                        <p class="text-muted small">
-                            चार पदरी महामार्गामुळे वाहतूक सुलभ झाली असून
-                            उद्योग, व्यापार आणि नागरिकांच्या प्रवासाला मोठी गती मिळाली आहे.
-                        </p>
-
-                        <p class="mb-1 small">
-                            <i class="fas fa-map-marker-alt text-warning"></i>
-                            जिल्हा महामार्ग ४७
-                        </p>
-
-                        <p class="small">
-                            <i class="fas fa-calendar-alt text-warning"></i>
-                            मार्च २०२६
-                        </p>
-
-                    </div>
-
-                </div>
-
-            </div>
-
-            <!-- PROJECT 2 -->
-
-            <div class="col-md-4">
-
-                <div class="project-card h-100">
-
-                    <div class="project-img">
-
-                        <img src="{% static 'images/project2.jpg' %}"
-                             class="img-fluid rounded">
-
-                        <span class="status-badge ongoing">
-                            सुरू
-                        </span>
-
-                    </div>
-
-                    <div class="p-3">
-
-                        <h5 class="fw-bold">
-                            आधुनिक ग्रामीण आरोग्य केंद्र
-                        </h5>
-
-                        <p class="text-muted small">
-                            २४x७ आपत्कालीन सेवा,
-                            तज्ज्ञ डॉक्टर आणि आधुनिक वैद्यकीय सुविधा
-                            नागरिकांसाठी उपलब्ध करण्यात येत आहेत.
-                        </p>
-
-                        <p class="mb-1 small">
-                            <i class="fas fa-map-marker-alt text-warning"></i>
-                            अक्कलकोट शहर
-                        </p>
-
-                        <p class="small">
-                            <i class="fas fa-calendar-alt text-warning"></i>
-                            अपेक्षित पूर्णता : ऑगस्ट २०२६
-                        </p>
-
-                    </div>
-
-                </div>
-
-            </div>
-
-            <!-- PROJECT 3 -->
-
-            <div class="col-md-4">
-
-                <div class="project-card h-100">
-
-                    <div class="project-img">
-
-                        <img src="{% static 'images/project3.jpg' %}"
-                             class="img-fluid rounded">
-
-                        <span class="status-badge completed">
-                            पूर्ण
-                        </span>
-
-                    </div>
-
-                    <div class="p-3">
-
-                        <h5 class="fw-bold">
-                            डिजिटल साक्षरता अभियान
-                        </h5>
-
-                        <p class="text-muted small">
-                            युवक, महिला आणि विद्यार्थ्यांना
-                            मोफत संगणक शिक्षण व डिजिटल कौशल्य प्रशिक्षण देण्यासाठी
-                            विविध केंद्रांची स्थापना.
-                        </p>
-
-                        <p class="mb-1 small">
-                            <i class="fas fa-map-marker-alt text-warning"></i>
-                            अक्कलकोट मतदारसंघातील विविध ठिकाणी
-                        </p>
-
-                        <p class="small">
-                            <i class="fas fa-calendar-alt text-warning"></i>
-                            जानेवारी २०२६
-                        </p>
-
-                    </div>
-
-                </div>
-
-            </div>
-
-        </div>
-
-    </div>
-
-</section>
-<style>.project-card {
-  background: #fff;
-  border-radius: 12px;
-  overflow: hidden;
-  transition: 0.3s;
-  box-shadow: 0 5px 20px rgba(0,0,0,0.05);
-}
-
-.project-card:hover {
-  transform: translateY(-8px);
-  box-shadow: 0 15px 35px rgba(0,0,0,0.15);
-}
-
-/* Image wrapper */
-.project-img {
-  position: relative;
-}
-
-/* Status badge */
-.status-badge {
-  position: absolute;
-  top: 12px;
-  right: 12px;
-  padding: 5px 12px;
-  font-size: 12px;
-  font-weight: bold;
-  border-radius: 20px;
-  color: #fff;
-}
-
-.status-badge.completed {
-  background: #28a745;
-}
-
-.status-badge.ongoing {
-  background: #ffc107;
-  color: #000;
-}</style>
-
-<!-- ================= CITIZEN SERVICES STARTS NEXT ================= -->
- <!-- ================= CITIZEN SERVICES ================= -->
-
-<section class="py-5 section-surface" style="background:#f4f7fb;">
-
-    <div class="container">
-
-        <div class="text-center mb-5 section-heading">
-
-            <h2 class="fw-bold" style="color:#f37021;">
-                नागरिक सेवा
-            </h2>
-
-            <p class="text-muted">
-                नागरिकांसाठी आवश्यक शासकीय सेवा एका क्लिकवर
-            </p>
-
-        </div>
-
-        <div class="row g-4">
-
-            <!-- SERVICE 1 -->
-
-            <div class="col-md-3">
-
-                <div class="service-card text-center h-100">
-
-                    <div class="icon-box">
-                        <i class="fas fa-file-alt"></i>
-                    </div>
-
-                    <h5 class="fw-bold mt-3">
-                        दाखला सेवा
-                    </h5>
-
-                    <p class="small text-muted">
-                        उत्पन्न, जात, रहिवासी, नॉन-क्रीमीलेयर तसेच इतर आवश्यक दाखल्यांसाठी ऑनलाइन अर्ज करा.
-                    </p>
-
-                    <a href="#" class="btn btn-sm btn-outline-warning mt-2">
-                        सेवा सुरू करा →
-                    </a>
-
-                </div>
-
-            </div>
-
-            <!-- SERVICE 2 -->
-
-            <div class="col-md-3">
-
-                <div class="service-card text-center h-100">
-
-                    <div class="icon-box">
-                        <i class="fas fa-comments"></i>
-                    </div>
-
-                    <h5 class="fw-bold mt-3">
-                        तक्रार निवारण
-                    </h5>
-
-                    <p class="small text-muted">
-                        आपल्या समस्या, सूचना किंवा तक्रारी ऑनलाइन नोंदवा आणि त्यांची स्थिती तपासा.
-                    </p>
-
-                    <a href="#" class="btn btn-sm btn-outline-warning mt-2">
-                        तक्रार नोंदवा →
-                    </a>
-
-                </div>
-
-            </div>
-
-            <!-- SERVICE 3 -->
-
-            <div class="col-md-3">
-
-                <div class="service-card text-center h-100">
-
-                    <div class="icon-box">
-                        <i class="fas fa-hand-holding-heart"></i>
-                    </div>
-
-                    <h5 class="fw-bold mt-3">
-                        शासनाच्या योजना
-                    </h5>
-
-                    <p class="small text-muted">
-                        शेतकरी, महिला, विद्यार्थी, ज्येष्ठ नागरिक आणि युवकांसाठी विविध योजनांची माहिती.
-                    </p>
-
-                    <a href="#" class="btn btn-sm btn-outline-warning mt-2">
-                        योजना पहा →
-                    </a>
-
-                </div>
-
-            </div>
-
-            <!-- SERVICE 4 -->
-
-            <div class="col-md-3">
-
-                <div class="service-card text-center h-100">
-
-                    <div class="icon-box">
-                        <i class="fas fa-briefcase"></i>
-                    </div>
-
-                    <h5 class="fw-bold mt-3">
-                        रोजगार मार्गदर्शन
-                    </h5>
-
-                    <p class="small text-muted">
-                        रोजगार, कौशल्य विकास, प्रशिक्षण आणि करिअर संधींबाबत माहिती.
-                    </p>
-
-                    <a href="#" class="btn btn-sm btn-outline-warning mt-2">
-                        अधिक जाणून घ्या →
-                    </a>
-
-                </div>
-
-            </div>
-
-        </div>
-
-    </div>
-
-</section>
-
-<style>.service-card {
-  background: rgba(255,255,255,0.7);
-  backdrop-filter: blur(10px);
-  border-radius: 15px;
-  padding: 25px 15px;
-  transition: 0.4s;
-  border: 1px solid rgba(255,255,255,0.3);
-  position: relative;
-  overflow: hidden;
-}
-
-/* Gradient border effect */
-.service-card::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  border-radius: 15px;
-  padding: 1px;
-  background: linear-gradient(45deg, #f37021, #ffcc00);
-  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
-  mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
-  -webkit-mask-composite: xor;
-          mask-composite: exclude;
-}
-
-/* Hover */
-.service-card:hover {
-  transform: translateY(-10px) scale(1.03);
-  box-shadow: 0 15px 40px rgba(0,0,0,0.15);
-}
-
-/* Icon */
-.icon-box {
-  width: 70px;
-  height: 70px;
-  background: linear-gradient(45deg, #f37021, #ffb347);
-  border-radius: 50%;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  margin: auto;
-  color: white;
-  font-size: 28px;
-  transition: 0.3s;
-}
-
-/* Icon animation */
-.service-card:hover .icon-box {
-  transform: rotate(10deg) scale(1.1);
-}</style>
-
-<!-- ================= PEOPLE'S OPINION ================= -->
-
-<section class="py-5 section-surface" style="background:#ffffff;">
-
-    <div class="container">
-
-        <div class="text-center mb-5 section-heading">
-
-            <h2 class="fw-bold" style="color:#f37021;">
-                जनतेचे मनोगत
-            </h2>
-
-            <p class="text-muted">
-                अक्कलकोट मतदारसंघातील नागरिकांचे अनुभव
-            </p>
-
-        </div>
-
-        <div class="row g-4">
-
-            <!-- CARD 1 -->
-
-            <div class="col-md-6 col-lg-3">
-
-                <div class="testimonial-card h-100">
-
-                    <div class="quote-icon">
-                        <i class="fas fa-quote-left"></i>
-                    </div>
-
-                    <p class="testimonial-text">
-                        "रस्त्यांच्या विकासामुळे आमच्या गावातील वाहतूक खूप सोपी झाली असून व्यवसायालाही मोठी चालना मिळाली आहे."
-                    </p>
-
-                    <div class="d-flex align-items-center mt-4">
-
-                        <div class="avatar">पी</div>
-
-                        <div class="ms-3">
-                            <h6 class="mb-0 fw-bold">
-                                प्रिया शर्मा
-                            </h6>
-                            <small class="text-muted">
-                                व्यावसायिक
-                            </small>
-                        </div>
-
-                    </div>
-
-                </div>
-
-            </div>
-
-            <!-- CARD 2 -->
-
-            <div class="col-md-6 col-lg-3">
-
-                <div class="testimonial-card h-100">
-
-                    <div class="quote-icon">
-                        <i class="fas fa-quote-left"></i>
-                    </div>
-
-                    <p class="testimonial-text">
-                        "शाळेत नवीन संगणक प्रयोगशाळा सुरू झाल्यामुळे विद्यार्थ्यांना आधुनिक शिक्षणाची संधी मिळाली."
-                    </p>
-
-                    <div class="d-flex align-items-center mt-4">
-
-                        <div class="avatar">रा</div>
-
-                        <div class="ms-3">
-                            <h6 class="mb-0 fw-bold">
-                                राजेश पाटील
-                            </h6>
-                            <small class="text-muted">
-                                शिक्षक
-                            </small>
-                        </div>
-
-                    </div>
-
-                </div>
-
-            </div>
-
-            <!-- CARD 3 -->
-
-            <div class="col-md-6 col-lg-3">
-
-                <div class="testimonial-card h-100">
-
-                    <div class="quote-icon">
-                        <i class="fas fa-quote-left"></i>
-                    </div>
-
-                    <p class="testimonial-text">
-                        "आरोग्य केंद्रामुळे आता गावातील नागरिकांना वेळेवर आणि दर्जेदार उपचार मिळत आहेत."
-                    </p>
-
-                    <div class="d-flex align-items-center mt-4">
-
-                        <div class="avatar">अ</div>
-
-                        <div class="ms-3">
-                            <h6 class="mb-0 fw-bold">
-                                अनीता पाटील
-                            </h6>
-                            <small class="text-muted">
-                                आरोग्य कर्मचारी
-                            </small>
-                        </div>
-
-                    </div>
-
-                </div>
-
-            </div>
-
-            <!-- CARD 4 -->
-
-            <div class="col-md-6 col-lg-3">
-
-                <div class="testimonial-card h-100">
-
-                    <div class="quote-icon">
-                        <i class="fas fa-quote-left"></i>
-                    </div>
-
-                    <p class="testimonial-text">
-                        "शेतकऱ्यांसाठी राबविण्यात आलेल्या विविध योजनांमुळे शेती उत्पादनात वाढ झाली आहे."
-                    </p>
-
-                    <div class="d-flex align-items-center mt-4">
-
-                        <div class="avatar">वि</div>
-
-                        <div class="ms-3">
-                            <h6 class="mb-0 fw-bold">
-                                विक्रम शिंदे
-                            </h6>
-                            <small class="text-muted">
-                                शेतकरी
-                            </small>
-                        </div>
-
-                    </div>
-
-                </div>
-
-            </div>
-
-        </div>
-
-    </div>
-
-</section>
-<style>.testimonial-card {
-  background: #f9fafc;
-  padding: 25px;
-  border-radius: 15px;
-  position: relative;
-  transition: 0.3s;
-  height: 100%;
-  border: 1px solid #eee;
-}
-
-.testimonial-card:hover {
-  transform: translateY(-8px);
-  box-shadow: 0 15px 40px rgba(0,0,0,0.1);
-}
-
-/* Quote icon */
-.quote-icon {
-  font-size: 28px;
-  color: #f37021;
-  margin-bottom: 10px;
-}
-
-/* Text */
-.testimonial-text {
-  font-size: 14px;
-  color: #555;
-  line-height: 1.6;
-}
-
-/* Avatar initials */
-.avatar {
-  width: 45px;
-  height: 45px;
-  background: linear-gradient(45deg, #f37021, #ffb347);
-  color: white;
-  font-weight: bold;
-  border-radius: 50%;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}</style>
-
-<!-- ================= SOCIAL MEDIA SECTION STARTS NEXT ================= -->
- <!-- ================= SOCIAL MEDIA ================= -->
-
-<section class="py-5 section-surface" style="background:linear-gradient(135deg,#f4f7fb,#ffffff);">
-
-    <div class="container">
-
-        <div class="text-center mb-5 section-heading">
-
-            <h2 class="fw-bold" style="color:#f37021;">
-                सचिन कल्याणशेट्टी यांच्याशी जोडलेले रहा
-            </h2>
-
-            <p class="text-muted">
-                सोशल मीडियाद्वारे विकासकामे, कार्यक्रम आणि नवीन उपक्रमांची माहिती मिळवा.
-            </p>
-
-        </div>
-
-        <div class="row g-4">
-
-            <!-- FACEBOOK -->
-
-            <div class="col-md-4">
-
-                <div class="social-card facebook text-center h-100">
-
-                    <div class="social-icon">
-                        <i class="fab fa-facebook-f"></i>
-                    </div>
-
-                    <h5 class="fw-bold mt-3">
-                        Facebook
-                    </h5>
-
-                    <p class="small">
-                        नवीन कार्यक्रम, विकासकामे आणि जनतेशी संवाद.
-                    </p>
-
-                    <a href="https://facebook.com"
-                       target="_blank"
-                       class="btn btn-light mt-2">
-
-                        Follow →
-
-                    </a>
-
-                </div>
-
-            </div>
-
-            <!-- INSTAGRAM -->
-
-            <div class="col-md-4">
-
-                <div class="social-card instagram text-center h-100">
-
-                    <div class="social-icon">
-                        <i class="fab fa-instagram"></i>
-                    </div>
-
-                    <h5 class="fw-bold mt-3">
-                        Instagram
-                    </h5>
-
-                    <p class="small">
-                        छायाचित्रे, रील्स आणि विकासाच्या विशेष क्षणांची झलक.
-                    </p>
-
-                    <a href="https://instagram.com"
-                       target="_blank"
-                       class="btn btn-light mt-2">
-
-                        Follow →
-
-                    </a>
-
-                </div>
-
-            </div>
-
-            <!-- YOUTUBE -->
-
-            <div class="col-md-4">
-
-                <div class="social-card youtube text-center h-100">
-
-                    <div class="social-icon">
-                        <i class="fab fa-youtube"></i>
-                    </div>
-
-                    <h5 class="fw-bold mt-3">
-                        YouTube
-                    </h5>
-
-                    <p class="small">
-                        भाषणे, मुलाखती, विकासकामे आणि विशेष व्हिडिओ.
-                    </p>
-
-                    <a href="https://youtube.com"
-                       target="_blank"
-                       class="btn btn-light mt-2">
-
-                        Subscribe →
-
-                    </a>
-
-                </div>
-
-            </div>
-
-        </div>
-
-    </div>
-
-</section>
-<style>.social-card {
-  padding: 40px 20px;
-  border-radius: 20px;
-  color: white;
-  transition: 0.4s;
-  position: relative;
-  overflow: hidden;
-}
-
-/* Backgrounds */
-.social-card.facebook {
-  background: linear-gradient(135deg, #1877f2, #3b5998);
-}
-
-.social-card.twitter {
-  background: linear-gradient(135deg, #1da1f2, #0d8ddb);
-}
-
-.social-card.youtube {
-  background: linear-gradient(135deg, #ff0000, #cc0000);
-}
-
-/* Hover Effect */
-.social-card:hover {
-  transform: translateY(-10px) scale(1.03);
-  box-shadow: 0 20px 50px rgba(0,0,0,0.25);
-}
-
-/* Icon */
-.social-icon {
-  font-size: 40px;
-  width: 80px;
-  height: 80px;
-  background: rgba(255,255,255,0.2);
-  border-radius: 50%;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  margin: auto;
-  transition: 0.3s;
-}
-
-.social-card:hover .social-icon {
-  transform: rotate(10deg) scale(1.1);
-}
-
-/* Button */
-.social-card .btn {
-  border-radius: 30px;
-  font-weight: 600;
-}</style>
-
-<!-- ================= VIDEO SECTION ================= -->
-
-<section class="py-5 section-surface" style="background:#f9fafc;">
-
-    <div class="container">
-
-        <div class="text-center mb-5 section-heading">
-
-            <h2 class="fw-bold" style="color:#f37021;">
-                ताज्या व्हिडिओ अपडेट्स
-            </h2>
-
-            <p class="text-muted">
-                भाषणे, विकासकामे आणि जनसंपर्क कार्यक्रम पाहा.
-            </p>
-
-        </div>
-
-        <div class="row justify-content-center">
-          <div class="col-12 col-lg-10">
-            <div id="videoNewsCarousel"
-                 class="carousel slide"
-                 data-bs-ride="carousel">
-
-                <div class="carousel-inner">
-
-                    <!-- VIDEO 1 -->
-
-                    <div class="carousel-item active">
-
-                        <div class="video-card">
-
-                            <div class="ratio ratio-16x9">
-
-                                <iframe src="https://www.youtube.com/embed/VIDEO_ID_1"
-                                        allowfullscreen></iframe>
-
-                            </div>
-
-                            <div class="video-info">
-
-                                <h6>
-                                    पंतप्रधान किसान सन्मान निधी योजना
-                                </h6>
-
-                            </div>
-
-                        </div>
-
-                    </div>
-
-                    <!-- VIDEO 2 -->
-
-                    <div class="carousel-item">
-
-                        <div class="video-card">
-
-                            <div class="ratio ratio-16x9">
-
-                                <iframe src="https://www.youtube.com/embed/VIDEO_ID_2"
-                                        allowfullscreen></iframe>
-
-                            </div>
-
-                            <div class="video-info">
-
-                                <h6>
-                                    विकासकामांचा आढावा
-                                </h6>
-
-                            </div>
-
-                        </div>
-
-                    </div>
-
-                    <!-- VIDEO 3 -->
-
-                    <div class="carousel-item">
-
-                        <div class="video-card">
-
-                            <div class="ratio ratio-16x9">
-
-                                <iframe src="https://www.youtube.com/embed/VIDEO_ID_3"
-                                        allowfullscreen></iframe>
-
-                            </div>
-
-                            <div class="video-info">
-
-                                <h6>
-                                    महाराष्ट्र विधानसभेतील कामकाज
-                                </h6>
-
-                            </div>
-
-                        </div>
-
-                    </div>
-
-                </div>
-
-                <button class="carousel-control-prev"
-                        type="button"
-                        data-bs-target="#videoNewsCarousel"
-                        data-bs-slide="prev">
-
-                    <span class="carousel-control-prev-icon custom-control"></span>
-
-                </button>
-
-                <button class="carousel-control-next"
-                        type="button"
-                        data-bs-target="#videoNewsCarousel"
-                        data-bs-slide="next">
-
-                    <span class="carousel-control-next-icon custom-control"></span>
-
-                </button>
-
+      <div class="col-sm-6 col-lg-3">
+        <article class="testimonial-card h-100">
+          <div class="quote-icon" aria-hidden="true"><i class="fas fa-quote-left"></i></div>
+          <p class="testimonial-text">"पायाभूत सुविधांमधील सुधारणांमुळे आमच्या स्थानिक बाजारपेठेचे चित्र बदलले आहे. रस्ता विस्ताराचे काम पूर्ण झाल्यापासून व्यवसायात ३८% वाढ झाली आहे."</p>
+          <div class="testimonial-author">
+            <div class="avatar" aria-hidden="true">प्र</div>
+            <div>
+              <h3>प्रिया शर्मा</h3>
+              <small>लघु व्यावसायिक</small>
             </div>
           </div>
+        </article>
+      </div>
+
+      <div class="col-sm-6 col-lg-3">
+        <article class="testimonial-card h-100">
+          <div class="quote-icon" aria-hidden="true"><i class="fas fa-quote-left"></i></div>
+          <p class="testimonial-text">"आमच्या शाळेला नवीन संगणक प्रयोगशाळा आणि डिजिटल शिक्षण साधने मिळाली. आता विद्यार्थ्यांना आधुनिक शैक्षणिक तंत्रज्ञानाचा लाभ घेता येतो."</p>
+          <div class="testimonial-author">
+            <div class="avatar" aria-hidden="true">रा</div>
+            <div>
+              <h3>राजेश कुमार</h3>
+              <small>शिक्षक</small>
+            </div>
+          </div>
+        </article>
+      </div>
+
+      <div class="col-sm-6 col-lg-3">
+        <article class="testimonial-card h-100">
+          <div class="quote-icon" aria-hidden="true"><i class="fas fa-quote-left"></i></div>
+          <p class="testimonial-text">"नवीन आरोग्य केंद्रामुळे दर्जेदार वैद्यकीय सेवा सहज उपलब्ध झाली आहे. आपत्कालीन प्रतिसादाचा वेळही लक्षणीयरीत्या कमी झाला आहे."</p>
+          <div class="testimonial-author">
+            <div class="avatar" aria-hidden="true">अ</div>
+            <div>
+              <h3>अनिता पटेल</h3>
+              <small>आरोग्यसेविका</small>
+            </div>
+          </div>
+        </article>
+      </div>
+
+      <div class="col-sm-6 col-lg-3">
+        <article class="testimonial-card h-100">
+          <div class="quote-icon" aria-hidden="true"><i class="fas fa-quote-left"></i></div>
+          <p class="testimonial-text">"जलसंधारण प्रकल्प आणि कृषी प्रशिक्षणामुळे पीक उत्पादन वाढण्यास आणि शेती अधिक शाश्वत होण्यास मदत झाली आहे."</p>
+          <div class="testimonial-author">
+            <div class="avatar" aria-hidden="true">वि</div>
+            <div>
+              <h3>विक्रम सिंह</h3>
+              <small>शेतकरी</small>
+            </div>
+            </div>
+          </article>
         </div>
-
+      </div>
     </div>
-
+  </div>
 </section>
-<style>.video-card {
-  background: #fff;
-  border-radius: 15px;
-  overflow: hidden;
-  box-shadow: 0 10px 30px rgba(0,0,0,0.08);
-  transition: 0.3s;
-  max-width: 100%;
-  margin: 0 auto;
-}
 
-.video-card:hover {
-  transform: translateY(-8px);
-  box-shadow: 0 20px 50px rgba(0,0,0,0.15);
-}
-
-.ratio iframe {
-  width: 100%;
-  height: 100%;
-}
-
-/* Video text */
-.video-info {
-  padding: 15px;
-  text-align: center;
-}
-
-.video-info h6 {
-  font-weight: 600;
-  color: #333;
-}
-
-.carousel-control-prev,
-.carousel-control-next {
-  width: 3rem;
-  height: 3rem;
-}
-
-/* Custom controls */
-.custom-control {
-  background-color: rgba(0,0,0,0.6);
-  border-radius: 50%;
-  padding: 15px;
-}</style>
-<!-- ================= STYLES ================= -->
-<style>
-/* Social card hover effect */
-.social-card {
-  transition: transform 0.3s, box-shadow 0.3s;
-}
-.social-card:hover {
-  transform: translateY(-8px) scale(1.03);
-  box-shadow: 0 15px 30px rgba(0,0,0,0.25);
-}
-
-/* Buttons hover */
-.social-btn {
-  transition: transform 0.3s;
-}
-.social-btn:hover {
-  transform: scale(1.1);
-}
-
-/* Carousel captions */
-.carousel-caption h6 {
-  font-size: 1rem;
-  text-align: center;
-}
-</style>
-
-<!-- ================= CALL TO ACTION ================= -->
-
-<section class="cta-section text-white text-center position-relative">
-
-    <div class="container position-relative">
-
-        <h2 class="fw-bold display-5 mb-3">
-
-            चला, अक्कलकोटच्या उज्ज्वल भविष्यासाठी एकत्र येऊया
-
-        </h2>
-
-        <p class="lead mb-4">
-
-            विकास, पारदर्शक प्रशासन आणि जनसेवा या प्रवासात आपले सहकार्य महत्त्वाचे आहे.
-
-        </p>
-
-        <a href="{% url 'join' %}"
-           class="btn btn-light btn-lg px-5 fw-semibold cta-btn">
-
-            अभियानात सहभागी व्हा
-
-        </a>
-
-    </div>
-
+<section class="py-5 cta-section">
+  <div class="container text-center text-white">
+    <h2 class="fw-bold mb-3">चला, एकत्रितपणे सक्षम आणि उज्ज्वल अक्कलकोट घडवूया</h2>
+    <p class="lead mb-4">प्रगती, लोकसहभाग आणि सकारात्मक बदलाच्या या वाटचालीत सहभागी व्हा.</p>
+    <a href="{% url 'join_mr' %}" class="btn btn-light btn-lg px-5">अभियानात सहभागी व्हा</a>
+  </div>
 </section>
-<style>/* CTA Section */
-.cta-section {
-  padding: 80px 0;
-  background: linear-gradient(135deg, #f37021, #ff8c42);
-  position: relative;
-  overflow: hidden;
-}
 
-/* subtle pattern overlay */
-.cta-section::before {
-  content: "";
-  position: absolute;
-  width: 200%;
-  height: 200%;
-  top: -50%;
-  left: -50%;
-  background: radial-gradient(circle, rgba(255,255,255,0.1) 10%, transparent 10%);
-  background-size: 40px 40px;
-  animation: moveBg 20s linear infinite;
-}
-
-@keyframes moveBg {
-  from { transform: translate(0,0); }
-  to { transform: translate(40px,40px); }
-}
-
-/* Button styling */
-.cta-btn {
-  border-radius: 50px;
-  transition: 0.3s;
-}
-
-.cta-btn:hover {
-  transform: translateY(-3px) scale(1.05);
-  box-shadow: 0 10px 25px rgba(0,0,0,0.3);
-}
-</style>
-
-
-<!-- ================= COUNTER SCRIPT ================= -->
 <style>
 body {
   background: #fff;
@@ -1590,58 +547,182 @@ html {
   scroll-behavior: smooth;
 }
 
+.section-surface {
+  position: relative;
+}
+
+.section-heading {
+  max-width: 760px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.section-heading h2 {
+  color: #1f2a33;
+  margin-bottom: 10px;
+}
+
+.section-heading p {
+  color: #6b7280;
+  margin-bottom: 0;
+}
+
 .top-bar {
   position: absolute;
-  top: 24px;
-  right: 24px;
+  top: 18px;
+  right: clamp(14px, 3vw, 36px);
   z-index: 12;
   background: transparent;
   padding: 0;
 }
-
-.lang-btn {
+.language-switch {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  padding: 4px;
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  border-radius: 999px;
+  background: rgba(16, 27, 37, 0.78);
+  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.2);
+  backdrop-filter: blur(12px);
+}
+.lang-option {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  background: rgba(243, 112, 33, 0.95);
-  color: #fff;
+  min-height: 30px;
+  padding: 4px 11px;
+  border-radius: 999px;
+  color: rgba(255, 255, 255, 0.9);
   text-decoration: none;
-  padding: 10px 18px;
-  border-radius: 25px;
-  font-size: 14px;
-  font-weight: 600;
-  transition: transform 0.2s ease, background 0.2s ease;
-  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+  font-size: 0.78rem;
+  font-weight: 700;
+  line-height: 1;
+  transition: color 0.2s ease, background 0.2s ease, transform 0.2s ease;
 }
-
-.lang-btn:hover {
-  background: #d85f15;
+.lang-option:hover,
+.lang-option:focus-visible {
+  background: rgba(255, 255, 255, 0.14);
   color: #fff;
-  transform: translateY(-1px);
 }
-
+.lang-option.is-active {
+  background: linear-gradient(135deg, #ff9a54, #f37021);
+  color: #fff;
+  box-shadow: 0 3px 10px rgba(243, 112, 33, 0.3);
+}
+.lang-option:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 2px;
+}
 .hero-section {
   position: relative;
 }
-
-.hero-slide {
-  position: relative;
-  height: 78vh;
-  display: flex;
-  align-items: center;
-  justify-content: center;
+.hero-image {
+  height: 85vh;
+  object-fit: cover;
 }
-
-.hero-slide .overlay {
+.carousel-item.active .hero-image {
+  animation: hero-image-reveal 6s ease-out both;
+}
+@keyframes hero-image-reveal {
+  from { transform: scale(1.08); }
+  to { transform: scale(1); }
+}
+.carousel-overlay {
   position: absolute;
   inset: 0;
-  background: linear-gradient(90deg, rgba(0,0,0,0.8), rgba(0,0,0,0.3));
+  background:
+    linear-gradient(90deg, rgba(8, 16, 24, 0.88) 0%, rgba(8, 16, 24, 0.58) 52%, rgba(8, 16, 24, 0.2) 100%),
+    linear-gradient(0deg, rgba(8, 16, 24, 0.42), transparent 58%);
+}
+.carousel-content {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  color: #fff;
+  z-index: 2;
+}
+.hero-badge {
+  display: inline-block;
+  background: rgba(243,112,33,0.9);
+  color: #fff;
+  padding: 8px 14px;
+  border-radius: 999px;
+  font-size: 0.85rem;
+  font-weight: 700;
+  margin-bottom: 16px;
+  letter-spacing: 0.04em;
+}
+.carousel-content h1 {
+  font-size: clamp(2rem, 4vw, 3.4rem);
+  font-weight: 800;
+  line-height: 1.1;
+  margin-bottom: 16px;
+}
+.carousel-content p {
+  font-size: 1.05rem;
+  max-width: 600px;
+  color: rgba(255,255,255,0.92);
+}
+.carousel-item.active .carousel-content .hero-badge,
+.carousel-item.active .carousel-content h1,
+.carousel-item.active .carousel-content p,
+.carousel-item.active .carousel-content .hero-actions,
+.carousel-item.active .hero-panel {
+  animation: hero-copy-reveal 0.7s ease-out both;
+}
+.carousel-item.active .carousel-content h1 { animation-delay: 0.1s; }
+.carousel-item.active .carousel-content p { animation-delay: 0.2s; }
+.carousel-item.active .carousel-content .hero-actions { animation-delay: 0.3s; }
+.carousel-item.active .hero-panel { animation-delay: 0.35s; }
+@keyframes hero-copy-reveal {
+  from { opacity: 0; transform: translateY(18px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.hero-progress {
+  position: absolute;
+  inset: auto 0 0;
+  height: 4px;
+  overflow: hidden;
+  background: rgba(255, 255, 255, 0.25);
+  z-index: 5;
+}
+.hero-progress span {
+  display: block;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, #f37021, #ffc078);
+  transform: scaleX(0);
+  transform-origin: left center;
+}
+.hero-progress span.is-running {
+  animation: hero-progress-fill 6s linear forwards;
+}
+@keyframes hero-progress-fill {
+  to { transform: scaleX(1); }
+}
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
 }
 
-.hero-slide .content {
-  position: relative;
-  z-index: 2;
-  animation: fadeInUp 1s ease;
+.hero-actions .btn {
+  border-radius: 999px;
+  font-weight: 700;
+}
+.hero-panel {
+  background: rgba(255,255,255,0.14);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(255,255,255,0.2);
+  border-radius: 20px;
+  padding: 24px;
+  box-shadow: 0 20px 40px rgba(0,0,0,0.16);
+}
+.hero-panel h5 {
+  margin-bottom: 12px;
+  font-weight: 700;
 }
 
 .carousel-indicators {
@@ -1666,132 +747,471 @@ html {
   background: rgba(255,255,255,0.16);
   backdrop-filter: blur(6px);
 }
-
-.section-surface {
-  position: relative;
+.hero-panel ul {
+  padding-left: 18px;
+  margin: 0;
+  color: #f6f6f6;
 }
-
-.section-heading {
-  max-width: 760px;
-  margin-left: auto;
-  margin-right: auto;
+.hero-panel li + li {
+  margin-top: 8px;
 }
-
-.section-heading h2 {
-  color: #1f2a33;
-  margin-bottom: 10px;
-}
-
-.section-heading p {
-  color: #6b7280;
-  margin-bottom: 0;
-}
-
-.impact-card {
-  background: rgba(255,255,255,0.9);
-  backdrop-filter: blur(10px);
-  border-radius: 15px;
-  padding: 30px;
-  position: relative;
+.stats-section {
   overflow: hidden;
-  transition: 0.4s;
-  border: 1px solid rgba(255,255,255,0.3);
-  min-height: 100%;
+  background:
+    radial-gradient(circle at 8% 12%, rgba(243, 112, 33, 0.18), transparent 28%),
+    radial-gradient(circle at 92% 88%, rgba(19, 136, 8, 0.14), transparent 30%),
+    linear-gradient(135deg, #172630, #263d49);
 }
-
-.impact-card::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  border-radius: 15px;
-  padding: 2px;
-  background: linear-gradient(45deg, #f37021, #ffcc00, #138808);
-  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
-  mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
-  -webkit-mask-composite: xor;
-  mask-composite: exclude;
+.impact-heading {
+  max-width: 720px;
+  margin-right: auto;
+  margin-left: auto;
 }
-
-.impact-card:hover {
-  transform: translateY(-8px) scale(1.02);
-  box-shadow: 0 16px 32px rgba(0,0,0,0.12);
+.impact-heading .section-badge {
+  background: rgba(255, 255, 255, 0.12);
+  color: #ffc18f;
 }
-
-.service-card {
-  background: rgba(255,255,255,0.9);
-  border-radius: 15px;
-  padding: 25px 15px;
-  transition: 0.4s;
-  border: 1px solid rgba(255,255,255,0.3);
+.impact-heading h2 {
+  margin: 14px 0 8px;
+  color: #fff;
+  font-size: clamp(1.8rem, 3vw, 2.45rem);
+  font-weight: 800;
+  letter-spacing: -0.035em;
+}
+.impact-heading p {
+  margin: 0;
+  color: rgba(255, 255, 255, 0.76);
+}
+.impact-card {
   position: relative;
+  isolation: isolate;
   overflow: hidden;
   display: flex;
   flex-direction: column;
-  justify-content: space-between;
+  align-items: center;
   height: 100%;
+  min-height: 270px;
+  padding: 28px 22px 24px;
+  border: 1px solid rgba(255, 255, 255, 0.78);
+  border-radius: 22px;
+  background: linear-gradient(145deg, #fff 0%, #fff8f1 100%);
+  box-shadow: 0 14px 32px rgba(5, 16, 24, 0.22);
+  transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
 }
-
-.service-card:hover {
-  transform: translateY(-8px) scale(1.02);
-  box-shadow: 0 15px 40px rgba(0,0,0,0.15);
+.impact-card::before {
+  position: absolute;
+  inset: 0 0 auto;
+  height: 4px;
+  background: linear-gradient(90deg, #f37021, #ffc078 55%, #138808);
+  content: "";
 }
-
-.testimonial-card {
-  background: #f9fafc;
-  padding: 25px;
-  border-radius: 15px;
-  transition: 0.3s;
+.impact-card::after {
+  position: absolute;
+  top: 28px;
+  right: -44px;
+  z-index: -1;
+  width: 120px;
+  height: 120px;
+  border-radius: 50%;
+  background: rgba(243, 112, 33, 0.07);
+  content: "";
+}
+.impact-card:hover {
+  transform: translateY(-9px) scale(1.015);
+  border-color: rgba(243, 112, 33, 0.4);
+  box-shadow: 0 24px 44px rgba(5, 16, 24, 0.3);
+}
+.icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 56px;
+  height: 56px;
+  margin: 0 0 10px;
+  border-radius: 18px;
+  background: linear-gradient(135deg, #ffae72, #f37021);
+  box-shadow: 0 8px 18px rgba(243, 112, 33, 0.25);
+  color: #fff;
+  font-size: 23px;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+.impact-card:hover .icon {
+  transform: translateY(-2px) rotate(-5deg) scale(1.06);
+  box-shadow: 0 12px 24px rgba(243, 112, 33, 0.32);
+}
+.impact-card h2 {
+  display: flex;
+  align-items: baseline;
+  gap: 2px;
+  margin: 3px 0 0;
+  color: #1f2a33;
+  font-size: clamp(2.1rem, 3.2vw, 2.7rem);
+  font-weight: 800;
+  letter-spacing: -0.055em;
+  line-height: 1.1;
+}
+.impact-card h2 .stat-suffix {
+  color: #f37021;
+  letter-spacing: -0.02em;
+}
+.impact-card h3 {
+  margin: 8px 0 6px;
+  color: #263640;
+  font-size: 1.04rem;
+  font-weight: 750;
+}
+.impact-detail {
+  max-width: 250px;
+  margin: 0;
+  color: #66717b;
+  font-size: 0.91rem;
+  line-height: 1.55;
+}
+.about-portfolio {
+  overflow: hidden;
+  background: linear-gradient(115deg, #fff8f1 0%, #fff 58%, #f5faf6 100%);
+}
+.about-image-frame {
+  position: relative;
+  padding: 8px;
+  border-radius: 30px;
+  background: linear-gradient(135deg, #f37021 0%, #fff 46%, #138808 100%);
+  box-shadow: 0 24px 55px rgba(31, 42, 51, 0.2);
+  transition: transform 0.35s ease, box-shadow 0.35s ease;
+}
+.about-image-frame::after {
+  position: absolute;
+  inset: 8px;
+  border: 1px solid rgba(255, 255, 255, 0.65);
+  border-radius: 23px;
+  content: "";
+  pointer-events: none;
+}
+.about-image-frame:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 30px 64px rgba(31, 42, 51, 0.24);
+}
+.about-image {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  border-radius: 23px;
+  object-fit: cover;
+  object-position: center;
+  transition: transform 0.65s ease;
+}
+.about-image-frame:hover .about-image {
+  transform: scale(1.035);
+}
+.section-badge {
+  display: inline-block;
+  background: #fff4ea;
+  color: #f37021;
+  padding: 7px 12px;
+  border-radius: 999px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  margin-bottom: 12px;
+}
+.profile-title {
+  position: relative;
+  margin: 2px 0 20px;
+  padding-bottom: 18px;
+  color: #1f2a33;
+  font-size: clamp(1.9rem, 3.3vw, 2.65rem);
+  font-weight: 800;
+  letter-spacing: -0.04em;
+  line-height: 1.14;
+}
+.profile-title::after {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 58px;
+  height: 4px;
+  border-radius: 99px;
+  background: linear-gradient(90deg, #f37021, #ffc078);
+  content: "";
+}
+.profile-intro,
+.profile-copy {
+  color: #586570;
+  font-size: 1.02rem;
+  line-height: 1.8;
+}
+.profile-intro {
+  color: #34434d;
+  font-size: 1.08rem;
+  font-weight: 500;
+}
+.profile-points {
+  display: grid;
+  gap: 9px;
+  margin-top: 20px;
+}
+.profile-point {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  padding: 11px 14px;
+  border: 1px solid rgba(31, 42, 51, 0.07);
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.8);
+  box-shadow: 0 5px 15px rgba(31, 42, 51, 0.04);
+  color: #34434d;
+  font-weight: 600;
+  transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+}
+.profile-point:hover {
+  transform: translateX(5px);
+  border-color: rgba(243, 112, 33, 0.22);
+  box-shadow: 0 9px 20px rgba(31, 42, 51, 0.08);
+}
+.profile-point i {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 25px;
+  width: 25px;
+  height: 25px;
+  border-radius: 50%;
+  background: #fff0e5;
+  color: #d85f15;
+  font-size: 0.75rem;
+}
+.profile-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 24px;
+}
+.profile-actions .btn {
+  padding: 0.75rem 1.2rem;
+  border-radius: 999px;
+  font-weight: 700;
+}
+.profile-actions .btn-warning {
+  border-color: #f37021;
+  background: linear-gradient(135deg, #ff9a54, #f37021);
+  box-shadow: 0 9px 20px rgba(243, 112, 33, 0.2);
+  color: #fff;
+}
+.profile-actions .btn-warning:hover {
+  border-color: #d85f15;
+  background: #d85f15;
+  color: #fff;
+  transform: translateY(-2px);
+}
+.feature-card {
+  position: relative;
   height: 100%;
-  border: 1px solid #eee;
+  overflow: hidden;
+  padding: clamp(24px, 3vw, 34px);
+  border: 1px solid rgba(255, 255, 255, 0.9);
+  border-radius: 24px;
+  background: linear-gradient(145deg, #fff 0%, #fff6ed 100%);
+  box-shadow: 0 16px 38px rgba(31, 42, 51, 0.1);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
 }
-
-.testimonial-card:hover {
-  transform: translateY(-8px);
-  box-shadow: 0 15px 40px rgba(0,0,0,0.1);
+.feature-card::before {
+  position: absolute;
+  inset: 0 0 auto;
+  height: 4px;
+  background: linear-gradient(90deg, #f37021, #ffc078 55%, #138808);
+  content: "";
 }
-
-.social-card {
-  padding: 40px 20px;
-  border-radius: 20px;
-  color: white;
-  transition: 0.4s;
+.feature-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 24px 48px rgba(31, 42, 51, 0.15);
+}
+.feature-kicker {
+  display: inline-block;
+  margin-bottom: 12px;
+  color: #d85f15;
+  font-size: 0.78rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.feature-card h3 {
+  margin-bottom: 12px;
+  color: #1f2a33;
+  font-size: clamp(1.45rem, 2vw, 1.8rem);
+  font-weight: 800;
+  line-height: 1.2;
+}
+.feature-card > p { color: #596671; line-height: 1.7; }
+.feature-card ul {
+  display: grid;
+  gap: 12px;
+  margin: 20px 0 24px;
+  padding: 0;
+  color: #394852;
+  list-style: none;
+}
+.feature-list li {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  font-weight: 600;
+}
+.feature-list i {
+  margin-top: 4px;
+  color: #138808;
+}
+.feature-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: #c8520e;
+  font-weight: 800;
+}
+.feature-link i,
+.service-link i {
+  transition: transform 0.2s ease;
+}
+.feature-link:hover {
+  color: #9f3f08;
+}
+.feature-link:hover i,
+.service-link:hover i {
+  transform: translateX(4px);
+}
+.initiative-carousel {
   position: relative;
   overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.8);
+  border-radius: 24px;
+  background: #172630;
+  box-shadow: 0 22px 48px rgba(22, 38, 48, 0.2);
 }
-
-.social-card.facebook {
-  background: linear-gradient(135deg, #1877f2, #3b5998);
+.feature-image {
+  height: 410px;
+  object-fit: cover;
 }
-
-.social-card.instagram {
-  background: linear-gradient(135deg, #833ab4, #fd1d1d, #fcb045);
+.initiative-carousel .carousel-item::after {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(0deg, rgba(9, 18, 25, 0.84) 0%, rgba(9, 18, 25, 0.16) 56%, transparent 100%);
+  content: "";
+  pointer-events: none;
 }
-
-.social-card.youtube {
-  background: linear-gradient(135deg, #ff0000, #cc0000);
+.initiative-carousel .carousel-item.active .feature-image {
+  animation: hero-image-reveal 6s ease-out both;
 }
-
-.social-card:hover {
-  transform: translateY(-8px) scale(1.03);
-  box-shadow: 0 20px 50px rgba(0,0,0,0.25);
+.initiative-carousel .carousel-caption {
+  right: 12%;
+  bottom: 42px;
+  left: 12%;
+  z-index: 2;
+  padding: 0;
+  text-align: left;
 }
-
-.video-card {
-  background: #fff;
-  border-radius: 15px;
+.initiative-carousel .carousel-caption h5 {
+  margin-bottom: 6px;
+  font-size: clamp(1.2rem, 2.2vw, 1.65rem);
+  font-weight: 800;
+}
+.initiative-carousel .carousel-caption p {
+  max-width: 520px;
+  margin: 0;
+  color: rgba(255, 255, 255, 0.88);
+}
+.initiative-carousel .carousel-indicators {
+  z-index: 3;
+  margin-bottom: 12px;
+}
+.initiative-carousel .carousel-indicators [data-bs-target] {
+  width: 24px;
+  height: 4px;
+  border: 0;
+  border-radius: 99px;
+}
+.initiative-carousel .carousel-control-prev,
+.initiative-carousel .carousel-control-next {
+  z-index: 3;
+  width: 44px;
+  height: 44px;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  background: rgba(15, 27, 36, 0.55);
+}
+.service-portfolio {
+  background: linear-gradient(135deg, #fff8f1 0%, #f8fafb 58%, #f5faf6 100%);
+}
+.service-card {
+  position: relative;
   overflow: hidden;
-  box-shadow: 0 10px 30px rgba(0,0,0,0.08);
-  transition: 0.3s;
+  padding: 26px 22px 22px;
+  border: 1px solid rgba(255, 255, 255, 0.9);
+  border-radius: 22px;
+  background: linear-gradient(145deg, #fff 0%, #fffaf5 100%);
+  box-shadow: 0 12px 30px rgba(31, 42, 51, 0.08);
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
 }
-
-.video-card:hover {
+.service-card::before {
+  position: absolute;
+  inset: 0 0 auto;
+  height: 4px;
+  background: linear-gradient(90deg, #f37021, #ffc078 55%, #138808);
+  content: "";
+}
+.service-card:hover {
   transform: translateY(-8px);
-  box-shadow: 0 20px 50px rgba(0,0,0,0.15);
+  border-color: rgba(243, 112, 33, 0.28);
+  box-shadow: 0 22px 42px rgba(31, 42, 51, 0.14);
 }
-
+.icon-box {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 58px;
+  height: 58px;
+  margin-bottom: 18px;
+  border-radius: 18px;
+  background: linear-gradient(135deg, #ffae72, #f37021);
+  box-shadow: 0 9px 20px rgba(243, 112, 33, 0.22);
+  color: #fff;
+  font-size: 23px;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+.service-card:hover .icon-box {
+  transform: translateY(-2px) rotate(-5deg);
+  box-shadow: 0 13px 25px rgba(243, 112, 33, 0.3);
+}
+.service-card h3 {
+  margin: 0 0 10px;
+  color: #263640;
+  font-size: 1.08rem;
+  font-weight: 800;
+}
+.service-card p {
+  flex: 1;
+  margin-bottom: 18px;
+  color: #66717b;
+  font-size: 0.93rem;
+  line-height: 1.65;
+}
+.service-link {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  padding-top: 14px;
+  border-top: 1px solid rgba(31, 42, 51, 0.09);
+  color: #c8520e;
+  font-weight: 700;
+}
+.service-link:hover {
+  color: #9f3f08;
+}
 .cta-section {
-  padding: 80px 0;
   background: linear-gradient(135deg, #f37021, #ff8c42);
+  padding: 80px 0;
+  margin: 0;
   position: relative;
   overflow: hidden;
 }
@@ -1803,56 +1223,671 @@ html {
   background: radial-gradient(circle at top right, rgba(255,255,255,0.2), transparent 35%);
   pointer-events: none;
 }
-
+.cta-section .btn {
+  border-radius: 999px;
+  font-weight: 700;
+}
 @media (max-width: 991px) {
-  .hero-slide { height: 72vh; }
+  .carousel-content {
+    padding: 0 24px;
+  }
+  .hero-panel {
+    margin-top: 20px;
+  }
 }
 
 @media (max-width: 768px) {
-  .hero-slide { height: 70vh; }
-  .hero-slide .content { padding: 0 20px; }
-  .service-card, .impact-card, .testimonial-card {
+  .hero-image { height: 78vh; min-height: 800px; }
+  .top-bar { top: 12px; right: 12px; }
+  .hero-actions {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  .hero-actions .btn {
+    width: auto;
+  }
+  .carousel-content {
+    padding: 0 20px;
+    align-items: flex-start;
+    justify-content: flex-start;
+    padding-top: 50px;
+    overflow-y: auto;
+  }
+  .carousel-content .row {
+    width: 100%;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+  .carousel-content .col-lg-7,
+  .carousel-content .col-lg-5 {
+    width: 100%;
+    max-width: 100%;
+  }
+  .carousel-content h1 { font-size: 2.1rem; }
+  .hero-panel {
+    margin-top: 8px;
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    background: rgba(10, 17, 28, 0.82);
+    border: 1px solid rgba(255,255,255,0.24);
+    padding: 16px 18px;
+    border-radius: 16px;
+  }
+  .feature-image { height: 260px; }
+  .initiative-carousel .carousel-caption {
+    right: 14%;
+    bottom: 38px;
+    left: 14%;
+  }
+  .video-channel-card {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  .video-play-link {
+    align-self: flex-start;
+  }
+  .service-card, .impact-card, .impact-card-alt, .testimonial-card {
     margin-bottom: 8px;
   }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .carousel-item.active .hero-image,
+  .carousel-item.active .carousel-content .hero-badge,
+  .carousel-item.active .carousel-content h1,
+  .carousel-item.active .carousel-content p,
+  .carousel-item.active .carousel-content .hero-actions,
+  .carousel-item.active .hero-panel,
+  .hero-progress span.is-running {
+    animation: none;
+  }
+
+  .initiative-carousel .carousel-item.active .feature-image {
+    animation: none;
+  }
+
+  .project-card,
+  .project-img img,
+  .digital-project-art > i,
+  .social-card,
+  .social-icon,
+  .social-action,
+  .video-play-link,
+  .video-channel-link i,
+  .testimonial-card {
+    transition: none;
+  }
+
+  .project-card:hover,
+  .project-card:hover .project-img img,
+  .project-card:hover .digital-project-art > i,
+  .social-card:hover,
+  .social-card:hover .social-icon,
+  .video-play-link:hover,
+  .video-channel-link:hover i,
+  .testimonial-card:hover {
+    transform: none;
+  }
+
+  .impact-card,
+  .impact-card .icon,
+  .about-image-frame,
+  .about-image,
+  .feature-card,
+  .feature-link i,
+  .service-link i,
+  .service-card,
+  .service-card .icon-box,
+  .impact-card-alt,
+  .impact-card-alt .icon,
+  .profile-point,
+  .profile-actions .btn {
+    transition: none;
+  }
+
+  .impact-card:hover,
+  .impact-card:hover .icon,
+  .about-image-frame:hover,
+  .about-image-frame:hover .about-image,
+  .feature-card:hover,
+  .service-card:hover,
+  .service-card:hover .icon-box,
+  .feature-link:hover i,
+  .service-link:hover i,
+  .impact-card-alt:hover,
+  .impact-card-alt:hover .icon,
+  .profile-point:hover,
+  .profile-actions .btn:hover {
+    transform: none;
+  }
+}
+
+.testimonial-card {
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  padding: 26px 22px 22px;
+  border: 1px solid rgba(31, 42, 51, 0.08);
+  border-radius: 22px;
+  background: linear-gradient(145deg, #fff 0%, #fffaf5 100%);
+  box-shadow: 0 12px 30px rgba(31, 42, 51, 0.07);
+  transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+}
+.testimonial-card::before {
+  position: absolute;
+  inset: 0 0 auto;
+  height: 4px;
+  background: linear-gradient(90deg, #f37021, #ffc078 55%, #138808);
+  content: "";
+}
+.testimonial-card:hover {
+  transform: translateY(-7px);
+  border-color: rgba(243, 112, 33, 0.25);
+  box-shadow: 0 22px 42px rgba(31, 42, 51, 0.13);
+}
+.quote-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  margin-bottom: 14px;
+  border-radius: 14px;
+  background: #fff0e5;
+  color: #d85f15;
+  font-size: 18px;
+}
+.testimonial-text {
+  flex: 1;
+  margin: 0;
+  color: #46535d;
+  font-size: 0.96rem;
+  line-height: 1.75;
+}
+.testimonial-author {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 20px;
+  padding-top: 16px;
+  border-top: 1px solid rgba(31, 42, 51, 0.09);
+}
+.avatar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 46px;
+  width: 46px;
+  height: 46px;
+  border: 2px solid #fff;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #f37021, #ffb347);
+  box-shadow: 0 4px 12px rgba(243, 112, 33, 0.2);
+  color: #fff;
+  font-size: 0.88rem;
+  font-weight: 800;
+}
+.testimonial-author h3 {
+  margin: 0 0 3px;
+  color: #263640;
+  font-size: 0.95rem;
+  font-weight: 800;
+}
+.testimonial-author small {
+  color: #6b7680;
+}
+
+.section-alt {
+  background: linear-gradient(135deg, #f8fafb 0%, #fff8f1 100%);
+}
+.impact-card-alt {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  height: 100%;
+  min-height: 290px;
+  padding: 26px 20px 24px;
+  border: 1px solid rgba(255, 255, 255, 0.92);
+  border-radius: 22px;
+  background: linear-gradient(145deg, #fff 0%, #fffaf5 100%);
+  box-shadow: 0 13px 30px rgba(31, 42, 51, 0.08);
+  text-align: center;
+  transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+}
+.impact-card-alt::before {
+  position: absolute;
+  inset: 0 0 auto;
+  height: 4px;
+  background: linear-gradient(90deg, #f37021, #ffc078 55%, #138808);
+  content: "";
+}
+.impact-card-alt::after {
+  position: absolute;
+  top: 25px;
+  right: -42px;
+  z-index: -1;
+  width: 115px;
+  height: 115px;
+  border-radius: 50%;
+  background: rgba(19, 136, 8, 0.06);
+  content: "";
+}
+.impact-card-alt:hover {
+  transform: translateY(-8px);
+  border-color: rgba(243, 112, 33, 0.26);
+  box-shadow: 0 22px 40px rgba(31, 42, 51, 0.14);
+}
+.impact-card-alt .icon {
+  background: linear-gradient(135deg, #fff2e7, #ffe2cc);
+  box-shadow: none;
+  color: #d85f15;
+}
+.impact-card-alt:hover .icon {
+  transform: translateY(-2px) rotate(-5deg);
+  box-shadow: 0 8px 18px rgba(243, 112, 33, 0.16);
+}
+.impact-card-alt h2 {
+  margin: 3px 0 0;
+  color: #1f2a33;
+  font-size: clamp(2.1rem, 3.2vw, 2.7rem);
+  font-weight: 800;
+  letter-spacing: -0.055em;
+  line-height: 1.1;
+}
+.impact-card-alt h2 .stat-suffix {
+  color: #f37021;
+  letter-spacing: -0.02em;
+}
+.impact-card-alt h3 {
+  margin: 10px 0 7px;
+  color: #263640;
+  font-size: 1rem;
+  font-weight: 800;
+}
+.impact-card-alt p {
+  max-width: 245px;
+  margin: 0;
+  color: #66717b;
+  font-size: 0.9rem;
+  line-height: 1.55;
+}
+.project-portfolio {
+  background: linear-gradient(135deg, #f8fafb 0%, #fff8f1 100%);
+}
+.project-card {
+  overflow: hidden;
+  border: 1px solid rgba(31, 42, 51, 0.07);
+  border-radius: 22px;
+  background: #fff;
+  box-shadow: 0 12px 30px rgba(31, 42, 51, 0.08);
+  transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+}
+.project-card:hover {
+  transform: translateY(-8px);
+  border-color: rgba(243, 112, 33, 0.24);
+  box-shadow: 0 24px 44px rgba(31, 42, 51, 0.15);
+}
+.project-img {
+  position: relative;
+  overflow: hidden;
+  aspect-ratio: 16 / 10;
+  background: #eaf0f3;
+}
+.project-img img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.65s ease;
+}
+.project-card:hover .project-img img {
+  transform: scale(1.055);
+}
+.digital-project-art {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  background:
+    radial-gradient(circle at 75% 20%, rgba(255, 255, 255, 0.46), transparent 25%),
+    linear-gradient(135deg, #1f3947, #466e75 58%, #d2e3d5);
+  color: #fff;
+}
+.project-art {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  color: #fff;
+}
+.highway-project-art {
+  background:
+    radial-gradient(circle at 18% 18%, rgba(255, 255, 255, 0.35), transparent 24%),
+    linear-gradient(135deg, #263b45, #61717a 58%, #e6a45c);
+}
+.health-project-art {
+  background:
+    radial-gradient(circle at 82% 18%, rgba(255, 255, 255, 0.38), transparent 24%),
+    linear-gradient(135deg, #174f57, #4e9b8b 58%, #cfe4dc);
+}
+.digital-project-art > i,
+.project-art > i {
+  color: #ffe2cc;
+  font-size: clamp(3rem, 5vw, 4.5rem);
+  filter: drop-shadow(0 10px 18px rgba(0, 0, 0, 0.24));
+  transition: transform 0.35s ease;
+}
+.project-card:hover .digital-project-art > i,
+.project-card:hover .project-art > i {
+  transform: translateY(-5px) scale(1.06);
+}
+.digital-project-art > span:not(.status-badge),
+.project-art > span:not(.status-badge) {
+  font-size: 0.86rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+.project-info {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  padding: 22px;
+}
+.project-info h5 {
+  margin-bottom: 10px;
+  color: #263640;
+  font-size: 1.12rem;
+  font-weight: 800;
+}
+.project-description {
+  flex: 1;
+  margin-bottom: 18px;
+  color: #66717b;
+  font-size: 0.94rem;
+  line-height: 1.65;
+}
+.project-meta {
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+  margin-top: 8px;
+  color: #5f6b75;
+  font-size: 0.86rem;
+}
+.project-meta i {
+  width: 16px;
+  margin-top: 4px;
+  color: #d85f15;
+}
+.status-badge {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 8px 13px;
+  border: 1px solid rgba(255, 255, 255, 0.5);
+  border-radius: 999px;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.18);
+  color: #fff;
+  font-size: 0.76rem;
+  font-weight: 800;
+  line-height: 1;
+  backdrop-filter: blur(8px);
+}
+.status-badge.completed {
+  background: rgba(20, 112, 59, 0.92);
+}
+.status-badge.ongoing {
+  background: rgba(183, 99, 14, 0.94);
+}
+.digital-project-art .status-badge {
+  color: #fff;
+}
+.social-portfolio {
+  background: linear-gradient(135deg, #f0f4f8 0%, #fff 58%, #fff8f1 100%);
+}
+.social-card {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  height: 100%;
+  min-height: 300px;
+  padding: 30px 24px 24px;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  border-radius: 24px;
+  color: #fff;
+  text-align: center;
+  text-decoration: none;
+  box-shadow: 0 16px 34px rgba(21, 33, 45, 0.16);
+  transition: transform 0.3s ease, box-shadow 0.3s ease, filter 0.3s ease;
+}
+.social-card::after {
+  position: absolute;
+  top: -55px;
+  right: -40px;
+  z-index: -1;
+  width: 170px;
+  height: 170px;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 50%;
+  content: "";
+}
+.social-card.facebook {
+  background: linear-gradient(145deg, #1877f2, #174a91);
+}
+.social-card.twitter {
+  background: linear-gradient(145deg, #24292f, #101820);
+}
+.social-card.youtube {
+  background: linear-gradient(145deg, #f21824, #a90d17);
+}
+.social-card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 25px 48px rgba(21, 33, 45, 0.24);
+  color: #fff;
+  filter: saturate(1.08);
+}
+.social-card:focus-visible {
+  outline: 3px solid #f37021;
+  outline-offset: 4px;
+}
+.social-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 68px;
+  height: 68px;
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  border-radius: 21px;
+  background: rgba(255, 255, 255, 0.14);
+  font-size: 31px;
+  transition: transform 0.3s ease, background 0.3s ease;
+}
+.social-card:hover .social-icon {
+  transform: rotate(-5deg) scale(1.08);
+  background: rgba(255, 255, 255, 0.22);
+}
+.social-card h3 {
+  margin: 18px 0 8px;
+  font-size: 1.2rem;
+  font-weight: 800;
+}
+.social-card p {
+  flex: 1;
+  max-width: 270px;
+  margin: 0 0 18px;
+  color: rgba(255, 255, 255, 0.84);
+  line-height: 1.6;
+}
+.social-action {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  padding: 10px 15px;
+  border: 1px solid rgba(255, 255, 255, 0.42);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.12);
+  color: #fff;
+  font-size: 0.88rem;
+  font-weight: 700;
+  transition: background 0.2s ease, color 0.2s ease;
+}
+.social-card:hover .social-action {
+  background: #fff;
+  color: #172630;
+}
+.video-updates {
+  background: linear-gradient(135deg, #fff8f1 0%, #fff 52%, #f5faf6 100%);
+}
+.video-channel-card {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 28px;
+  max-width: 980px;
+  margin: 0 auto;
+  padding: clamp(24px, 4vw, 42px);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 26px;
+  background:
+    radial-gradient(circle at 88% 20%, rgba(243, 112, 33, 0.18), transparent 28%),
+    linear-gradient(120deg, #172630, #2b4652);
+  box-shadow: 0 22px 48px rgba(23, 38, 48, 0.2);
+  color: #fff;
+}
+.video-channel-mark {
+  display: flex;
+  flex: 0 0 86px;
+  align-items: center;
+  justify-content: center;
+  width: 86px;
+  height: 86px;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  border-radius: 24px;
+  background: linear-gradient(135deg, #ff3742, #c90e18);
+  box-shadow: 0 12px 26px rgba(201, 14, 24, 0.28);
+  font-size: 39px;
+}
+.video-channel-copy {
+  flex: 1;
+}
+.video-channel-copy .feature-kicker {
+  color: #ffc18f;
+}
+.video-channel-copy h3 {
+  margin: 0 0 10px;
+  color: #fff;
+  font-size: clamp(1.35rem, 2.4vw, 1.9rem);
+  font-weight: 800;
+}
+.video-channel-copy p {
+  margin-bottom: 18px;
+  color: rgba(255, 255, 255, 0.78);
+}
+.video-channel-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  color: #ffd1ae;
+  font-weight: 800;
+}
+.video-channel-link:hover {
+  color: #fff;
+}
+.video-channel-link i {
+  transition: transform 0.2s ease;
+}
+.video-channel-link:hover i {
+  transform: translateX(4px);
+}
+.video-play-link {
+  display: flex;
+  flex: 0 0 62px;
+  align-items: center;
+  justify-content: center;
+  width: 62px;
+  height: 62px;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  border-radius: 50%;
+  background: #f21824;
+  box-shadow: 0 9px 22px rgba(242, 24, 36, 0.3);
+  color: #fff;
+  font-size: 20px;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+.video-play-link:hover {
+  transform: scale(1.08);
+  box-shadow: 0 14px 28px rgba(242, 24, 36, 0.4);
+  color: #fff;
+}
+.video-play-link:focus-visible {
+  outline: 3px solid #fff;
+  outline-offset: 4px;
+}
+.testimonials-portfolio {
+  background: linear-gradient(135deg, #f8fafb 0%, #fff 55%, #fff8f1 100%);
+}
+.carousel-control-prev,
+.carousel-control-next {
+  width: 3rem;
+  height: 3rem;
+}
+.custom-control {
+  background-color: rgba(0,0,0,0.6);
+  border-radius: 50%;
+  padding: 15px;
 }
 </style>
 
 <script>
+document.addEventListener('DOMContentLoaded', function () {
+  const heroCarousel = document.getElementById('heroCarousel');
+  const heroProgress = heroCarousel && heroCarousel.querySelector('.hero-progress span');
+  if (heroCarousel && heroProgress) {
+    const interval = Number(heroCarousel.getAttribute('data-bs-interval')) || 6000;
+    heroProgress.style.animationDuration = `${interval}ms`;
 
-document.addEventListener("DOMContentLoaded", function () {
+    const restartProgress = () => {
+      heroProgress.classList.remove('is-running');
+      void heroProgress.offsetWidth;
+      heroProgress.classList.add('is-running');
+    };
 
-    const counters = document.querySelectorAll(".counter");
+    restartProgress();
+    heroCarousel.addEventListener('slide.bs.carousel', restartProgress);
+  }
 
-    counters.forEach(counter => {
-
-        const updateCounter = () => {
-
-            const target = +counter.dataset.target;
-
-            const count = +counter.innerText.replace(/,/g,'');
-
-            const increment = target / 200;
-
-            if(count < target){
-
-                counter.innerText = Math.ceil(count + increment);
-
-                setTimeout(updateCounter,10);
-
-            }else{
-
-                counter.innerText = target.toLocaleString('en-IN');
-
-            }
-
-        };
-
-        updateCounter();
-
-    });
-
+  const counters = document.querySelectorAll('.counter');
+  counters.forEach(counter => {
+    const target = +counter.getAttribute('data-target');
+    const update = () => {
+      const current = +counter.innerText.replace(/,/g, '');
+      const step = target / 120;
+      if (current < target) {
+        counter.innerText = Math.ceil(current + step).toLocaleString();
+        setTimeout(update, 16);
+      } else {
+        counter.innerText = target.toLocaleString();
+      }
+    };
+    update();
+  });
 });
-
 </script>
 
 {% endblock %}

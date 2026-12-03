@@ -15,11 +15,18 @@ class NewsForm(forms.ModelForm):
 
         fields = [
             "title",
+            "title_mr",
             "image",
             "category",
             "description",
+            "description_mr",
             "is_featured",
         ]
+
+        labels = {
+            "title_mr": "Title (Marathi)",
+            "description_mr": "Description (Marathi)",
+        }
 
         widgets = {
 
@@ -30,9 +37,17 @@ class NewsForm(forms.ModelForm):
                 }
             ),
 
+            "title_mr": forms.TextInput(
+                attrs={
+                    "class": "form-control",
+                    "placeholder": "मराठी शीर्षक",
+                }
+            ),
+
             "image": forms.ClearableFileInput(
                 attrs={
                     "class": "form-control",
+                    "accept": "image/*",
                 }
             ),
 
@@ -50,6 +65,14 @@ class NewsForm(forms.ModelForm):
                 }
             ),
 
+            "description_mr": forms.Textarea(
+                attrs={
+                    "class": "form-control",
+                    "rows": 8,
+                    "placeholder": "मराठी बातमीचा तपशील लिहा...",
+                }
+            ),
+
             "is_featured": forms.CheckboxInput(
                 attrs={
                     "class": "form-check-input",
@@ -57,7 +80,17 @@ class NewsForm(forms.ModelForm):
             ),
         }
 
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+        if self.instance.pk:
+            self.fields["image"].required = False
+
 class GalleryForm(forms.ModelForm):
+
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+        if self.instance.pk:
+            self.fields["image"].required = False
 
     class Meta:
         model = Gallery
@@ -92,12 +125,37 @@ class ServiceForm(forms.ModelForm):
 
         model = Service
 
-        fields = "__all__"
+        fields = [
+            "title",
+            "category",
+            "benefits",
+            "eligibility",
+            "description",
+            "icon",
+            "button_text",
+            "button_link",
+            "status",
+            "is_scheme",
+        ]
 
         widgets = {
 
             "title": forms.TextInput(attrs={
                 "class":"form-control"
+            }),
+
+            "category": forms.Select(attrs={
+                "class": "form-select"
+            }),
+
+            "benefits": forms.Textarea(attrs={
+                "class": "form-control",
+                "rows": 3
+            }),
+
+            "eligibility": forms.Textarea(attrs={
+                "class": "form-control",
+                "rows": 3
             }),
 
             "description": forms.Textarea(attrs={
@@ -119,6 +177,10 @@ class ServiceForm(forms.ModelForm):
 
             "status": forms.CheckboxInput(attrs={
                 "class":"form-check-input"
+            }),
+
+            "is_scheme": forms.CheckboxInput(attrs={
+                "class": "form-check-input"
             }),
 
         }

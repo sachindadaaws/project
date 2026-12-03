@@ -118,7 +118,7 @@ Welcome back, {{ request.user.username }}
 
                     <i class="fas fa-exclamation-circle"></i>
 
-                    Pending Review
+                    {{ pending_issue_count }} Pending Review
 
                 </small>
 
@@ -156,7 +156,7 @@ Welcome back, {{ request.user.username }}
 
                     <i class="fas fa-check-circle"></i>
 
-                    New Messages
+                    {{ unread_contact_count }} Unread Messages
 
                 </small>
 
@@ -180,13 +180,13 @@ Welcome back, {{ request.user.username }}
 
                 <h3>
 
-                    {{ volunteer_count }}
+                    {{ join_count }}
 
                 </h3>
 
                 <p class="mb-2">
 
-                    Volunteers
+                    Join Registrations
 
                 </p>
 
@@ -194,7 +194,7 @@ Welcome back, {{ request.user.username }}
 
                     <i class="fas fa-user-plus"></i>
 
-                    Active Members
+                    {{ join_pending_count }} Need Review
 
                 </small>
 
@@ -971,7 +971,7 @@ Welcome back, {{ request.user.username }}
 
                 <p class="mt-2 mb-0">
 
-                    {{ issue_count }} Public Issues Received
+                    {{ issue_count }} Public Issues Received · {{ pending_issue_count }} Pending
 
                 </p>
 
@@ -987,7 +987,7 @@ Welcome back, {{ request.user.username }}
 
                 <p class="mt-2 mb-0">
 
-                    {{ contact_count }} Contact Messages
+                    {{ contact_count }} Contact Messages · {{ unread_contact_count }} Unread
 
                 </p>
 
@@ -997,13 +997,13 @@ Welcome back, {{ request.user.username }}
 
                 <span class="badge bg-warning text-dark">
 
-                    Volunteers
+                    Join Registrations
 
                 </span>
 
                 <p class="mt-2 mb-0">
 
-                    {{ volunteer_count }} Volunteers Registered
+                    {{ join_count }} Join Registrations · {{ join_pending_count }} Need Review
 
                 </p>
 

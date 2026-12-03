@@ -1,7 +1,15 @@
 from django.urls import path
+from django.contrib.sitemaps.views import sitemap
+
+from .sitemaps import PublicPagesSitemap
 from . import views
 urlpatterns = [
     path('', views.home, name='home'),
+    path('analytics/event/', views.analytics_event, name='analytics_event'),
+    path('sitemap.xml', sitemap, {'sitemaps': {'public': PublicPagesSitemap}}, name='sitemap'),
+    path('robots.txt', views.robots_txt, name='robots_txt'),
+    path('media/gallery/<str:filename>', views.public_gallery_image, name='public_gallery_image'),
+    path('media/news/<str:filename>', views.public_news_image, name='public_news_image'),
     path('about/', views.about, name='about'),
     path('contact/', views.contact, name='contact'),
     # path('news/', views.news, name='news'),

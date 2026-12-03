@@ -1,0 +1,39 @@
+{% extends 'dashboard/base.html' %}
+
+{% block title %}Join Registration{% endblock %}
+{% block page_title %}Join Registration{% endblock %}
+{% block page_subtitle %}Review the submitted contact and participation details.{% endblock %}
+
+{% block content %}
+<div class="card shadow-sm border-0 rounded-4">
+    <div class="card-header bg-white"><h4 class="mb-0">{{ member.name }}</h4></div>
+    <div class="card-body">
+        <div class="table-responsive">
+            <table class="table table-bordered align-middle">
+                <tr><th style="width: 220px">Email</th><td><a href="mailto:{{ member.email }}">{{ member.email }}</a></td></tr>
+                <tr><th>Phone</th><td><a href="tel:{{ member.mobile_no }}">{{ member.mobile_no }}</a></td></tr>
+                <tr><th>Village / area</th><td>{{ member.address }}</td></tr>
+                <tr><th>Message / interests</th><td>{{ member.message|default:"Not provided"|linebreaksbr }}</td></tr>
+                <tr><th>Submitted</th><td>{{ member.created_at|date:"d M Y, H:i" }}</td></tr>
+                <tr>
+                    <th>Review status</th>
+                    <td>{% if member.is_reviewed %}<span class="badge bg-success">Reviewed</span>{% else %}<span class="badge bg-warning text-dark">Needs review</span>{% endif %}</td>
+                </tr>
+            </table>
+        </div>
+        <div class="d-flex flex-wrap gap-2">
+            <form method="post" action="{% url 'join_toggle_review' member.pk %}">
+                {% csrf_token %}
+                <button class="btn btn-primary" type="submit">
+                    {% if member.is_reviewed %}Mark as needing review{% else %}Mark as reviewed{% endif %}
+                </button>
+            </form>
+            <form method="post" action="{% url 'join_delete' member.pk %}" onsubmit="return confirm('Delete this join registration?');">
+                {% csrf_token %}
+                <button class="btn btn-outline-danger" type="submit">Delete registration</button>
+            </form>
+            <a class="btn btn-outline-secondary" href="{% url 'join_list' %}">Back to registrations</a>
+        </div>
+    </div>
+</div>
+{% endblock %}

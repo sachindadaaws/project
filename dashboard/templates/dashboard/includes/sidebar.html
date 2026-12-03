@@ -18,10 +18,6 @@
             <span>Public Issues</span>
         </div>
 
-        <span class="badge bg-danger rounded-pill">
-            {{ issues_count|default:"0" }}
-        </span>
-
     </a>
 </li>
 
@@ -43,21 +39,14 @@
 
         </div>
 
-        <span class="badge bg-success rounded-pill">
-
-            {{ contact_count|default:"0" }}
-
-        </span>
-
     </a>
 
 </li>
 
-
 <li>
 
-    <a href="{% url 'volunteer_list' %}"
-       class="sidebar-link {% if request.resolver_match.url_name == 'volunteer_list' %}active{% endif %}">
+    <a href="{% url 'join_list' %}"
+       class="sidebar-link {% if request.resolver_match.url_name == 'join_list' or request.resolver_match.url_name == 'join_detail' %}active{% endif %}">
 
         <div class="menu-left">
 
@@ -67,43 +56,9 @@
 
             </div>
 
-            <span>Volunteers</span>
+            <span>Join Registrations</span>
 
         </div>
-
-        <span class="badge bg-info rounded-pill">
-
-            {{ volunteer_count|default:"0" }}
-
-        </span>
-
-    </a>
-
-</li>
-
-
-<li>
-
-    <a href="{% url 'team_list' %}"
-       class="sidebar-link {% if request.resolver_match.url_name == 'team_list' %}active{% endif %}">
-
-        <div class="menu-left">
-
-            <div class="menu-icon bg-secondary-subtle">
-
-                <i class="fas fa-user-tie text-secondary"></i>
-
-            </div>
-
-            <span>Team Members</span>
-
-        </div>
-
-        <span class="badge bg-dark rounded-pill">
-
-            {{ team_count|default:"0" }}
-
-        </span>
 
     </a>
 

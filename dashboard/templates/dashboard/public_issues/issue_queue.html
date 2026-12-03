@@ -1,0 +1,139 @@
+{% extends 'dashboard/base.html' %}
+
+{% block title %}Public issues{% endblock %}
+{% block page_title %}Public issues{% endblock %}
+{% block page_subtitle %}Search, filter, and follow up on reports from citizens.{% endblock %}
+
+{% block content %}
+<div class="row g-3 mb-4">
+    <div class="col-6 col-xl-3">
+        <a class="metric-card" href="{% url 'issue_list' %}">
+            <span class="metric-icon"><i class="fa-solid fa-list"></i></span>
+            <span><span class="metric-value">{{ issue_count }}</span><span class="metric-label d-block">All issues</span></span>
+        </a>
+    </div>
+    <div class="col-6 col-xl-3">
+        <a class="metric-card" href="{% url 'issue_list' %}?status=Pending">
+            <span class="metric-icon"><i class="fa-solid fa-clock"></i></span>
+            <span><span class="metric-value">{{ pending_count }}</span><span class="metric-label d-block">Pending</span></span>
+        </a>
+    </div>
+    <div class="col-6 col-xl-3">
+        <a class="metric-card" href="{% url 'issue_list' %}?status=In%20Progress">
+            <span class="metric-icon"><i class="fa-solid fa-spinner"></i></span>
+            <span><span class="metric-value">{{ progress_count }}</span><span class="metric-label d-block">In progress</span></span>
+        </a>
+    </div>
+    <div class="col-6 col-xl-3">
+        <a class="metric-card" href="{% url 'issue_list' %}?status=Completed">
+            <span class="metric-icon"><i class="fa-solid fa-circle-check"></i></span>
+            <span><span class="metric-value">{{ completed_count }}</span><span class="metric-label d-block">Completed</span></span>
+        </a>
+    </div>
+</div>
+
+<section class="admin-card issue-filter-panel mb-4">
+    <div class="issue-filter-heading">
+        <div>
+            <h2><i class="fa-solid fa-filter me-2" aria-hidden="true"></i>Find an issue</h2>
+            <p>Search by citizen or location, then narrow by status or date.</p>
+        </div>
+        <span class="issue-filter-total"><strong>{{ filtered_count }}</strong> / {{ issue_count }}</span>
+    </div>
+    <form method="get" class="issue-filter-form">
+        <div class="issue-filter-search">
+            <label class="form-label" for="issueSearch">Search</label>
+            <div class="issue-search-input">
+                <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
+                <input id="issueSearch" class="form-control" type="search" name="search" value="{{ request.GET.search }}" placeholder="Name, phone, village, or subject">
+            </div>
+        </div>
+        <div>
+            <label class="form-label" for="issueStatus">Status</label>
+            <select id="issueStatus" class="form-select" name="status">
+                <option value="">All statuses</option>
+                <option value="Pending" {% if request.GET.status == "Pending" %}selected{% endif %}>Pending</option>
+                <option value="In Progress" {% if request.GET.status == "In Progress" %}selected{% endif %}>In progress</option>
+                <option value="Completed" {% if request.GET.status == "Completed" %}selected{% endif %}>Completed</option>
+                <option value="Rejected" {% if request.GET.status == "Rejected" %}selected{% endif %}>Rejected</option>
+            </select>
+        </div>
+        <div>
+            <label class="form-label" for="issueDate">Submitted on</label>
+            <input id="issueDate" class="form-control" type="date" name="date" value="{{ request.GET.date }}">
+        </div>
+        <div class="issue-filter-actions">
+            <button class="btn btn-warning" type="submit"><i class="fa-solid fa-magnifying-glass me-1" aria-hidden="true"></i>Apply</button>
+            <a class="btn btn-outline-secondary" href="{% url 'issue_list' %}">
+                <i class="fa-solid fa-rotate me-1" aria-hidden="true"></i>Reset
+            </a>
+        </div>
+    </form>
+    <p class="issue-filter-result" aria-live="polite">
+        Showing <strong>{{ filtered_count }}</strong> of {{ issue_count }} reports{% if request.GET.search or request.GET.status or request.GET.date %} with current filters{% endif %}.
+    </p>
+</section>
+
+<style>
+    .issue-filter-panel { padding: 18px 20px 12px; }
+    .issue-filter-heading { display: flex; align-items: flex-start; justify-content: space-between; gap: 14px; margin-bottom: 15px; }
+    .issue-filter-heading h2 { margin: 0; color: #1d2b37; font-size: .98rem; font-weight: 700; }
+    .issue-filter-heading h2 i { color: #ed6b24; }
+    .issue-filter-heading p { margin: 4px 0 0; color: #687985; font-size: .78rem; }
+    .issue-filter-total { flex: 0 0 auto; padding: 5px 9px; border: 1px solid #e7edf1; border-radius: 999px; background: #f9fafb; color: #687985; font-size: .72rem; }
+    .issue-filter-total strong { color: #1d2b37; }
+    .issue-filter-form { display: grid; grid-template-columns: minmax(220px, 1.5fr) minmax(145px, .8fr) minmax(155px, .9fr) auto; align-items: end; gap: 12px; }
+    .issue-filter-form .form-label { margin-bottom: 6px; color: #43535e; font-size: .74rem; font-weight: 700; }
+    .issue-filter-form .form-control, .issue-filter-form .form-select { height: 40px; min-height: 40px; border-radius: 8px; font-size: .82rem; }
+    .issue-search-input { position: relative; }
+    .issue-search-input > i { position: absolute; top: 50%; left: 12px; z-index: 1; color: #8997a0; transform: translateY(-50%); }
+    .issue-search-input .form-control { padding-left: 35px; }
+    .issue-filter-actions { display: flex; gap: 7px; }
+    .issue-filter-actions .btn { min-height: 40px; padding: 8px 11px; font-size: .78rem; white-space: nowrap; }
+    .issue-filter-result { margin: 13px 0 0; padding-top: 10px; border-top: 1px solid #edf1f3; color: #687985; font-size: .76rem; }
+    .issue-filter-result strong { color: #1d2b37; }
+    @media (max-width: 1199.98px) { .issue-filter-form { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    @media (max-width: 575.98px) {
+        .issue-filter-panel { padding: 15px; }
+        .issue-filter-heading p { max-width: 250px; }
+        .issue-filter-form { grid-template-columns: minmax(0, 1fr); gap: 10px; }
+        .issue-filter-actions .btn { flex: 1; justify-content: center; }
+    }
+</style>
+
+<section class="admin-card overflow-hidden">
+    <div class="table-responsive">
+        <table class="table table-hover align-middle">
+            <thead>
+                <tr>
+                    <th>Citizen</th>
+                    <th>Issue</th>
+                    <th>Area</th>
+                    <th>Priority</th>
+                    <th>Status</th>
+                    <th>Submitted</th>
+                    <th><span class="visually-hidden">Actions</span></th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for issue in issues %}
+                    <tr>
+                        <td><strong>{{ issue.name }}</strong><br><a class="small text-secondary" href="tel:{{ issue.mobile }}">{{ issue.mobile }}</a></td>
+                        <td>{{ issue.subject }}</td>
+                        <td>{{ issue.village }}{% if issue.taluka %}<br><span class="small text-secondary">{{ issue.taluka }}</span>{% endif %}</td>
+                        <td>{{ issue.priority }}</td>
+                        <td><span class="badge {% if issue.status == 'Pending' %}text-bg-warning{% elif issue.status == 'In Progress' %}text-bg-primary{% elif issue.status == 'Completed' %}text-bg-success{% else %}text-bg-secondary{% endif %}">{{ issue.status }}</span></td>
+                        <td class="text-nowrap">{{ issue.created_at|date:"d M Y" }}</td>
+                        <td class="text-nowrap">
+                            <a class="btn btn-sm btn-outline-secondary" href="{% url 'issue_detail' issue.pk %}">View</a>
+                            <a class="btn btn-sm btn-outline-warning" href="{% url 'issue_edit' issue.pk %}">Edit</a>
+                        </td>
+                    </tr>
+                {% empty %}
+                    <tr><td class="text-center text-secondary py-5" colspan="7">No issues match these filters.</td></tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</section>
+{% endblock %}

@@ -1,801 +1,165 @@
 {% extends "app/base_mr.html" %}
 {% load static %}
 
-{% block title %}ताज्या बातम्या आणि अपडेट्स{% endblock %}
+{% block title %}अक्कलकोटच्या बातम्या व अपडेट्स | सचिन कल्याणशेट्टी{% endblock %}
+{% block meta_description %}अक्कलकोट मतदारसंघातील बातम्या, घोषणा आणि विकासकामांचे अपडेट्स सचिन कल्याणशेट्टी यांच्या अधिकृत संकेतस्थळावर वाचा.{% endblock %}
 
 {% block content %}
-
 <style>
-:root{
-  --lotus:#f37021;
-  --dark:#1f2a33;
-  --light:#f8f9fa;
-}
-
-/* ================= HERO ================= */
-.news-hero{
-  background:
-  linear-gradient(rgba(31,42,51,.82),rgba(31,42,51,.82)),
-  url("{% static 'images/s8.jpg' %}") center/cover;
-  color:white;
-  padding:90px 0;
-  text-align:center;
-}
-
-.news-hero h1{
-  font-weight:800;
-}
-
-.news-hero p{
-  max-width:750px;
-  margin:auto;
-  opacity:.9;
-}
-
-/* ================= TOP BAR ================= */
-.news-toolbar{
-  background:white;
-  padding:25px;
-  border-radius:16px;
-  box-shadow:0 8px 25px rgba(0,0,0,0.06);
-  margin-top:-50px;
-  position:relative;
-  z-index:10;
-}
-
-.search-box,
-.filter-box{
-  border-radius:10px;
-  padding:12px 15px;
-  border:1px solid #ddd;
-}
-
-.search-box:focus,
-.filter-box:focus{
-  border-color:var(--lotus);
-  box-shadow:0 0 0 .2rem rgba(243,112,33,.15);
-}
-
-/* ================= FEATURED NEWS ================= */
-.featured-news{
-  background:white;
-  border-radius:18px;
-  overflow:hidden;
-  box-shadow:0 10px 30px rgba(0,0,0,0.08);
-  transition:.3s;
-}
-
-.featured-news:hover{
-  transform:translateY(-4px);
-}
-
-.featured-img{
-  height:100%;
-  object-fit:cover;
-  width:100%;
-}
-
-.featured-content{
-  padding:35px;
-}
-
-.featured-badge{
-  background:var(--lotus);
-  color:white;
-  padding:6px 14px;
-  border-radius:30px;
-  font-size:12px;
-  font-weight:600;
-  display:inline-block;
-  margin-bottom:15px;
-}
-
-.read-btn{
-  background:linear-gradient(135deg,#ff9933,#f37021);
-  color:white;
-  border:none;
-  border-radius:8px;
-  padding:10px 20px;
-  text-decoration:none;
-  font-weight:600;
-  transition:.3s;
-  display:inline-block;
-}
-
-.read-btn:hover{
-  color:white;
-  transform:translateY(-2px);
-  box-shadow:0 10px 20px rgba(0,0,0,0.15);
-}
-
-/* ================= CATEGORY BUTTONS ================= */
-.category-btn{
-  border:1px solid #ddd;
-  background:white;
-  padding:10px 18px;
-  border-radius:30px;
-  font-weight:600;
-  transition:.3s;
-}
-
-.category-btn:hover,
-.category-btn.active{
-  background:var(--lotus);
-  color:white;
-  border-color:var(--lotus);
-}
-
-/* ================= NEWS CARD ================= */
-.news-card{
-  background:white;
-  border-radius:16px;
-  overflow:hidden;
-  height:100%;
-  transition:.35s;
-  box-shadow:0 8px 20px rgba(0,0,0,0.06);
-  position:relative;
-}
-
-.news-card:hover{
-  transform:translateY(-7px);
-  box-shadow:0 18px 35px rgba(0,0,0,0.12);
-}
-
-.news-image-wrapper{
-  position:relative;
-  overflow:hidden;
-}
-
-.news-img{
-  height:220px;
-  width:100%;
-  object-fit:cover;
-  transition:.4s;
-}
-
-.news-card:hover .news-img{
-  transform:scale(1.07);
-}
-
-.category-badge{
-  position:absolute;
-  top:15px;
-  left:15px;
-  background:var(--lotus);
-  color:white;
-  padding:6px 14px;
-  border-radius:25px;
-  font-size:12px;
-  font-weight:600;
-}
-
-.news-content{
-  padding:22px;
-}
-
-.news-title{
-  font-weight:700;
-  color:var(--dark);
-  margin:10px 0;
-}
-
-.news-meta{
-  font-size:14px;
-  color:#777;
-}
-
-.read-more{
-  text-decoration:none;
-  color:var(--lotus);
-  font-weight:700;
-}
-
-.read-more:hover{
-  color:#d95d0e;
-}
-
-/* ================= SIDEBAR ================= */
-.sidebar-card{
-  background:white;
-  border-radius:16px;
-  padding:25px;
-  box-shadow:0 8px 25px rgba(0,0,0,0.06);
-}
-
-.sidebar-title{
-  font-weight:700;
-  margin-bottom:20px;
-  color:var(--dark);
-}
-
-.trending-item{
-  display:flex;
-  gap:15px;
-  margin-bottom:18px;
-}
-
-.trending-item img{
-  width:85px;
-  height:70px;
-  object-fit:cover;
-  border-radius:10px;
-}
-
-.trending-item h6{
-  font-size:15px;
-  margin-bottom:5px;
-}
-
-/* ================= NEWSLETTER ================= */
-.newsletter-box{
-  background:linear-gradient(135deg,#ff9933,#f37021);
-  color:white;
-  border-radius:18px;
-  padding:40px;
-  text-align:center;
-}
-
-.newsletter-box input{
-  border:none;
-  border-radius:10px;
-  padding:12px;
-}
-
-.newsletter-box button{
-  border:none;
-  background:#1f2a33;
-  color:white;
-  border-radius:10px;
-  padding:12px 20px;
-  font-weight:600;
-}
-
-/* ================= PAGINATION ================= */
-.pagination .page-link{
-  color:var(--lotus);
-  border:none;
-  margin:0 4px;
-  border-radius:8px;
-}
-
-.pagination .active .page-link{
-  background:var(--lotus);
-  color:white;
-}
-
-/* ================= RESPONSIVE ================= */
-@media(max-width:768px){
-
-  .featured-content{
-    padding:25px;
-  }
-
-  .news-toolbar{
-    margin-top:20px;
-  }
-
-  .news-img{
-    height:200px;
-  }
-
-}
+    .news-hero {
+        padding: 84px 0 96px;
+        color: #fff;
+        background: linear-gradient(120deg, rgba(20, 35, 46, .92), rgba(20, 35, 46, .58)), url("{% static 'images/s8.jpg' %}") center/cover;
+    }
+    .news-hero h1 { font-size: clamp(2.2rem, 5vw, 3.8rem); font-weight: 800; }
+    .news-hero p { max-width: 660px; color: rgba(255,255,255,.82); }
+    .news-toolbar { position: relative; margin-top: -36px; padding: 20px; border: 1px solid #e8edf0; border-radius: 16px; background: #fff; box-shadow: 0 12px 32px rgba(24,39,51,.1); }
+    .news-toolbar .form-control, .news-toolbar .form-select { min-height: 46px; border-color: #dce4e9; border-radius: 9px; }
+    .news-toolbar .form-control:focus, .news-toolbar .form-select:focus { border-color: #ed6b24; box-shadow: 0 0 0 .2rem rgba(237,107,36,.12); }
+    .news-featured, .news-card { overflow: hidden; border: 1px solid #e8edf0; border-radius: 16px; background: #fff; box-shadow: 0 8px 26px rgba(24,39,51,.06); }
+    .news-featured img { width: 100%; height: 100%; min-height: 300px; object-fit: cover; }
+    .news-featured-content { padding: clamp(24px, 4vw, 42px); }
+    .news-image { width: 100%; height: 220px; object-fit: cover; }
+    .news-card { height: 100%; transition: transform .18s ease, box-shadow .18s ease; }
+    .news-card:hover { transform: translateY(-3px); box-shadow: 0 14px 32px rgba(24,39,51,.11); }
+    .news-card-content { padding: 21px; }
+    .news-category { color: #b94d16; font-size: .75rem; font-weight: 700; letter-spacing: .04em; }
+    .news-date { color: #6b7b86; font-size: .82rem; }
+    .news-description { color: #586873; line-height: 1.75; }
+    .news-details summary { width: fit-content; color: #c65319; cursor: pointer; font-size: .9rem; font-weight: 700; }
+    .news-details p { margin: 10px 0 0; color: #586873; line-height: 1.75; white-space: pre-line; }
+    .news-empty { padding: 50px 24px; border: 1px dashed #cbd6dd; border-radius: 16px; background: #fff; text-align: center; }
+    .news-empty-icon { display: grid; width: 54px; height: 54px; margin: 0 auto 15px; place-items: center; border-radius: 16px; background: #fff1e8; color: #ed6b24; font-size: 22px; }
+    @media (max-width: 767.98px) {
+        .news-hero { padding: 64px 0 72px; }
+        .news-toolbar { margin-top: 18px; }
+        .news-featured img { min-height: 220px; max-height: 300px; }
+    }
 </style>
 
-<!-- ================= HERO ================= -->
-<section class="news-hero">
-  <div class="container">
-    <h1 class="display-5">ताज्या बातम्या आणि अपडेट्स</h1>
-    <p class="lead mt-3">
-      विकास प्रकल्प, शासकीय उपक्रम, जनकल्याणकारी योजना आणि मतदारसंघातील महत्त्वाच्या घडामोडींची माहिती जाणून घ्या.
-    </p>
-  </div>
-</section>
-
-<!-- ================= SEARCH TOOLBAR ================= -->
-<section class="container">
-  <div class="news-toolbar">
-
-    <div class="row g-3 align-items-center">
-
-      <div class="col-md-7">
-        <input type="text"
-               id="newsSearch"
-               class="form-control search-box"
-               placeholder="बातम्या, घोषणा, योजना किंवा कार्यक्रम शोधा...">
-      </div>
-
-      <div class="col-md-3">
-        <select id="newsFilter" class="form-select filter-box">
-          <option value="all">सर्व श्रेणी</option>
-          <option value="education">शिक्षण</option>
-          <option value="healthcare">आरोग्य</option>
-          <option value="infrastructure">पायाभूत सुविधा</option>
-          <option value="agriculture">कृषी</option>
-          <option value="social">सामाजिक कल्याण</option>
-          <option value="sports">क्रीडा</option>
-          <option value="environment">पर्यावरण</option>
-          <option value="economy">अर्थव्यवस्था</option>
-        </select>
-      </div>
-
-      <div class="col-md-2">
-        <button class="btn read-btn w-100">
-          <i class="bi bi-search"></i> Search
-        </button>
-      </div>
-
+<header class="news-hero">
+    <div class="container">
+        <span class="badge rounded-pill text-bg-warning mb-3">अक्कलकोट • अपडेट्स</span>
+        <h1>बातम्या आणि अपडेट्स</h1>
+        <p class="mb-0">मतदारसंघातील घोषणा, उपक्रम आणि ताज्या घडामोडींची माहिती.</p>
     </div>
+</header>
 
-  </div>
-</section>
+<main class="container pb-5">
+    <form class="news-toolbar row g-3 align-items-center" method="get" role="search">
+        <div class="col-lg-5">
+            <label class="visually-hidden" for="newsSearch">बातम्या शोधा</label>
+            <input id="newsSearch" class="form-control" type="search" name="search" value="{{ search_query }}" placeholder="बातम्या आणि घोषणांमध्ये शोधा">
+        </div>
+        <div class="col-sm-6 col-lg-3">
+            <label class="visually-hidden" for="newsCategory">श्रेणीनुसार फिल्टर</label>
+            <select id="newsCategory" class="form-select" name="category">
+                <option value="">सर्व श्रेणी</option>
+                {% for value, label in categories %}
+                    <option value="{{ value }}" {% if selected_category == value %}selected{% endif %}>{{ label }}</option>
+                {% endfor %}
+            </select>
+        </div>
+        <div class="col-sm-6 col-lg-2">
+            <label class="visually-hidden" for="newsMonth">महिन्यानुसार फिल्टर</label>
+            <select id="newsMonth" class="form-select" name="month">
+                <option value="">सर्व महिने</option>
+                {% for archive in archive_months %}
+                    <option value="{{ archive.value }}" {% if selected_month == archive.value %}selected{% endif %}>{{ archive.label }}</option>
+                {% endfor %}
+            </select>
+        </div>
+        <div class="col-lg-2 d-grid">
+            <button class="btn btn-warning" type="submit"><i class="bi bi-search me-1"></i> शोधा</button>
+        </div>
+        <div class="col-12 d-flex justify-content-between align-items-center small text-muted">
+            <span>{{ result_count }} अपडेट्स आढळले</span>
+            {% if search_query or selected_category or selected_month %}<a class="text-decoration-none" href="{% url 'news_mr' %}">फिल्टर काढा</a>{% endif %}
+        </div>
+    </form>
 
-<!-- ================= FEATURED NEWS ================= -->
-<section class="container py-5">
+    {% if featured_news and page_obj.number == 1 %}
+        <section class="news-featured row g-0 mt-5" aria-labelledby="featuredNewsTitle">
+            <div class="col-lg-6">
+                <img src="{{ featured_news.image.url }}" alt="{{ featured_news.display_title }}" fetchpriority="high">
+            </div>
+            <div class="col-lg-6 d-flex align-items-center">
+                <div class="news-featured-content">
+                    <span class="badge rounded-pill text-bg-warning mb-3">विशेष अपडेट</span>
+                    <div class="news-category mb-2">{{ featured_news.display_category }}</div>
+                    <h2 id="featuredNewsTitle" class="h3 fw-bold">{{ featured_news.display_title }}</h2>
+                    <p class="news-description mb-3">{{ featured_news.display_description|truncatewords:45 }}</p>
+                    <div class="news-date mb-3"><i class="bi bi-calendar-event me-1"></i>{{ featured_news.created_at|date:"j M Y" }}</div>
+                    <details class="news-details">
+                        <summary>संपूर्ण अपडेट वाचा</summary>
+                        <p>{{ featured_news.display_description }}</p>
+                    </details>
+                </div>
+            </div>
+        </section>
+    {% endif %}
 
-  <div class="featured-news">
-
-    <div class="row g-0 align-items-center">
-
-      <div class="col-lg-6">
-        <img src="{% static 'images/news1.jpg' %}" class="featured-img">
-      </div>
-
-      <div class="col-lg-6">
-
-        <div class="featured-content">
-
-          <span class="featured-badge">
-            विशेष अपडेट
-          </span>
-
-          <h2 class="fw-bold mb-3">
-            मतदारसंघातील प्रमुख विकास प्रकल्पांना मंजुरी
-          </h2>
-
-          <p class="text-muted mb-4">
-            Multiple infrastructure, education, and healthcare projects have been approved
-            to improve facilities and services across rural and urban areas.
-          </p>
-
-          <div class="d-flex gap-4 mb-4 flex-wrap">
-
+    <section class="pt-5" aria-labelledby="allNewsHeading">
+        <div class="d-flex flex-wrap justify-content-between align-items-end gap-2 mb-4">
             <div>
-              <small class="text-muted">प्रकाशित</small>
-              <h6 class="mb-0">April 12, 2026</h6>
+                <span class="news-category">मतदारसंघातील बातम्या</span>
+                <h2 id="allNewsHeading" class="h3 fw-bold mb-0">नवीन अपडेट्स</h2>
             </div>
-
-            <div>
-              <small class="text-muted">श्रेणी</small>
-              <h6 class="mb-0">पायाभूत सुविधा</h6>
-            </div>
-
-          </div>
-
-          <a href="#" class="read-btn">
-            संपूर्ण बातमी वाचा
-          </a>
-
+            {% if page_obj.paginator.count %}<span class="small text-muted">{{ page_obj.start_index }}–{{ page_obj.end_index }} / {{ page_obj.paginator.count }}</span>{% endif %}
         </div>
 
-      </div>
-
-    </div>
-
-  </div>
-
-</section>
-
-<!-- ================= CATEGORY FILTER BUTTONS ================= -->
-<section class="container mb-4">
-
-  <div class="d-flex flex-wrap gap-2 justify-content-center">
-
-    <button class="category-btn active" data-filter="all">सर्व</button>
-    <button class="category-btn" data-filter="education">शिक्षण</button>
-    <button class="category-btn" data-filter="healthcare">आरोग्य</button>
-    <button class="category-btn" data-filter="infrastructure">पायाभूत सुविधा</button>
-    <button class="category-btn" data-filter="agriculture">कृषी</button>
-    <button class="category-btn" data-filter="social">सामाजिक कल्याण</button>
-    <button class="category-btn" data-filter="sports">क्रीडा</button>
-    <button class="category-btn" data-filter="environment">पर्यावरण</button>
-    <button class="category-btn" data-filter="economy">अर्थव्यवस्था</button>
-
-  </div>
-
-</section>
-
-<!-- ================= MAIN NEWS SECTION ================= -->
-<section class="container pb-5">
-
-  <div class="row g-4">
-
-    <!-- ================= NEWS GRID ================= -->
-    <div class="col-lg-8">
-
-      <div class="row g-4" id="newsContainer">
-
-        <!-- CARD -->
-        <div class="col-md-6 news-item" data-category="education">
-          <div class="news-card">
-
-            <div class="news-image-wrapper">
-              <img src="{% static 'images/news1.jpg' %}" class="news-img">
-              <span class="category-badge">शिक्षण</span>
+        {% if news_items %}
+            <div class="row g-4">
+                {% for item in news_items %}
+                    <article class="col-md-6 col-xl-4">
+                        <div class="news-card">
+                            <img class="news-image" src="{{ item.image.url }}" alt="{{ item.display_title }}" loading="lazy">
+                            <div class="news-card-content">
+                                <div class="d-flex justify-content-between align-items-center gap-2 mb-2">
+                                    <span class="news-category">{{ item.display_category }}</span>
+                                    <time class="news-date" datetime="{{ item.created_at|date:'Y-m-d' }}">{{ item.created_at|date:"j M Y" }}</time>
+                                </div>
+                                <h3 class="h5 fw-bold">{{ item.display_title }}</h3>
+                                <p class="news-description mb-3">{{ item.display_description|truncatewords:30 }}</p>
+                                <details class="news-details">
+                                    <summary>संपूर्ण अपडेट वाचा</summary>
+                                    <p>{{ item.display_description }}</p>
+                                </details>
+                            </div>
+                        </div>
+                    </article>
+                {% endfor %}
             </div>
 
-            <div class="news-content">
-
-              <div class="news-meta">
-                <i class="bi bi-calendar-event"></i> April 12, 2026
-              </div>
-
-              <h5 class="news-title">
-                विद्यार्थ्यांसाठी शैक्षणिक अनुदानाची घोषणा
-              </h5>
-
-              <p class="text-muted">
-                आर्थिकदृष्ट्या दुर्बल विद्यार्थ्यांना मदत करण्यासाठी आर्थिक सहाय्याचा उपक्रम सुरू करण्यात आला.
-              </p>
-
-              <a href="#" class="read-more">
-                अधिक वाचा <i class="bi bi-arrow-right"></i>
-              </a>
-
+            {% if page_obj.has_other_pages %}
+                <nav class="mt-5" aria-label="बातम्यांची पाने">
+                    <ul class="pagination justify-content-center">
+                        {% if page_obj.has_previous %}
+                            <li class="page-item"><a class="page-link" href="?page={{ page_obj.previous_page_number }}&amp;search={{ search_query|urlencode }}&amp;category={{ selected_category|urlencode }}&amp;month={{ selected_month|urlencode }}">मागील</a></li>
+                        {% endif %}
+                        <li class="page-item disabled"><span class="page-link">पान {{ page_obj.number }} / {{ page_obj.paginator.num_pages }}</span></li>
+                        {% if page_obj.has_next %}
+                            <li class="page-item"><a class="page-link" href="?page={{ page_obj.next_page_number }}&amp;search={{ search_query|urlencode }}&amp;category={{ selected_category|urlencode }}&amp;month={{ selected_month|urlencode }}">पुढील</a></li>
+                        {% endif %}
+                    </ul>
+                </nav>
+            {% endif %}
+        {% elif featured_news and page_obj.number == 1 %}
+            <p class="text-center text-muted small mt-3">वरील विशेष अपडेट या फिल्टरशी जुळणारी एकमेव बातमी आहे.</p>
+        {% elif total_news_count %}
+            <div class="news-empty">
+                <div class="news-empty-icon"><i class="bi bi-search"></i></div>
+                <h3 class="h5 fw-bold">जुळणाऱ्या बातम्या सापडल्या नाहीत</h3>
+                <p class="text-muted mb-3">दुसरा शोध किंवा श्रेणी निवडून पाहा.</p>
+                <a class="btn btn-outline-secondary" href="{% url 'news_mr' %}">फिल्टर काढा</a>
             </div>
-
-          </div>
-        </div>
-
-        <!-- CARD -->
-        <div class="col-md-6 news-item" data-category="healthcare">
-          <div class="news-card">
-
-            <div class="news-image-wrapper">
-              <img src="{% static 'images/news2.jpg' %}" class="news-img">
-              <span class="category-badge">आरोग्य</span>
+        {% else %}
+            <div class="news-empty">
+                <div class="news-empty-icon"><i class="bi bi-newspaper"></i></div>
+                <h3 class="h5 fw-bold">अद्याप कोणतेही अपडेट प्रकाशित झालेले नाही</h3>
+                <p class="text-muted mb-0">नवीन मतदारसंघातील बातम्या प्रकाशित झाल्यावर येथे दिसतील.</p>
             </div>
-
-            <div class="news-content">
-
-              <div class="news-meta">
-                <i class="bi bi-calendar-event"></i> April 10, 2026
-              </div>
-
-              <h5 class="news-title">
-                ग्रामीण भागात मोफत आरोग्य शिबिराचे आयोजन
-              </h5>
-
-              <p class="text-muted">
-                शेकडो नागरिकांची मोफत वैद्यकीय तपासणी करण्यात आली आणि औषधांचे वाटप करण्यात आले.
-              </p>
-
-              <a href="#" class="read-more">
-                अधिक वाचा <i class="bi bi-arrow-right"></i>
-              </a>
-
-            </div>
-
-          </div>
-        </div>
-
-        <!-- CARD -->
-        <div class="col-md-6 news-item" data-category="infrastructure">
-          <div class="news-card">
-
-            <div class="news-image-wrapper">
-              <img src="{% static 'images/news3.jpg' %}" class="news-img">
-              <span class="category-badge">पायाभूत सुविधा</span>
-            </div>
-
-            <div class="news-content">
-
-              <div class="news-meta">
-                <i class="bi bi-calendar-event"></i> April 8, 2026
-              </div>
-
-              <h5 class="news-title">
-                रस्ता विकास प्रकल्पांचे उद्घाटन
-              </h5>
-
-              <p class="text-muted">
-                वाहतूक व्यवस्था सुधारण्यासाठी नवीन रस्ते आणि ड्रेनेज प्रकल्पांना मंजुरी देण्यात आली.
-              </p>
-
-              <a href="#" class="read-more">
-                अधिक वाचा <i class="bi bi-arrow-right"></i>
-              </a>
-
-            </div>
-
-          </div>
-        </div>
-
-        <!-- CARD -->
-        <div class="col-md-6 news-item" data-category="agriculture">
-          <div class="news-card">
-
-            <div class="news-image-wrapper">
-              <img src="{% static 'images/news4.jpg' %}" class="news-img">
-              <span class="category-badge">कृषी</span>
-            </div>
-
-            <div class="news-content">
-
-              <div class="news-meta">
-                <i class="bi bi-calendar-event"></i> April 5, 2026
-              </div>
-
-              <h5 class="news-title">
-                शेतकरी प्रशिक्षण कार्यक्रमास सुरुवात
-              </h5>
-
-              <p class="text-muted">
-                आधुनिक सिंचन पद्धती आणि पीक तंत्रज्ञानाबाबत जनजागृती व प्रशिक्षण सत्रांना सुरुवात करण्यात आली.
-              </p>
-
-              <a href="#" class="read-more">
-                अधिक वाचा <i class="bi bi-arrow-right"></i>
-              </a>
-
-            </div>
-
-          </div>
-        </div>
-
-        <!-- CARD -->
-        <div class="col-md-6 news-item" data-category="social">
-          <div class="news-card">
-
-            <div class="news-image-wrapper">
-              <img src="{% static 'images/news5.jpg' %}" class="news-img">
-              <span class="category-badge">सामाजिक कल्याण</span>
-            </div>
-
-            <div class="news-content">
-
-              <div class="news-meta">
-                <i class="bi bi-calendar-event"></i> April 3, 2026
-              </div>
-
-              <h5 class="news-title">
-                महिला सक्षमीकरण कार्यशाळांचे आयोजन
-              </h5>
-
-              <p class="text-muted">
-                कौशल्य विकास आणि स्वयंरोजगार प्रशिक्षण कार्यक्रम सुरू करण्यात आले.
-              </p>
-
-              <a href="#" class="read-more">
-                अधिक वाचा <i class="bi bi-arrow-right"></i>
-              </a>
-
-            </div>
-
-          </div>
-        </div>
-
-        <!-- CARD -->
-        <div class="col-md-6 news-item" data-category="environment">
-          <div class="news-card">
-
-            <div class="news-image-wrapper">
-              <img src="{% static 'images/news8.jpg' %}" class="news-img">
-              <span class="category-badge">पर्यावरण</span>
-            </div>
-
-            <div class="news-content">
-
-              <div class="news-meta">
-                <i class="bi bi-calendar-event"></i> March 25, 2026
-              </div>
-
-              <h5 class="news-title">
-                भव्य वृक्षारोपण मोहीम पूर्ण
-              </h5>
-
-              <p class="text-muted">
-                हरित क्षेत्र वाढवण्यासाठी आणि पर्यावरण संवर्धनासाठी हजारो वृक्षांची लागवड करण्यात आली.
-              </p>
-
-              <a href="#" class="read-more">
-                अधिक वाचा <i class="bi bi-arrow-right"></i>
-              </a>
-
-            </div>
-
-          </div>
-        </div>
-
-      </div>
-
-      <!-- PAGINATION -->
-      <nav class="mt-5">
-        <ul class="pagination justify-content-center">
-
-          <li class="page-item active">
-            <a class="page-link" href="#">1</a>
-          </li>
-
-          <li class="page-item">
-            <a class="page-link" href="#">2</a>
-          </li>
-
-          <li class="page-item">
-            <a class="page-link" href="#">3</a>
-          </li>
-
-        </ul>
-      </nav>
-
-    </div>
-
-    <!-- ================= SIDEBAR ================= -->
-    <div class="col-lg-4">
-
-      <!-- TRENDING -->
-      <div class="sidebar-card mb-4">
-
-        <h5 class="sidebar-title">
-          चर्चेतील अपडेट्स
-        </h5>
-
-        <div class="trending-item">
-          <img src="{% static 'images/news2.jpg' %}">
-          <div>
-            <h6>आरोग्य सेवा विस्तारण्यात आल्या</h6>
-            <small class="text-muted">April 10, 2026</small>
-          </div>
-        </div>
-
-        <div class="trending-item">
-          <img src="{% static 'images/news3.jpg' %}">
-          <div>
-            <h6>रस्ता प्रकल्पांना मंजुरी</h6>
-            <small class="text-muted">April 8, 2026</small>
-          </div>
-        </div>
-
-        <div class="trending-item">
-          <img src="{% static 'images/news5.jpg' %}">
-          <div>
-            <h6>महिला कौशल्य प्रशिक्षण मोहीम</h6>
-            <small class="text-muted">April 3, 2026</small>
-          </div>
-        </div>
-
-      </div>
-
-      <!-- QUICK LINKS -->
-      <div class="sidebar-card mb-4">
-
-        <h5 class="sidebar-title">
-          महत्त्वाच्या लिंक्स
-        </h5>
-
-        <ul class="list-unstyled">
-
-          <li class="mb-3">
-            <a href="#" class="text-decoration-none text-dark">
-              <i class="bi bi-arrow-right-circle text-warning"></i>
-              शासकीय योजना
-            </a>
-          </li>
-
-          <li class="mb-3">
-            <a href="#" class="text-decoration-none text-dark">
-              <i class="bi bi-arrow-right-circle text-warning"></i>
-              जनता तक्रार निवारण पोर्टल
-            </a>
-          </li>
-
-          <li class="mb-3">
-            <a href="#" class="text-decoration-none text-dark">
-              <i class="bi bi-arrow-right-circle text-warning"></i>
-              विकास प्रकल्प
-            </a>
-          </li>
-
-          <li>
-            <a href="#" class="text-decoration-none text-dark">
-              <i class="bi bi-arrow-right-circle text-warning"></i>
-              आगामी कार्यक्रम
-            </a>
-          </li>
-
-        </ul>
-
-      </div>
-
-    </div>
-
-  </div>
-
-</section>
-
-<!-- ================= NEWSLETTER ================= -->
-<section class="container pb-5">
-
-  <div class="newsletter-box">
-
-    <h2 class="fw-bold mb-3">
-      ताज्या अपडेट्ससाठी सदस्य व्हा
-    </h2>
-
-    <p class="mb-4">
-      नवीन योजना, जनसभा आणि मतदारसंघातील ताज्या घडामोडींच्या सूचना मिळवा.
-    </p>
-
-    <div class="row justify-content-center">
-
-      <div class="col-md-5 mb-2">
-        <input type="email"
-               class="form-control"
-               placeholder="आपला ईमेल पत्ता प्रविष्ट करा">
-      </div>
-
-      <div class="col-md-2">
-        <button class="w-100">
-          सदस्य व्हा
-        </button>
-      </div>
-
-    </div>
-
-  </div>
-
-</section>
-
-<!-- ================= SCRIPT ================= -->
-<script>
-
-/* SEARCH */
-const searchInput = document.getElementById("newsSearch");
-const newsItems = document.querySelectorAll(".news-item");
-
-searchInput.addEventListener("keyup", function(){
-
-  const value = this.value.toLowerCase();
-
-  newsItems.forEach(item => {
-
-    const text = item.innerText.toLowerCase();
-
-    if(text.includes(value)){
-      item.style.display = "block";
-    } else {
-      item.style.display = "none";
-    }
-
-  });
-
-});
-
-/* FILTER */
-const categoryBtns = document.querySelectorAll(".category-btn");
-
-categoryBtns.forEach(btn => {
-
-  btn.addEventListener("click", function(){
-
-    categoryBtns.forEach(b => b.classList.remove("active"));
-    this.classList.add("active");
-
-    const filter = this.getAttribute("data-filter");
-
-    newsItems.forEach(item => {
-
-      if(filter === "all" || item.dataset.category === filter){
-        item.style.display = "block";
-      } else {
-        item.style.display = "none";
-      }
-
-    });
-
-  });
-
-});
-
-</script>
-
+        {% endif %}
+    </section>
+</main>
 {% endblock %}

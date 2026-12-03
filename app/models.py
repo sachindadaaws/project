@@ -146,13 +146,18 @@ class IssueReport(models.Model):
 
     # Survey Questions
     main_issue = models.CharField(max_length=100)
-    severity = models.CharField(max_length=50)
-    duration = models.CharField(max_length=50)
-    priority = models.CharField(max_length=100)
-    scheme = models.CharField(max_length=50)
-    roads = models.CharField(max_length=50)
-    water = models.CharField(max_length=50)
-    jobs = models.CharField(max_length=50)
+    severity = models.CharField(max_length=50, blank=True)
+    duration = models.CharField(max_length=50, blank=True)
+    impact = models.CharField(max_length=50, blank=True)
+    priority = models.CharField(max_length=100, blank=True)
+    scheme = models.CharField(max_length=50, blank=True)
+    reported = models.CharField(max_length=20, blank=True)
+    roads = models.CharField(max_length=50, blank=True)
+    water = models.CharField(max_length=50, blank=True)
+    jobs = models.CharField(max_length=50, blank=True)
+    service = models.CharField(max_length=100, blank=True)
+    satisfaction = models.CharField(max_length=50, blank=True)
+    area_type = models.CharField(max_length=30, blank=True)
 
     suggestion = models.TextField(blank=True)
 

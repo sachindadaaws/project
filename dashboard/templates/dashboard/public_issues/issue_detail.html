@@ -49,6 +49,11 @@ Citizen Complaint Information
             </tr>
 
             <tr>
+                <th>Address / area</th>
+                <td>{{ issue.address|default:"—" }}</td>
+            </tr>
+
+            <tr>
                 <th>Taluka</th>
                 <td>{{ issue.taluka }}</td>
             </tr>
@@ -64,8 +69,68 @@ Citizen Complaint Information
             </tr>
 
             <tr>
-                <th>Description</th>
-                <td>{{ issue.description }}</td>
+                <th>Suggestion / description</th>
+                <td>{{ issue.description|default:"—" }}</td>
+            </tr>
+
+            <tr>
+                <th>Issue severity</th>
+                <td>{{ issue.severity|default:"—" }}</td>
+            </tr>
+
+            <tr>
+                <th>Issue duration</th>
+                <td>{{ issue.duration|default:"—" }}</td>
+            </tr>
+
+            <tr>
+                <th>Impact</th>
+                <td>{{ issue.impact|default:"—" }}</td>
+            </tr>
+
+            <tr>
+                <th>Development priority</th>
+                <td>{{ issue.development_priority|default:"—" }}</td>
+            </tr>
+
+            <tr>
+                <th>Scheme reach</th>
+                <td>{{ issue.scheme|default:"—" }}</td>
+            </tr>
+
+            <tr>
+                <th>Previously reported</th>
+                <td>{{ issue.reported|default:"—" }}</td>
+            </tr>
+
+            <tr>
+                <th>Road condition</th>
+                <td>{{ issue.roads|default:"—" }}</td>
+            </tr>
+
+            <tr>
+                <th>Water availability</th>
+                <td>{{ issue.water|default:"—" }}</td>
+            </tr>
+
+            <tr>
+                <th>Employment opportunities</th>
+                <td>{{ issue.jobs|default:"—" }}</td>
+            </tr>
+
+            <tr>
+                <th>Government service</th>
+                <td>{{ issue.service|default:"—" }}</td>
+            </tr>
+
+            <tr>
+                <th>Area satisfaction</th>
+                <td>{{ issue.satisfaction|default:"—" }}</td>
+            </tr>
+
+            <tr>
+                <th>Area type</th>
+                <td>{{ issue.area_type|default:"—" }}</td>
             </tr>
 
             <tr>

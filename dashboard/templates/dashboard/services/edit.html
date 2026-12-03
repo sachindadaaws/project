@@ -140,6 +140,26 @@ Modify the service information displayed on the official website.
 
                         </div>
 
+                        <div class="mb-4">
+
+                            <label class="form-label">Service category</label>
+
+                            {{ form.category }}
+
+                        </div>
+
+                        <div class="form-check premium-switch mb-4">
+
+                            {{ form.is_scheme }}
+
+                            <label class="form-check-label ms-2">
+
+                                Show this service in the public schemes catalogue
+
+                            </label>
+
+                        </div>
+
                         <!-- Description -->
 
                         <div class="mb-4">
@@ -151,6 +171,22 @@ Modify the service information displayed on the official website.
                             </label>
 
                             {{ form.description }}
+
+                        </div>
+
+                        <div class="mb-4">
+
+                            <label class="form-label">Benefits</label>
+
+                            {{ form.benefits }}
+
+                        </div>
+
+                        <div class="mb-4">
+
+                            <label class="form-label">Eligibility</label>
+
+                            {{ form.eligibility }}
 
                         </div>
 

@@ -1,0 +1,188 @@
+{% extends 'dashboard/base.html' %}
+
+{% block title %}Gallery management{% endblock %}
+{% block page_title %}Gallery management{% endblock %}
+{% block page_subtitle %}Manage the images shown on the public gallery and stock pages.{% endblock %}
+
+{% block content %}
+<section class="admin-card gallery-manager-hero mb-4">
+    <div class="gallery-manager-copy">
+        <span class="gallery-manager-eyebrow"><i class="fa-solid fa-photo-film me-2" aria-hidden="true"></i>Content management</span>
+        <h2>Public gallery library</h2>
+        <p>Organize the photos visitors see on the public gallery and stock pages.</p>
+        <div class="gallery-manager-stats" aria-label="Gallery totals">
+            <span class="gallery-manager-stat">
+                <i class="fa-regular fa-images" aria-hidden="true"></i>
+                <strong>{{ gallery_count }}</strong>
+                <span>image{{ gallery_count|pluralize }}</span>
+            </span>
+            <span class="gallery-manager-stat">
+                <i class="fa-regular fa-folder-open" aria-hidden="true"></i>
+                <strong>{{ category_count }}</strong>
+                <span>categor{{ category_count|pluralize:"y,ies" }}</span>
+            </span>
+        </div>
+    </div>
+    <div class="gallery-manager-actions">
+        <a class="btn btn-outline-secondary" href="{% url 'stock' %}" target="_blank" rel="noopener">
+            <i class="fa-solid fa-arrow-up-right-from-square me-1" aria-hidden="true"></i> Preview gallery
+        </a>
+        <a class="btn btn-warning" href="{% url 'gallery_add' %}">
+            <i class="fa-solid fa-plus me-1" aria-hidden="true"></i> Add image
+        </a>
+    </div>
+</section>
+
+<section class="admin-card gallery-filter-panel mb-4">
+    <form method="get" class="gallery-filter-form">
+        <div>
+            <label class="form-label" for="gallerySearch">Search images</label>
+            <div class="gallery-search-input">
+                <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
+                <input id="gallerySearch" class="form-control" type="search" name="search" value="{{ request.GET.search }}" placeholder="Search by title or category">
+            </div>
+        </div>
+        <div>
+            <label class="form-label" for="galleryCategory">Category</label>
+            <select id="galleryCategory" class="form-select" name="category" data-auto-submit>
+                <option value="">All categories</option>
+                {% for category in categories %}
+                    <option value="{{ category }}" {% if request.GET.category == category %}selected{% endif %}>{{ category }}</option>
+                {% endfor %}
+            </select>
+        </div>
+        <div class="gallery-filter-actions">
+            <button class="btn btn-warning" type="submit"><i class="fa-solid fa-filter me-1" aria-hidden="true"></i> Apply filters</button>
+            <a class="btn btn-outline-secondary" href="{% url 'gallery_list' %}" aria-label="Clear filters" title="Clear filters">
+                <i class="fa-solid fa-rotate" aria-hidden="true"></i><span class="visually-hidden">Clear filters</span>
+            </a>
+        </div>
+    </form>
+    <div class="gallery-results-line">
+        <p class="mb-0">
+            <strong>{{ filtered_count }}</strong> of {{ gallery_count }} image{{ gallery_count|pluralize }}
+            {% if request.GET.search or request.GET.category %}<span> match the current filters</span>{% else %}<span> in your library</span>{% endif %}
+        </p>
+        {% if request.GET.search or request.GET.category %}
+            <span class="gallery-filter-active"><i class="fa-solid fa-filter me-1" aria-hidden="true"></i>Filtered view</span>
+        {% endif %}
+    </div>
+</section>
+
+{% if galleries %}
+    <div class="row g-4 gallery-admin-grid">
+        {% for gallery in galleries %}
+            <div class="col-sm-6 col-xl-4">
+                <article class="admin-card gallery-admin-card h-100">
+                    <div class="gallery-admin-image-wrap">
+                        {% if gallery.image %}
+                            <a class="gallery-admin-image-link" href="{{ gallery.image.url }}" target="_blank" rel="noopener" aria-label="Preview image: {{ gallery.title }}">
+                                <img class="gallery-admin-image" src="{{ gallery.image.url }}" alt="{{ gallery.title }}" loading="lazy">
+                                <span class="gallery-admin-preview"><i class="fa-solid fa-up-right-from-square me-1" aria-hidden="true"></i>Preview</span>
+                            </a>
+                        {% else %}
+                            <div class="gallery-admin-placeholder"><i class="fa-regular fa-image" aria-hidden="true"></i><span>No image file</span></div>
+                        {% endif %}
+                    </div>
+                    <div class="gallery-admin-body">
+                        <div class="gallery-admin-meta">
+                            <span class="gallery-admin-category">{{ gallery.category|default:"General" }}</span>
+                            <span class="gallery-admin-id">#{{ gallery.pk }}</span>
+                        </div>
+                        <h2 class="gallery-admin-title" title="{{ gallery.title }}">{{ gallery.title }}</h2>
+                        <p class="gallery-admin-date"><i class="fa-regular fa-calendar me-1" aria-hidden="true"></i>Added <time datetime="{{ gallery.created_at|date:'c' }}">{{ gallery.created_at|date:"d M Y" }}</time></p>
+                        <div class="gallery-admin-actions">
+                            <a class="btn btn-outline-secondary" href="{% url 'gallery_edit' gallery.pk %}">
+                                <i class="fa-solid fa-pen me-1" aria-hidden="true"></i>Edit details
+                            </a>
+                            <a class="btn btn-outline-danger" href="{% url 'gallery_delete' gallery.pk %}" aria-label="Delete {{ gallery.title }}">
+                                <i class="fa-solid fa-trash" aria-hidden="true"></i><span class="ms-1">Delete</span>
+                            </a>
+                        </div>
+                    </div>
+                </article>
+            </div>
+        {% endfor %}
+    </div>
+{% else %}
+    <section class="admin-card gallery-empty-state">
+        <span class="gallery-empty-icon"><i class="fa-regular fa-images" aria-hidden="true"></i></span>
+        <h2>{% if request.GET.search or request.GET.category %}No matching images{% else %}Your gallery is empty{% endif %}</h2>
+        <p>{% if request.GET.search or request.GET.category %}Try another search or clear the filters.{% else %}Add an image to publish it on the stock and gallery pages.{% endif %}</p>
+        {% if request.GET.search or request.GET.category %}
+            <a class="btn btn-outline-secondary" href="{% url 'gallery_list' %}">Clear filters</a>
+        {% else %}
+            <a class="btn btn-warning" href="{% url 'gallery_add' %}"><i class="fa-solid fa-plus me-1" aria-hidden="true"></i>Add first image</a>
+        {% endif %}
+    </section>
+{% endif %}
+
+<style>
+    .gallery-manager-hero { display: flex; align-items: center; justify-content: space-between; gap: 24px; padding: 26px 28px; }
+    .gallery-manager-copy { min-width: 0; }
+    .gallery-manager-eyebrow { color: #b94d16; font-size: .72rem; font-weight: 800; letter-spacing: .09em; text-transform: uppercase; }
+    .gallery-manager-copy h2 { margin: 8px 0 5px; font-size: 1.25rem; font-weight: 750; }
+    .gallery-manager-copy > p { margin: 0; color: #687985; font-size: .9rem; }
+    .gallery-manager-stats { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 18px; }
+    .gallery-manager-stat { display: inline-flex; align-items: center; gap: 8px; padding: 8px 12px; border: 1px solid #e8edf0; border-radius: 10px; background: #f9fafb; color: #64737d; font-size: .82rem; }
+    .gallery-manager-stat i { color: #ed6b24; }
+    .gallery-manager-stat strong { color: #1d2b37; font-size: .95rem; }
+    .gallery-manager-actions { display: flex; flex: 0 0 auto; flex-wrap: wrap; gap: 10px; }
+    .gallery-filter-panel { padding: 20px 22px 14px; }
+    .gallery-filter-form { display: grid; grid-template-columns: minmax(220px, 1.6fr) minmax(180px, .8fr) auto; align-items: end; gap: 16px; }
+    .gallery-filter-form .form-label { margin-bottom: 7px; color: #43535e; font-size: .78rem; font-weight: 700; }
+    .gallery-search-input { position: relative; }
+    .gallery-search-input > i { position: absolute; top: 50%; left: 13px; z-index: 1; color: #8997a0; transform: translateY(-50%); }
+    .gallery-search-input .form-control { padding-left: 38px; }
+    .gallery-filter-actions { display: flex; gap: 8px; }
+    .gallery-filter-actions .btn { min-height: 42px; white-space: nowrap; }
+    .gallery-results-line { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 15px; padding-top: 12px; border-top: 1px solid #edf1f3; color: #687985; font-size: .82rem; }
+    .gallery-results-line strong { color: #1d2b37; }
+    .gallery-filter-active { color: #a54b1a; font-size: .75rem; font-weight: 700; }
+    .gallery-admin-card { overflow: hidden; border-radius: 15px; transition: transform .2s ease, box-shadow .2s ease, border-color .2s ease; animation: gallery-card-enter .42s ease both; }
+    .gallery-admin-card:hover, .gallery-admin-card:focus-within { transform: translateY(-4px); border-color: #efc3ab; box-shadow: 0 12px 28px rgba(27,48,62,.1); }
+    .gallery-admin-image-wrap { position: relative; overflow: hidden; background: #edf1f3; }
+    .gallery-admin-image-link { position: relative; display: block; height: 215px; overflow: hidden; }
+    .gallery-admin-image { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform .35s ease; }
+    .gallery-admin-card:hover .gallery-admin-image, .gallery-admin-card:focus-within .gallery-admin-image { transform: scale(1.045); }
+    .gallery-admin-preview { position: absolute; right: 12px; bottom: 12px; padding: 7px 10px; border: 1px solid rgba(255,255,255,.25); border-radius: 8px; background: rgba(24,39,51,.84); color: #fff; font-size: .72rem; font-weight: 700; opacity: 0; transform: translateY(4px); transition: opacity .18s ease, transform .18s ease; }
+    .gallery-admin-card:hover .gallery-admin-preview, .gallery-admin-image-link:focus-visible .gallery-admin-preview { opacity: 1; transform: translateY(0); }
+    .gallery-admin-placeholder { display: flex; height: 215px; flex-direction: column; align-items: center; justify-content: center; gap: 8px; color: #85939d; }
+    .gallery-admin-placeholder i { font-size: 32px; }
+    .gallery-admin-placeholder span { font-size: .78rem; }
+    .gallery-admin-body { display: flex; min-height: 178px; flex-direction: column; padding: 17px 18px 18px; }
+    .gallery-admin-meta { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+    .gallery-admin-category { overflow: hidden; max-width: 75%; padding: 5px 9px; border-radius: 999px; background: #fff1e8; color: #a84c1b; font-size: .68rem; font-weight: 800; text-overflow: ellipsis; text-transform: uppercase; white-space: nowrap; }
+    .gallery-admin-id { color: #89969e; font-size: .7rem; font-weight: 700; }
+    .gallery-admin-title { display: -webkit-box; min-height: 2.8em; overflow: hidden; margin: 12px 0 7px; color: #1d2b37; font-size: 1rem; font-weight: 750; line-height: 1.4; overflow-wrap: anywhere; -webkit-box-orient: vertical; -webkit-line-clamp: 2; }
+    .gallery-admin-date { margin: 0 0 16px; color: #75838c; font-size: .76rem; }
+    .gallery-admin-date i { color: #9aa6ad; }
+    .gallery-admin-actions { display: flex; gap: 9px; margin-top: auto; }
+    .gallery-admin-actions .btn { min-height: 38px; padding: 8px 11px; font-size: .78rem; }
+    .gallery-admin-actions .btn:first-child { flex: 1; }
+    .gallery-admin-actions .btn:focus-visible, .gallery-filter-actions .btn:focus-visible, .gallery-admin-image-link:focus-visible { outline: 3px solid rgba(237,107,36,.35); outline-offset: 2px; }
+    .gallery-empty-state { display: flex; min-height: 280px; flex-direction: column; align-items: center; justify-content: center; padding: 36px 20px; text-align: center; }
+    .gallery-empty-icon { display: grid; width: 56px; height: 56px; place-items: center; margin-bottom: 14px; border-radius: 16px; background: #fff1e8; color: #ed6b24; font-size: 22px; }
+    .gallery-empty-state h2 { margin: 0 0 7px; font-size: 1.08rem; font-weight: 750; }
+    .gallery-empty-state p { margin: 0 0 17px; color: #687985; font-size: .88rem; }
+    @keyframes gallery-card-enter { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+    @media (max-width: 767.98px) {
+        .gallery-manager-hero { align-items: flex-start; flex-direction: column; padding: 22px; }
+        .gallery-manager-actions { width: 100%; }
+        .gallery-manager-actions .btn { flex: 1; }
+        .gallery-filter-form { grid-template-columns: 1fr; gap: 11px; }
+        .gallery-filter-actions .btn:first-child { flex: 1; }
+    }
+    @media (max-width: 575.98px) {
+        .gallery-manager-hero { padding: 18px; }
+        .gallery-filter-panel { padding: 16px; }
+        .gallery-results-line { align-items: flex-start; flex-direction: column; }
+        .gallery-admin-image-link, .gallery-admin-placeholder { height: 200px; }
+        .gallery-admin-body { min-height: 168px; padding: 15px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+        .gallery-admin-card, .gallery-admin-image, .gallery-admin-preview { animation: none; transition: none; }
+        .gallery-admin-card:hover, .gallery-admin-card:focus-within { transform: none; }
+    }
+</style>
+{% endblock %}

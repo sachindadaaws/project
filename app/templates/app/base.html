@@ -4,8 +4,41 @@
 {% load i18n %}
 <head>
   <meta charset="UTF-8">
-  <title>{% block title %}Official Website | Sachin Kalyanshetti{% endblock %}</title>
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}Sachin Kalyanshetti | MLA, Akkalkot{% endblock %}</title>
+  <meta name="description" content="{% block meta_description %}Official website of Sachin Kalyanshetti, MLA for Akkalkot, Maharashtra. Find news, citizen services, public issue support and office contact information.{% endblock %}">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="{{ request.scheme }}://{{ request.get_host }}{{ request.path }}">
+  {% if alternate_en_url %}
+    <link rel="alternate" hreflang="en-IN" href="{{ alternate_en_url }}">
+    <link rel="alternate" hreflang="mr-IN" href="{{ alternate_mr_url }}">
+    <link rel="alternate" hreflang="x-default" href="{{ alternate_en_url }}">
+  {% endif %}
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Sachin Kalyanshetti">
+  <meta property="og:title" content="{% block og_title %}Sachin Kalyanshetti | MLA, Akkalkot{% endblock %}">
+  <meta property="og:description" content="{% block og_description %}Official updates, public services and contact information for Akkalkot constituency.{% endblock %}">
+  <meta property="og:url" content="{{ request.scheme }}://{{ request.get_host }}{{ request.path }}">
+  <meta property="og:image" content="{{ request.scheme }}://{{ request.get_host }}{% static 'images/sachin-about.jpg' %}">
+  <meta property="og:locale" content="en_IN">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="{% block twitter_title %}Sachin Kalyanshetti | MLA, Akkalkot{% endblock %}">
+  <meta name="twitter:description" content="{% block twitter_description %}Official updates, public services and contact information for Akkalkot constituency.{% endblock %}">
+  <meta name="twitter:image" content="{{ request.scheme }}://{{ request.get_host }}{% static 'images/sachin-about.jpg' %}">
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Person",
+      "name": "Sachin Kalyanshetti",
+      "alternateName": "Sachin Panchappa Kalyanshetti",
+      "jobTitle": "Member of the Legislative Assembly, Akkalkot",
+      "sameAs": [
+        "https://www.facebook.com/kalyanshettisachin/",
+        "https://x.com/Kalyanshetti_S",
+        "https://www.youtube.com/@SachinKalyanshettiOfficial"
+      ]
+    }
+  </script>
 {% load static %}
 
 <link rel="icon" type="image/png" href="{% static 'images/sachin.png' %}">
@@ -16,6 +49,7 @@
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  {% block extra_head %}{% endblock %}
   <style>
     :root {
       --bjp-saffron: #f37021;
@@ -31,65 +65,111 @@
 
     /* NAVBAR */
     .navbar {
-      background-color: var(--bjp-dark);
-      /*       background: linear-gradient(to right, #ff9933, #ffffff, #138808); */
-      padding: 14px 0;
+      background: linear-gradient(110deg, #17242c 0%, #263c49 56%, #1b2b35 100%);
+      padding: 10px 0;
+      box-shadow: 0 10px 28px rgba(10, 20, 28, 0.2);
+      border: 0;
+      border-bottom: 3px solid var(--bjp-saffron);
     } 
-    /* .navbar {
-  background: linear-gradient(to right, #ff9933, #ffffff, #138808);
-  padding: 14px 0;
-} */
+
+    .constituency-bar {
+      background: #18242b;
+      color: #dfe7ea;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      font-size: 0.78rem;
+    }
+
+    .constituency-bar-inner {
+      min-height: 34px;
+    }
+
+    .constituency-status {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .constituency-status i {
+      color: var(--bjp-saffron);
+    }
+
+    .header-language {
+      color: #f3f6f7;
+      text-decoration: none;
+      font-weight: 700;
+    }
+
+    .header-language:hover {
+      color: #ffb27b;
+    }
 
     .navbar-brand {
       display: flex;
       align-items: center;
       gap: 12px;
       font-weight: 700;
-      font-size: 1.3rem;
+      font-size: 1.12rem;
       color: white !important;
+      line-height: 1.2;
+    }
+
+    .brand-copy {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+
+    .brand-role {
+      color: #cbd5da;
+      font-size: 0.72rem;
+      font-weight: 500;
     }
 
     .profile-img {
-      width: 55px;
-      height: 55px;
+      width: 58px;
+      height: 58px;
       border-radius: 50%;
       border: 3px solid var(--bjp-saffron);
       object-fit: cover;
+      box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.12), 0 6px 16px rgba(0, 0, 0, 0.24);
     }
 
     .lotus-icon {
-      width: 50px;
-      margin-right: 6px;
+      width: 34px;
+      height: 34px;
+      object-fit: contain;
+      margin-right: 2px;
+      vertical-align: middle;
     }
 
     .nav-link {
       color: #ccc !important;
-      margin: 0 10px;
+      margin: 0 3px;
+      padding: 9px 10px !important;
       position: relative;
+      border-radius: 8px;
+      font-size: 0.91rem;
+      transition: color 0.2s ease, background-color 0.2s ease;
     }
 
     .nav-link:hover {
       color: white !important;
+      background-color: rgba(243, 112, 33, 0.12);
     }
 
-    .nav-link:hover::after,
-    .nav-link.active::after {
-      content: "";
-      position: absolute;
-      width: 100%;
-      height: 2px;
-      background: var(--bjp-saffron);
-      bottom: -5px;
-      left: 0;
+    .nav-link.active {
+      color: white !important;
+      background: rgba(243, 112, 33, 0.18);
     }
 
     .btn-saffron {
       background: var(--bjp-saffron);
       color: white;
-      padding: 8px 18px;
-      border-radius: 6px;
+      padding: 9px 16px;
+      border-radius: 999px;
       font-weight: 600;
       border: none;
+      white-space: nowrap;
     }
 
     .btn-saffron:hover {
@@ -101,7 +181,7 @@
       background: var(--bjp-dark);
       color: white;
       padding: 30px 0;
-      margin-top: 60px;
+      margin-top: 0;
     }
 
     .footer-title {
@@ -134,6 +214,46 @@
         text-decoration: none;
     }
 
+    .scroll-to-top {
+        position: fixed;
+        right: 31px;
+        bottom: 101px;
+        display: grid;
+        width: 48px;
+        height: 48px;
+        place-items: center;
+        border: 0;
+        border-radius: 50%;
+        background: linear-gradient(145deg, #ff994c, #ef762b);
+        color: #fff;
+        box-shadow: 0 6px 16px rgba(27, 43, 55, 0.3);
+        cursor: pointer;
+        z-index: 998;
+        opacity: 0;
+        visibility: hidden;
+        pointer-events: none;
+        transform: translateY(12px);
+        transition: opacity 0.22s ease, transform 0.22s ease, background 0.22s ease, visibility 0.22s;
+    }
+
+    .scroll-to-top.is-visible {
+        opacity: 1;
+        visibility: visible;
+        pointer-events: auto;
+        transform: translateY(0);
+    }
+
+    .scroll-to-top:hover {
+        background: linear-gradient(145deg, #f37021, #d85f12);
+        color: #fff;
+        transform: translateY(-3px);
+    }
+
+    .scroll-to-top:focus-visible {
+        outline: 3px solid rgba(243, 112, 33, 0.45);
+        outline-offset: 4px;
+    }
+
     /* Pulse Animation */
     @keyframes pulse {
         0% {
@@ -147,6 +267,71 @@
         }
     }
 
+    @media (max-width: 575.98px) {
+        .scroll-to-top {
+            right: 32px;
+            bottom: 99px;
+            width: 46px;
+            height: 46px;
+        }
+
+        .constituency-bar-inner {
+            min-height: 32px;
+            font-size: 0.72rem;
+        }
+
+        .profile-img {
+            width: 50px;
+            height: 50px;
+        }
+
+        .navbar-brand {
+            gap: 9px;
+            font-size: 0.96rem;
+        }
+
+        .brand-role {
+            font-size: 0.66rem;
+        }
+
+        .lotus-icon {
+            width: 27px;
+            height: 27px;
+        }
+    }
+
+    @media (max-width: 991.98px) {
+        .navbar {
+            padding: 8px 0;
+        }
+
+        .navbar-collapse {
+            margin-top: 10px;
+            padding: 8px;
+            border-radius: 12px;
+            background: #26343d;
+        }
+
+        .navbar-nav .nav-item {
+            width: 100%;
+        }
+
+        .nav-link {
+            margin: 2px 0;
+            padding: 11px 12px !important;
+        }
+
+        .navbar .btn-saffron {
+            width: 100%;
+            margin: 6px 0 2px !important;
+        }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        .scroll-to-top {
+            transition: none;
+        }
+    }
 
   </style>
 </head>
@@ -159,33 +344,41 @@
     once: true
   });
 </script>
-<nav class="navbar navbar-expand-lg shadow">
+<div class="constituency-bar">
+  <div class="container constituency-bar-inner d-flex align-items-center justify-content-between">
+    <span class="constituency-status">
+      <i class="fas fa-landmark" aria-hidden="true"></i>
+      Akkalkot Assembly Constituency
+    </span>
+  </div>
+</div>
+<nav class="navbar navbar-expand-lg shadow-sm sticky-top">
   <div class="container">
     <a class="navbar-brand" href="{% url 'home' %}">
-      <img src="{% static 'images/sachin.jpg' %}" class="profile-img">
-      <span>
-        <img src="{% static 'images/lotus.png' %}" class="lotus-icon">
-        Sachin Kalyanshetti
+      <img src="{% static 'images/sachin.jpg' %}" class="profile-img" alt="Sachin Kalyanshetti">
+      <span class="brand-copy">
+        <span><img src="{% static 'images/lotus.png' %}" class="lotus-icon" alt="" aria-hidden="true"> Sachin Kalyanshetti</span>
+        <span class="brand-role">MLA, Akkalkot </span>
       </span>
     </a>
 
-    <button class="navbar-toggler bg-light" type="button" data-bs-toggle="collapse" data-bs-target="#menu">
+    <button class="navbar-toggler border-0 shadow-none" type="button" data-bs-toggle="collapse" data-bs-target="#menu" aria-controls="menu" aria-expanded="false" aria-label="Open main menu">
       <span class="navbar-toggler-icon"></span>
     </button>
 
     <div class="collapse navbar-collapse" id="menu">
       <ul class="navbar-nav ms-auto align-items-lg-center">
 
-        <li class="nav-item"><a class="nav-link" href="{% url 'home' %}">{% trans "Home" %}</a></li>
-        <li class="nav-item"><a class="nav-link" href="{% url 'about' %}">{% trans "About" %}</a></li>
-        <li class="nav-item"><a class="nav-link" href="{% url 'news' %}">{% trans "News" %}</a></li>
-        <li class="nav-item"><a class="nav-link" href="{% url 'stock' %}">{% trans "Gallary" %}</a></li>
-        <li class="nav-item"><a class="nav-link" href="{% url 'public_issues' %}">{% trans "Public Issues" %}</a></li>
-        <li class="nav-item"><a class="nav-link" href="{% url 'services' %}">{% trans " Services" %}</a></li>
+        <li class="nav-item"><a class="nav-link{% if request.resolver_match.url_name == 'home' %} active{% endif %}" href="{% url 'home' %}">{% trans "Home" %}</a></li>
+        <li class="nav-item"><a class="nav-link{% if request.resolver_match.url_name == 'about' %} active{% endif %}" href="{% url 'about' %}">{% trans "About" %}</a></li>
+        <li class="nav-item"><a class="nav-link{% if request.resolver_match.url_name == 'news' %} active{% endif %}" href="{% url 'news' %}">{% trans "News" %}</a></li>
+        <li class="nav-item"><a class="nav-link{% if request.resolver_match.url_name == 'stock' %} active{% endif %}" href="{% url 'stock' %}">{% trans "Gallery" %}</a></li>
+        <li class="nav-item"><a class="nav-link{% if request.resolver_match.url_name == 'public_issues' %} active{% endif %}" href="{% url 'public_issues' %}">{% trans "Public Issues" %}</a></li>
+        <li class="nav-item"><a class="nav-link{% if request.resolver_match.url_name == 'services' %} active{% endif %}" href="{% url 'services' %}">{% trans " Services" %}</a></li>
 <!-- <li class="nav-item">
   <a class="nav-link" href="{% url 'services' %}">Services</a>
 </li> -->
-        <li class="nav-item"><a class="nav-link" href="{% url 'contact' %}">{% trans "Contact" %}</a></li>
+        <li class="nav-item"><a class="nav-link{% if request.resolver_match.url_name == 'contact' %} active{% endif %}" href="{% url 'contact' %}">{% trans "Contact" %}</a></li>
 
         <!-- Language Switch -->
         <!-- <li class="nav-item dropdown">
@@ -211,79 +404,76 @@
 <!-- ================= MODERN FOOTER ================= -->
 <footer class="main-footer text-white">
 
-  <div class="container py-5">
-    <div class="row">
+  <div class="container footer-main py-5">
+    <div class="row g-4 footer-grid">
 
       <!-- ===== COLUMN 1: ABOUT MLA ===== -->
-      <div class="col-md-3 mb-4">
+      <div class="col-12 col-md-6 col-xl-3">
         <div class="d-flex align-items-center mb-3">
-          <img src="{% static 'images/sachin.jpg' %}" class="rounded-circle me-2" width="50">
-          <h5 class="mb-0 fw-bold">Sachin Dada Office</h5>
+          <img src="{% static 'images/sachin.jpg' %}" class="rounded-circle me-2 footer-brand-image" width="50" height="50" alt="Sachin Kalyanshetti">
+          <h2 class="mb-0 fw-bold footer-brand-title">Sachin Dada Office</h2>
         </div>
 
-        <p class="text-muted small">
+        <p class="footer-description">
           Committed to serving our constituency with dedication and transparency
         </p>
 
-        <div class="d-flex gap-3 mt-3">
-          <a href="#" class="footer-social"><i class="fab fa-facebook-f"></i></a>
-          <a href="#" class="footer-social"><i class="fab fa-instagram"></i></a>
-          <a href="#" class="footer-social"><i class="fab fa-youtube"></i></a>
-          <a href="#" class="footer-social"><i class="fab fa-twitter"></i></a>
+        <div class="d-flex gap-2 mt-3" role="group" aria-label="Official social media pages">
+          <a href="https://www.facebook.com/kalyanshettisachin/" target="_blank" rel="noopener noreferrer" class="footer-social" aria-label="Facebook (opens in a new tab)"><i class="fab fa-facebook-f" aria-hidden="true"></i></a>
+          <a href="https://x.com/Kalyanshetti_S" target="_blank" rel="noopener noreferrer" class="footer-social" aria-label="X (opens in a new tab)"><i class="fab fa-x-twitter" aria-hidden="true"></i></a>
+          <a href="https://www.youtube.com/@SachinKalyanshettiOfficial" target="_blank" rel="noopener noreferrer" class="footer-social" aria-label="YouTube (opens in a new tab)"><i class="fab fa-youtube" aria-hidden="true"></i></a>
         </div>
       </div>
 
       <!-- ===== COLUMN 2: QUICK LINKS ===== -->
-      <div class="col-md-3 mb-4">
-        <h5 class="footer-title">Quick Links</h5>
+      <div class="col-12 col-md-6 col-xl-3">
+        <h2 class="footer-title">Quick Links</h2>
         <ul class="list-unstyled mt-3 footer-links">
           <li><a href="{% url 'home' %}">Home</a></li>
           <li><a href="{% url 'about' %}">About Us</a></li>
           <li><a href="{% url 'news' %}">News</a></li>
-          <li><a href="#">Press Releases</a></li>
+          <li><a href="{% url 'gallery' %}">Gallery</a></li>
+          <li><a href="{% url 'public_issues' %}">Public Issues</a></li>
+          <li><a href="{% url 'services' %}">Citizen Services</a></li>
           <li><a href="{% url 'join' %}">Join Us</a></li>
+          <li><a href="{% url 'press' %}">Press Releases</a></li>
           <li><a href="{% url 'contact' %}">Contact Us</a></li>
-          <li><a href="{% url 'faq' %}">FAQ'S</a></li>
+          <li><a href="{% url 'faq' %}">FAQs</a></li>
         </ul>
       </div>
 
       <!-- ===== COLUMN 3: CONTACT INFO ===== -->
-      <div class="col-md-3 mb-4">
-        <h5 class="footer-title">Contact Information</h5>
-
+      <div class="col-12 col-md-6 col-xl-3">
+        <h2 class="footer-title">Contact Information</h2>
         <ul class="list-unstyled mt-3 footer-contact">
-
           <li>
-            <i class="fas fa-map-marker-alt"></i>
-            Sachin Dada Office, Akkalkot, Solapur, Maharashtra - 413216
+            <i class="fas fa-map-marker-alt" aria-hidden="true"></i>
+            <span>Sachin Dada Office, Akkalkot, Solapur, Maharashtra - 413216</span>
           </li>
-
           <li>
-            <i class="fas fa-phone"></i>
-            +91 98765 43210
+            <i class="fas fa-phone" aria-hidden="true"></i>
+            <a href="tel:+919876543210">+91 98765 43210</a>
           </li>
-
           <li>
-            <i class="fas fa-envelope"></i>
-            office@mla.gov.in
+            <i class="fas fa-envelope" aria-hidden="true"></i>
+            <a href="mailto:office@mla.gov.in">office@mla.gov.in</a>
           </li>
-
         </ul>
       </div>
 
-      <!-- ===== COLUMN 4: OFFICE HOURS ===== -->
-      <div class="col-md-3 mb-4">
-        <h5 class="footer-title">Office Hours</h5>
-
-        <ul class="list-unstyled mt-3 footer-hours">
-          <li><strong>Mon - Fri:</strong> 9:00 AM - 5:00 PM</li>
-          <li><strong>Saturday:</strong> 9:00 AM - 1:00 PM</li>
-          <li><strong>Sunday:</strong> Closed</li>
-        </ul>
-
-        <p class="mt-3 small text-warning">
-          Emergency services available 24/7
-        </p>
+      <!-- ===== COLUMN 4: AVAILABILITY ===== -->
+      <div class="col-12 col-md-6 col-xl-3">
+        <h2 class="footer-title">Office Availability</h2>
+        <div class="footer-availability mt-3">
+          <span class="footer-availability-dot" aria-hidden="true"></span>
+          <div>
+            <strong>Available anytime</strong>
+            <p>Contact us by phone or email whenever you need assistance.</p>
+          </div>
+        </div>
+        <a class="footer-contact-link" href="{% url 'contact' %}">
+          <i class="fas fa-arrow-right" aria-hidden="true"></i> Send us a message
+        </a>
       </div>
 
     </div>
@@ -291,17 +481,13 @@
 
   <!-- ===== BOTTOM BAR ===== -->
   <div class="footer-bottom">
-    <div class="container d-flex justify-content-between flex-wrap">
-
+    <div class="container footer-bottom-inner d-flex align-items-center justify-content-between flex-wrap gap-2">
       <p class="mb-0 small">
-        © 2026 Sachin Dada Office. All rights reserved.
+        © {% now "Y" %}
       </p>
-
-      <div>
-        <a href="#" class="footer-bottom-link">Privacy Policy</a>
-        <a href="#" class="footer-bottom-link ms-3">Terms of Service</a>
+      <div class="footer-bottom-note">
+        This website is dedicated to Sachin Dada Kalyanshetti’s genuine commitment to public service.
       </div>
-
     </div>
   </div>
 
@@ -309,82 +495,176 @@
 <style>/* Footer main */
 .main-footer {
   background: #1f2a33;
+  margin-top: 0;
+  padding: 0;
 }
 
 /* Titles */
 .footer-title {
+  margin: 0;
   color: #f37021;
-  font-weight: 600;
+  font-size: 1.05rem;
+  font-weight: 750;
+}
+
+.footer-brand-image {
+  flex: 0 0 50px;
+  border: 2px solid rgba(243, 112, 33, 0.8);
+  object-fit: cover;
+}
+
+.footer-brand-title {
+  font-size: 1.08rem;
+}
+
+.footer-description {
+  max-width: 290px;
+  margin: 0;
+  color: #c3cdd3;
+  font-size: 0.9rem;
+  line-height: 1.7;
 }
 
 /* Links */
 .footer-links li {
-  margin-bottom: 8px;
+  margin-bottom: 10px;
 }
 
 .footer-links a {
-  color: #ccc;
+  color: #d3dbe0;
+  font-size: 0.9rem;
   text-decoration: none;
-  transition: 0.3s;
+  transition: color 0.2s ease, padding 0.2s ease;
 }
 
 .footer-links a:hover {
   color: #f37021;
-  padding-left: 5px;
+  padding-left: 4px;
 }
 
 /* Contact */
 .footer-contact li {
-  margin-bottom: 10px;
-  color: #ccc;
-  font-size: 14px;
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  margin-bottom: 14px;
+  color: #d3dbe0;
+  font-size: 0.88rem;
+  line-height: 1.65;
 }
 
 .footer-contact i {
-  color: #f37021;
-  margin-right: 10px;
+  flex: 0 0 16px;
+  margin-top: 4px;
+  color: #f58b4c;
+  text-align: center;
 }
 
-/* Office hours */
-.footer-hours li {
-  color: #ccc;
-  font-size: 14px;
-  margin-bottom: 6px;
+.footer-contact a,
+.footer-contact a:hover {
+  color: #d3dbe0;
+  text-decoration: none;
+}
+
+.footer-contact a:hover {
+  color: #f58b4c;
+}
+
+.footer-availability {
+  display: flex;
+  align-items: flex-start;
+  gap: 11px;
+  padding: 15px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.06);
+}
+
+.footer-availability-dot {
+  flex: 0 0 10px;
+  width: 10px;
+  height: 10px;
+  margin-top: 7px;
+  border-radius: 50%;
+  background: #65cf8a;
+  box-shadow: 0 0 0 4px rgba(101, 207, 138, 0.14);
+}
+
+.footer-availability strong {
+  display: block;
+  color: #fff;
+  font-size: 0.95rem;
+}
+
+.footer-availability p {
+  margin: 4px 0 0;
+  color: #c3cdd3;
+  font-size: 0.84rem;
+  line-height: 1.65;
+}
+
+.footer-contact-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 14px;
+  color: #ffad7c;
+  font-size: 0.88rem;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.footer-contact-link:hover {
+  color: #fff;
 }
 
 /* Social icons */
 .footer-social {
-  width: 38px;
-  height: 38px;
-  display: flex;
+  display: inline-flex;
+  width: 40px;
+  height: 40px;
   align-items: center;
   justify-content: center;
+  border: 1px solid rgba(255, 255, 255, 0.12);
   background: #2d3b45;
   border-radius: 50%;
   color: white;
-  transition: 0.3s;
+  text-decoration: none;
+  transition: background 0.2s ease, transform 0.2s ease;
 }
 
 .footer-social:hover {
   background: #f37021;
-  transform: scale(1.1);
+  color: white;
+  transform: translateY(-2px);
 }
 
 /* Bottom bar */
 .footer-bottom {
-  border-top: 1px solid #444;
-  padding: 15px 0;
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
+  padding: 16px 0;
   background: #182027;
 }
 
-.footer-bottom-link {
-  color: #ccc;
-  text-decoration: none;
-  font-size: 14px;
+.footer-bottom-inner {
+  color: #c3cdd3;
 }
 
-.footer-bottom-link:hover {
-  color: #f37021;
+.footer-bottom-note {
+  color: #aebac2;
+  font-size: 0.82rem;
+}
+
+@media (max-width: 575.98px) {
+  .footer-main {
+    padding-top: 2.5rem !important;
+    padding-bottom: 2.5rem !important;
+  }
+
+  .footer-bottom-inner {
+    justify-content: center !important;
+    text-align: center;
+  }
 }</style>
 <!-- ================= FOOTER STYLES ================= -->
 <style>
@@ -416,12 +696,74 @@
 }
 </style>
 <!-- ===== FLOATING WHATSAPP BUTTON ===== -->
+<button class="scroll-to-top" id="scrollToTop" type="button" aria-label="Scroll to top" title="Scroll to top" aria-hidden="true" tabindex="-1">
+  <i class="fas fa-arrow-up" aria-hidden="true"></i>
+</button>
 <a href="https://wa.me/919999999999?text=Hello%20Sir%20I%20want%20to%20connect%20regarding%20development%20work" 
    class="whatsapp-float"
    target="_blank"
-   title="Chat on WhatsApp">
-    <i class="fab fa-whatsapp"></i>
+   title="Chat on WhatsApp"
+   aria-label="Chat on WhatsApp">
+    <i class="fab fa-whatsapp" aria-hidden="true"></i>
 </a>
+<form id="analyticsCsrfToken" hidden>{% csrf_token %}</form>
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+  (() => {
+    const scrollButton = document.getElementById("scrollToTop");
+    if (!scrollButton) return;
+
+    const updateVisibility = () => {
+      const isVisible = window.scrollY > 280;
+      scrollButton.classList.toggle("is-visible", isVisible);
+      scrollButton.setAttribute("aria-hidden", String(!isVisible));
+      scrollButton.tabIndex = isVisible ? 0 : -1;
+    };
+
+    scrollButton.addEventListener("click", () => {
+      const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      window.scrollTo({ top: 0, behavior: prefersReducedMotion ? "auto" : "smooth" });
+    });
+
+    window.addEventListener("scroll", updateVisibility, { passive: true });
+    updateVisibility();
+  })();
+
+  (() => {
+    const tokenInput = document.querySelector("#analyticsCsrfToken input[name='csrfmiddlewaretoken']");
+    if (!tokenInput) return;
+
+    const endpoint = "{% url 'analytics_event' %}";
+    document.addEventListener("click", (event) => {
+      const link = event.target.closest("a[href]");
+      if (!link) return;
+
+      let action = "";
+      const destination = new URL(link.href, window.location.href);
+      if (destination.hostname === "wa.me" || destination.hostname === "api.whatsapp.com") {
+        action = "whatsapp";
+      } else if (
+        link.classList.contains("scheme-link") ||
+        /\/(services|schemes)(\/|$)/.test(destination.pathname)
+      ) {
+        action = "service_click";
+      }
+
+      if (action) {
+        fetch(endpoint, {
+          method: "POST",
+          credentials: "same-origin",
+          keepalive: true,
+          headers: {
+            "Content-Type": "application/x-www-form-urlencoded",
+            "X-CSRFToken": tokenInput.value
+          },
+          body: new URLSearchParams({ action: action })
+        });
+      }
+    });
+  })();
+</script>
+{% block extra_scripts %}{% endblock %}
 </body>
 </html>

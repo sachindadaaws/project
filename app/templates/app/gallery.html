@@ -1,589 +1,187 @@
 {% extends "app/base.html" %}
-{% load static %}
 
-{% block title %}Gallery - Sachin{% endblock %}
+{% block title %}Akkalkot Photo Gallery | Sachin Kalyanshetti{% endblock %}
+{% block meta_description %}View photographs of public events, constituency visits and development work in Akkalkot.{% endblock %}
 
 {% block content %}
+<main class="managed-gallery">
+    <section class="managed-gallery-hero">
+        <div class="container">
+            <span class="managed-gallery-kicker">Moments from the community</span>
+            <h1>Photo Gallery</h1>
+            <p>Browse events, public visits, and community work. New photographs appear here when added by the administration team.</p>
+            <div class="managed-gallery-counts">
+                <span><i class="fas fa-images me-2" aria-hidden="true"></i>{{ total_images }} image{{ total_images|pluralize }}</span>
+                <span><i class="fas fa-folder-open me-2" aria-hidden="true"></i>{{ category_count }} categor{{ category_count|pluralize:"y,ies" }}</span>
+            </div>
+        </div>
+    </section>
+
+    <section class="managed-gallery-content">
+        <div class="container">
+            <div class="managed-gallery-heading">
+                <span>Explore the collection</span>
+                <h2>People, places, and shared progress</h2>
+                <p>Choose a category or open a photograph to view it at full size.</p>
+            </div>
+
+            {% if galleries %}
+                <div class="managed-gallery-filters" role="group" aria-label="Filter gallery photographs">
+                    <button type="button" class="is-active" data-filter="all" aria-pressed="true">All images</button>
+                    {% for category in categories %}
+                        <button type="button" data-filter="{{ category|slugify }}" aria-pressed="false">{{ category }}</button>
+                    {% endfor %}
+                </div>
+
+                <p class="managed-gallery-result" id="galleryResult" aria-live="polite">Showing {{ total_images }} image{{ total_images|pluralize }}</p>
+                <div class="row g-4" id="managedGalleryGrid">
+                    {% for gallery in galleries %}
+                        <div class="col-sm-6 col-lg-4 managed-gallery-item" data-category="{% if gallery.category %}{{ gallery.category|slugify }}{% else %}general{% endif %}">
+                            <article class="managed-gallery-card">
+                                {% if gallery.image %}
+                                    <button class="managed-gallery-image-link" type="button" data-image-url="{{ gallery.image.url }}" data-image-title="{{ gallery.title }}" data-image-category="{{ gallery.category|default:'General' }}" aria-label="View full image: {{ gallery.title }}" aria-haspopup="dialog">
+                                        <img src="{{ gallery.image.url }}" alt="{{ gallery.title }}" loading="lazy" decoding="async">
+                                        <span class="managed-gallery-zoom" aria-hidden="true"><i class="fas fa-expand"></i></span>
+                                    </button>
+                                {% endif %}
+                                <div class="managed-gallery-caption">
+                                    <span>{{ gallery.category|default:"General" }}</span>
+                                    <h3>{{ gallery.title }}</h3>
+                                </div>
+                            </article>
+                        </div>
+                    {% endfor %}
+                </div>
+                <p class="managed-gallery-empty-filter d-none" id="galleryEmptyFilter">No photographs are available in this category.</p>
+            {% else %}
+                <div class="managed-gallery-empty">
+                    <i class="far fa-images" aria-hidden="true"></i>
+                    <h2>The gallery is being updated</h2>
+                    <p>New photographs will appear here when published by the administration team.</p>
+                </div>
+            {% endif %}
+        </div>
+    </section>
+    <dialog class="managed-gallery-lightbox" id="galleryLightbox" aria-labelledby="galleryLightboxTitle">
+        <div class="managed-gallery-lightbox-inner">
+            <button class="managed-gallery-lightbox-close" type="button" aria-label="Close image preview">
+                <i class="fas fa-times" aria-hidden="true"></i>
+            </button>
+            <img class="managed-gallery-lightbox-image" id="galleryLightboxImage" alt="">
+            <div class="managed-gallery-lightbox-caption">
+                <div>
+                    <span id="galleryLightboxCategory"></span>
+                    <h2 id="galleryLightboxTitle"></h2>
+                </div>
+                <a class="managed-gallery-download" id="galleryLightboxDownload" href="" download>
+                    <i class="fas fa-download" aria-hidden="true"></i>
+                    Download
+                </a>
+            </div>
+        </div>
+    </dialog>
+</main>
 
 <style>
-:root{
-  --lotus:#f37021;
-  --dark:#1f2a33;
-  --light:#f8f9fa;
-}
-
-/* ================= HERO ================= */
-.gallery-hero{
-  background:
-  linear-gradient(rgba(31,42,51,.88),rgba(31,42,51,.88)),
-  url("{% static 'images/s8.jpg' %}") center/cover;
-  min-height:340px;
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  text-align:center;
-  color:white;
-  position:relative;
-}
-
-.hero-overlay{
-  background:rgba(0,0,0,0.45);
-  padding:40px;
-  border-radius:18px;
-  backdrop-filter:blur(4px);
-  max-width:850px;
-}
-
-.hero-overlay h1{
-  font-weight:800;
-}
-
-.hero-overlay p{
-  opacity:0.95;
-}
-
-/* ================= FILTERS ================= */
-.gallery-filter{
-  text-align:center;
-  margin-bottom:40px;
-}
-
-.filter-btn{
-  border:1px solid #ddd;
-  background:white;
-  padding:10px 22px;
-  border-radius:30px;
-  margin:5px;
-  font-weight:600;
-  transition:0.3s;
-}
-
-.filter-btn.active,
-.filter-btn:hover{
-  background:linear-gradient(135deg,#ff9933,#f37021);
-  color:white;
-  border-color:transparent;
-  transform:translateY(-2px);
-}
-
-/* ================= GALLERY CARD ================= */
-.gallery-card{
-  border:none;
-  border-radius:18px;
-  overflow:hidden;
-  background:white;
-  box-shadow:0 10px 30px rgba(0,0,0,0.08);
-  transition:0.4s;
-  position:relative;
-  height:100%;
-}
-
-.gallery-card:hover{
-  transform:translateY(-8px);
-  box-shadow:0 20px 45px rgba(0,0,0,0.16);
-}
-
-.img-wrapper{
-  position:relative;
-  overflow:hidden;
-}
-
-.gallery-card img{
-  width:100%;
-  height:260px;
-  object-fit:cover;
-  transition:0.5s;
-}
-
-.gallery-card:hover img{
-  transform:scale(1.08);
-}
-
-/* ================= OVERLAY ================= */
-.gallery-overlay{
-  position:absolute;
-  bottom:0;
-  left:0;
-  width:100%;
-  padding:20px;
-  background:linear-gradient(to top,rgba(0,0,0,0.85),transparent);
-  color:white;
-  opacity:0;
-  transition:0.4s;
-}
-
-.gallery-card:hover .gallery-overlay{
-  opacity:1;
-}
-
-.gallery-overlay h6{
-  font-weight:700;
-  margin-bottom:5px;
-}
-
-.gallery-overlay p{
-  font-size:13px;
-  margin-bottom:0;
-  opacity:0.9;
-}
-
-/* ================= ACTION BUTTONS ================= */
-.gallery-actions{
-  position:absolute;
-  top:12px;
-  right:12px;
-  display:flex;
-  gap:10px;
-}
-
-.action-btn{
-  width:40px;
-  height:40px;
-  border-radius:50%;
-  background:rgba(0,0,0,0.6);
-  color:white;
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  text-decoration:none;
-  transition:0.3s;
-}
-
-.action-btn:hover{
-  background:var(--lotus);
-  color:white;
-  transform:scale(1.08);
-}
-
-/* ================= STATS ================= */
-.gallery-stats{
-  background:white;
-  border-radius:18px;
-  padding:30px;
-  margin-bottom:45px;
-  box-shadow:0 8px 24px rgba(0,0,0,0.08);
-}
-
-.stat-box{
-  text-align:center;
-}
-
-.stat-box h3{
-  color:var(--lotus);
-  font-weight:800;
-}
-
-.stat-box p{
-  margin:0;
-  color:#666;
-}
-
-/* ================= BUTTON ================= */
-.view-btn{
-  background:linear-gradient(135deg,#ff9933,#f37021);
-  border:none;
-  color:white;
-  padding:13px 32px;
-  border-radius:10px;
-  font-weight:700;
-  transition:0.3s;
-}
-
-.view-btn:hover{
-  transform:translateY(-3px);
-  color:white;
-  box-shadow:0 12px 25px rgba(243,112,33,0.3);
-}
-
-/* ================= LIGHTBOX ================= */
-.gallery-card{
-  cursor:pointer;
-}
-
-/* ================= RESPONSIVE ================= */
-@media(max-width:768px){
-
-  .gallery-card img{
-    height:220px;
-  }
-
-  .hero-overlay{
-    padding:25px;
-  }
-
-  .gallery-hero{
-    min-height:280px;
-  }
-
-}
+    .managed-gallery { --gallery-accent: #f37021; color: #1d2b34; background: #f7f9fa; }
+    .managed-gallery-hero { padding: clamp(4rem, 8vw, 7rem) 0; color: #fff; text-align: center; background: radial-gradient(ellipse at 85% 15%, rgba(243,112,33,.2), transparent 35%), linear-gradient(125deg,#17242c,#263c49 58%,#1b2b35); }
+    .managed-gallery-kicker { color: #ffd1ad; font-size: .78rem; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; }
+    .managed-gallery-hero h1 { margin: 12px 0; color: #fff; font-size: clamp(2.6rem,6vw,4.7rem); font-weight: 800; letter-spacing: -.04em; }
+    .managed-gallery-hero p { max-width: 720px; margin: 0 auto; color: rgba(255,255,255,.82); line-height: 1.7; }
+    .managed-gallery-counts { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-top: 24px; }
+    .managed-gallery-counts span { padding: 8px 14px; border: 1px solid rgba(255,255,255,.24); border-radius: 999px; font-size: .9rem; }
+    .managed-gallery-content { padding: clamp(3rem,7vw,5rem) 0; }
+    .managed-gallery-heading { max-width: 700px; margin: 0 auto 24px; text-align: center; }
+    .managed-gallery-heading > span { color: var(--gallery-accent); font-size: .76rem; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; }
+    .managed-gallery-heading h2 { margin: 8px 0; font-size: clamp(1.7rem,3vw,2.4rem); font-weight: 800; }
+    .managed-gallery-heading p, .managed-gallery-result { color: #687985; }
+    .managed-gallery-filters { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin: 22px 0 12px; }
+    .managed-gallery-filters button { padding: 9px 16px; border: 1px solid #dfe5e9; border-radius: 999px; background: #fff; color: #40515d; font-weight: 600; }
+    .managed-gallery-filters button.is-active, .managed-gallery-filters button:hover { border-color: var(--gallery-accent); background: var(--gallery-accent); color: #fff; }
+    .managed-gallery-result { margin-bottom: 16px; text-align: center; font-size: .9rem; }
+    .managed-gallery-card { height: 100%; overflow: hidden; border: 1px solid #e7edf1; border-radius: 16px; background: #fff; box-shadow: 0 5px 18px rgba(27,48,62,.05); transition: transform .18s ease, box-shadow .18s ease; }
+    .managed-gallery-card:hover { transform: translateY(-3px); box-shadow: 0 12px 28px rgba(27,48,62,.12); }
+    .managed-gallery-image-link { position: relative; display: block; width: 100%; padding: 0; overflow: hidden; border: 0; background: #e9eef1; text-align: left; cursor: zoom-in; }
+    .managed-gallery-image-link img { display: block; width: 100%; height: 245px; object-fit: cover; transition: transform .25s ease; }
+    .managed-gallery-card:hover .managed-gallery-image-link img { transform: scale(1.035); }
+    .managed-gallery-zoom { position: absolute; right: 12px; bottom: 12px; display: grid; width: 38px; height: 38px; place-items: center; border-radius: 50%; background: rgba(24,39,51,.82); color: #fff; }
+    .managed-gallery-caption { padding: 15px 17px 16px; }
+    .managed-gallery-caption > span { color: var(--gallery-accent); font-size: .75rem; font-weight: 700; text-transform: uppercase; }
+    .managed-gallery-caption h3 { overflow: hidden; margin: 4px 0; font-size: 1rem; font-weight: 700; text-overflow: ellipsis; white-space: nowrap; }
+    .managed-gallery-lightbox { position: fixed; width: min(94vw, 1080px); max-width: none; max-height: 92vh; padding: 0; overflow: auto; border: 1px solid rgba(255,255,255,.14); border-radius: 20px; background: #17242c; box-shadow: 0 28px 80px rgba(0,0,0,.45); color: #fff; }
+    .managed-gallery-lightbox::backdrop { background: rgba(8,15,20,.82); backdrop-filter: blur(5px); }
+    .managed-gallery-lightbox-inner { position: relative; }
+    .managed-gallery-lightbox-image { display: block; width: 100%; max-height: 72vh; object-fit: contain; background: #0e171c; }
+    .managed-gallery-lightbox-close { position: absolute; top: 14px; right: 14px; z-index: 2; display: grid; width: 42px; height: 42px; place-items: center; border: 1px solid rgba(255,255,255,.26); border-radius: 50%; background: rgba(20,31,39,.8); color: #fff; cursor: pointer; }
+    .managed-gallery-lightbox-caption { display: flex; align-items: center; justify-content: space-between; gap: 18px; padding: 20px 24px; }
+    .managed-gallery-lightbox-caption span { color: #ffc08e; font-size: .7rem; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; }
+    .managed-gallery-lightbox-caption h2 { margin: 4px 0 0; color: #fff; font-size: 1.25rem; font-weight: 800; }
+    .managed-gallery-download { display: inline-flex; flex: 0 0 auto; align-items: center; gap: 8px; padding: 10px 14px; border: 1px solid rgba(255,255,255,.2); border-radius: 11px; color: #fff; font-size: .85rem; font-weight: 700; text-decoration: none; }
+    .managed-gallery-download:hover { border-color: var(--gallery-accent); background: rgba(243,112,33,.15); color: #fff; }
+    .managed-gallery-lightbox-close:focus-visible, .managed-gallery-download:focus-visible, .managed-gallery-image-link:focus-visible { outline: 3px solid #f37021; outline-offset: 3px; }
+    .managed-gallery-empty, .managed-gallery-empty-filter { padding: 48px 20px; border: 1px dashed #cfd9df; border-radius: 16px; background: #fff; color: #687985; text-align: center; }
+    .managed-gallery-empty i { margin-bottom: 14px; color: var(--gallery-accent); font-size: 2rem; }
+    .managed-gallery-empty h2 { color: #1d2b34; font-size: 1.25rem; font-weight: 700; }
+    .managed-gallery-empty p { margin: 0; }
+    @media (max-width: 575.98px) {
+        .managed-gallery-image-link img { height: 215px; }
+        .managed-gallery-lightbox-caption { align-items: flex-start; flex-direction: column; padding: 18px; }
+    }
 </style>
 
-<!-- ================= HERO ================= -->
-<section class="gallery-hero">
-
-  <div class="container">
-
-    <div class="hero-overlay">
-
-      <h1 class="display-5 mb-3">
-        Photo Gallery
-      </h1>
-
-      <p class="lead">
-        Explore memorable moments, development initiatives,
-        public events, social activities, and constituency programs
-        across Maharashtra.
-      </p>
-
-    </div>
-
-  </div>
-
-</section>
-
-<!-- ================= GALLERY SECTION ================= -->
-<section class="py-5 bg-light">
-
-<div class="container">
-
-  <!-- ================= STATS ================= -->
-  <div class="gallery-stats">
-
-    <div class="row">
-
-      <div class="col-md-3 col-6 mb-3 mb-md-0">
-        <div class="stat-box">
-          <h3>500+</h3>
-          <p>Public Events</p>
-        </div>
-      </div>
-
-      <div class="col-md-3 col-6 mb-3 mb-md-0">
-        <div class="stat-box">
-          <h3>120+</h3>
-          <p>Development Works</p>
-        </div>
-      </div>
-
-      <div class="col-md-3 col-6">
-        <div class="stat-box">
-          <h3>50K+</h3>
-          <p>Citizens Reached</p>
-        </div>
-      </div>
-
-      <div class="col-md-3 col-6">
-        <div class="stat-box">
-          <h3>300+</h3>
-          <p>Community Programs</p>
-        </div>
-      </div>
-
-    </div>
-
-  </div>
-
-  <!-- ================= FILTERS ================= -->
-  <div class="gallery-filter">
-
-    <button class="filter-btn active" data-filter="all">
-      All
-    </button>
-
-    <button class="filter-btn" data-filter="events">
-      Events
-    </button>
-
-    <button class="filter-btn" data-filter="development">
-      Development
-    </button>
-
-    <button class="filter-btn" data-filter="meetings">
-      Public Meetings
-    </button>
-
-    <button class="filter-btn" data-filter="social">
-      Social Work
-    </button>
-
-    <button class="filter-btn" data-filter="campaigns">
-      Campaigns
-    </button>
-
-  </div>
-
-  <!-- ================= GALLERY GRID ================= -->
-  <div class="row g-4">
-
-    <!-- IMAGE 1 -->
-    <div class="col-lg-3 col-md-4 col-sm-6 gallery-item"
-         data-category="events">
-
-      <div class="gallery-card">
-
-        <div class="img-wrapper">
-
-          <img src="{% static 'images/g1.jpg' %}"
-               alt="Gallery Image">
-
-          <!-- ACTIONS -->
-          <div class="gallery-actions">
-
-            <a href="{% static 'images/g1.jpg' %}"
-               download
-               class="action-btn">
-
-              <i class="bi bi-download"></i>
-
-            </a>
-
-          </div>
-
-          <!-- OVERLAY -->
-          <div class="gallery-overlay">
-
-            <h6>
-              Public Event
-            </h6>
-
-            <p>
-              Community gathering and citizen interaction program
-            </p>
-
-          </div>
-
-        </div>
-
-      </div>
-
-    </div>
-
-    <!-- IMAGE 2 -->
-    <div class="col-lg-3 col-md-4 col-sm-6 gallery-item"
-         data-category="development">
-
-      <div class="gallery-card">
-
-        <div class="img-wrapper">
-
-          <img src="{% static 'images/g2.jpg' %}"
-               alt="Gallery Image">
-
-          <div class="gallery-actions">
-
-            <a href="{% static 'images/g2.jpg' %}"
-               download
-               class="action-btn">
-
-              <i class="bi bi-download"></i>
-
-            </a>
-
-          </div>
-
-          <div class="gallery-overlay">
-
-            <h6>
-              Development Work
-            </h6>
-
-            <p>
-              Infrastructure and public welfare initiative
-            </p>
-
-          </div>
-
-        </div>
-
-      </div>
-
-    </div>
-
-    <!-- IMAGE 3 -->
-    <div class="col-lg-3 col-md-4 col-sm-6 gallery-item"
-         data-category="meetings">
-
-      <div class="gallery-card">
-
-        <div class="img-wrapper">
-
-          <img src="{% static 'images/g3.jpg' %}"
-               alt="Gallery Image">
-
-          <div class="gallery-actions">
-
-            <a href="{% static 'images/g3.jpg' %}"
-               download
-               class="action-btn">
-
-              <i class="bi bi-download"></i>
-
-            </a>
-
-          </div>
-
-          <div class="gallery-overlay">
-
-            <h6>
-              Citizen Meeting
-            </h6>
-
-            <p>
-              Discussion with local residents and representatives
-            </p>
-
-          </div>
-
-        </div>
-
-      </div>
-
-    </div>
-
-    <!-- IMAGE 4 -->
-    <div class="col-lg-3 col-md-4 col-sm-6 gallery-item"
-         data-category="social">
-
-      <div class="gallery-card">
-
-        <div class="img-wrapper">
-
-          <img src="{% static 'images/g4.jpg' %}"
-               alt="Gallery Image">
-
-          <div class="gallery-actions">
-
-            <a href="{% static 'images/g4.jpg' %}"
-               download
-               class="action-btn">
-
-              <i class="bi bi-download"></i>
-
-            </a>
-
-          </div>
-
-          <div class="gallery-overlay">
-
-            <h6>
-              Social Welfare
-            </h6>
-
-            <p>
-              Public support and welfare distribution activity
-            </p>
-
-          </div>
-
-        </div>
-
-      </div>
-
-    </div>
-
-    <!-- LOOP REMAINING -->
-    {% for i in "5678910111213141516" %}
-
-    <div class="col-lg-3 col-md-4 col-sm-6 gallery-item d-none"
-         data-category="campaigns">
-
-      <div class="gallery-card">
-
-        <div class="img-wrapper">
-
-          <img src="{% static 'images/g'|add:i|add:'.jpg' %}"
-               alt="Gallery Image">
-
-          <div class="gallery-actions">
-
-            <a href="{% static 'images/g'|add:i|add:'.jpg' %}"
-               download
-               class="action-btn">
-
-              <i class="bi bi-download"></i>
-
-            </a>
-
-          </div>
-
-          <div class="gallery-overlay">
-
-            <h6>
-              Campaign Activity
-            </h6>
-
-            <p>
-              Public outreach and constituency engagement
-            </p>
-
-          </div>
-
-        </div>
-
-      </div>
-
-    </div>
-
-    {% endfor %}
-
-  </div>
-
-  <!-- ================= BUTTON ================= -->
-  <div class="text-center mt-5">
-
-    <button id="viewAllBtn"
-            class="btn view-btn">
-
-      View All Images
-
-    </button>
-
-  </div>
-
-</div>
-</section>
-
-<!-- ================= SCRIPT ================= -->
 <script>
+    (function () {
+        var lightbox = document.getElementById("galleryLightbox");
+        var lightboxImage = document.getElementById("galleryLightboxImage");
+        var lightboxTitle = document.getElementById("galleryLightboxTitle");
+        var lightboxCategory = document.getElementById("galleryLightboxCategory");
+        var downloadLink = document.getElementById("galleryLightboxDownload");
+        var closeButton = document.querySelector(".managed-gallery-lightbox-close");
 
-/* VIEW ALL */
-document.getElementById('viewAllBtn').addEventListener('click', function(){
+        document.querySelectorAll(".managed-gallery-image-link").forEach(function (button) {
+            button.addEventListener("click", function () {
+                var imageUrl = button.dataset.imageUrl;
+                lightboxImage.src = imageUrl;
+                lightboxImage.alt = button.dataset.imageTitle;
+                lightboxTitle.textContent = button.dataset.imageTitle;
+                lightboxCategory.textContent = button.dataset.imageCategory;
+                downloadLink.href = imageUrl + (imageUrl.indexOf("?") === -1 ? "?" : "&") + "download=1";
+                downloadLink.download = imageUrl.split("/").pop() || "gallery-image";
+                lightbox.showModal();
+            });
+        });
 
-  document.querySelectorAll('.gallery-item.d-none').forEach(el => {
-      el.classList.remove('d-none');
-  });
+        closeButton.addEventListener("click", function () {
+            lightbox.close();
+        });
+        lightbox.addEventListener("click", function (event) {
+            if (event.target === lightbox) lightbox.close();
+        });
 
-  this.style.display = 'none';
+        var filterButtons = document.querySelectorAll(".managed-gallery-filters button");
+        var items = document.querySelectorAll(".managed-gallery-item");
+        var result = document.getElementById("galleryResult");
+        var empty = document.getElementById("galleryEmptyFilter");
 
-});
+        filterButtons.forEach(function (button) {
+            button.addEventListener("click", function () {
+                var filter = button.dataset.filter;
+                var visibleCount = 0;
 
-/* FILTER */
-const filterBtns = document.querySelectorAll(".filter-btn");
-const galleryItems = document.querySelectorAll(".gallery-item");
-
-filterBtns.forEach(btn => {
-
-  btn.addEventListener("click", () => {
-
-    filterBtns.forEach(b => b.classList.remove("active"));
-    btn.classList.add("active");
-
-    const filter = btn.getAttribute("data-filter");
-
-    galleryItems.forEach(item => {
-
-      if(filter === "all" || item.dataset.category === filter){
-          item.style.display = "block";
-      }else{
-          item.style.display = "none";
-      }
-
-    });
-
-  });
-
-});
-
+                filterButtons.forEach(function (item) {
+                    var active = item === button;
+                    item.classList.toggle("is-active", active);
+                    item.setAttribute("aria-pressed", String(active));
+                });
+                items.forEach(function (item) {
+                    var visible = filter === "all" || item.dataset.category === filter;
+                    item.classList.toggle("d-none", !visible);
+                    if (visible) visibleCount += 1;
+                });
+                result.textContent = "Showing " + visibleCount + " image" + (visibleCount === 1 ? "" : "s");
+                empty.classList.toggle("d-none", visibleCount > 0);
+            });
+        });
+    }());
 </script>
-
 {% endblock %}

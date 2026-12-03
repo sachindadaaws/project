@@ -24,50 +24,32 @@ Manage Website Contact Messages
 
         <form method="GET">
 
-            <div class="row mb-4">
-
-                <div class="col-md-6">
-
-                    <input
-                        type="text"
-                        name="search"
-                        value="{{ request.GET.search }}"
-                        class="form-control"
-                        placeholder="Search Name, Email or Subject">
-
+            <div class="row g-3 mb-4 align-items-end">
+                <div class="col-lg-5">
+                    <label class="form-label small fw-semibold" for="contactSearch">Search messages</label>
+                    <input id="contactSearch" type="search" name="search" value="{{ request.GET.search }}" class="form-control" placeholder="Name, email, phone, subject or message">
                 </div>
-
-                <div class="col-md-3">
-
-                    <select
-                        name="status"
-                        class="form-select">
-
-                        <option value="">All Status</option>
-
-                        <option value="Unread">Unread</option>
-
-                        <option value="Read">Read</option>
-
-                        <option value="Replied">Replied</option>
-
+                <div class="col-sm-6 col-lg-3">
+                    <label class="form-label small fw-semibold" for="contactStatus">Status</label>
+                    <select id="contactStatus" name="status" class="form-select" data-auto-submit>
+                        <option value="">All statuses</option>
+                        <option value="Unread" {% if request.GET.status == "Unread" %}selected{% endif %}>Unread</option>
+                        <option value="Read" {% if request.GET.status == "Read" %}selected{% endif %}>Read</option>
+                        <option value="Replied" {% if request.GET.status == "Replied" %}selected{% endif %}>Replied</option>
                     </select>
-
                 </div>
-
-                <div class="col-md-3">
-
-                    <button class="btn btn-primary w-100">
-
-                        Search
-
-                    </button>
-
+                <div class="col-sm-6 col-lg-2">
+                    <label class="form-label small fw-semibold" for="contactDate">Received on</label>
+                    <input id="contactDate" type="date" name="date" value="{{ request.GET.date }}" class="form-control" data-auto-submit>
                 </div>
-
+                <div class="col-lg-2 d-flex gap-2">
+                    <button type="submit" class="btn btn-warning flex-grow-1">Filter</button>
+                    <a class="btn btn-outline-secondary" href="{% url 'contact_list' %}" aria-label="Clear filters" title="Clear filters"><i class="fa-solid fa-rotate"></i></a>
+                </div>
             </div>
-
         </form>
+
+        <p class="text-muted">{{ filtered_count }} message{{ filtered_count|pluralize }} shown · {{ unread_count }} unread in total</p>
 
         <div class="table-responsive">
 

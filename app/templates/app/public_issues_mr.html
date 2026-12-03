@@ -1,615 +1,964 @@
 {% extends 'app/base_mr.html' %}
 {% load static %}
 
-{% block title %}सार्वजनिक समस्या व अभिप्राय{% endblock %}
+{% block title %}जनतेच्या समस्या नोंदवा | सचिन कल्याणशेट्टी, अक्कलकोट{% endblock %}
+{% block meta_description %}अक्कलकोटमधील स्थानिक समस्या किंवा विकासकामांबाबतची सूचना सचिन कल्याणशेट्टी यांच्या कार्यालयाकडे नोंदवा.{% endblock %}
 
 {% block content %}
-
 <style>
-:root{
-  --lotus:#f37021;
-  --dark:#1f2a33;
-  --light:#f8f9fa;
-}
-
-/* ================= HERO ================= */
-.issue-hero{
-  background:
-    linear-gradient(rgba(31,42,51,.88),rgba(31,42,51,.88)),
-    url("{% static 'images/s8.jpg' %}") center/cover;
-  color:white;
-  padding:90px 0;
-  text-align:center;
-}
-
-.issue-hero h1{
-  font-size:42px;
-  font-weight:800;
-  margin-bottom:15px;
-}
-
-.issue-hero p{
-  font-size:18px;
-  opacity:.95;
-}
-
-/* ================= LAYOUT ================= */
-.survey-wrapper{
-  display:flex;
-  gap:30px;
-  margin-top:40px;
-  align-items:flex-start;
-}
-
-/* ================= LEFT CARD ================= */
-.left-card{
-  flex:1;
-  background:#fff;
-  padding:30px;
-  border-radius:18px;
-  box-shadow:0 10px 30px rgba(0,0,0,0.08);
-  position:sticky;
-  top:20px;
-  align-self:flex-start;
-  transition:0.3s ease;
-}
-
-.left-card:hover{
-  transform:translateY(-5px);
-  box-shadow:0 15px 35px rgba(0,0,0,0.12);
-}
-
-.left-card h3{
-  color:var(--lotus);
-  font-weight:700;
-  margin-bottom:18px;
-}
-
-.left-card p{
-  color:#555;
-  line-height:1.8;
-  margin-bottom:14px;
-  font-size:15px;
-}
-
-.info-box{
-  background:#fff7f1;
-  border-left:4px solid var(--lotus);
-  padding:15px;
-  border-radius:10px;
-  margin-top:20px;
-}
-
-.info-box h6{
-  color:var(--lotus);
-  font-weight:700;
-}
-
-/* ================= RIGHT CARD ================= */
-.right-card{
-  flex:2;
-  background:#fff;
-  padding:35px;
-  border-radius:18px;
-  box-shadow:0 10px 30px rgba(0,0,0,0.08);
-  transition:0.3s ease;
-}
-
-.right-card:hover{
-  box-shadow:0 15px 40px rgba(0,0,0,0.12);
-}
-
-/* ================= HEADINGS ================= */
-.form-title{
-  color:var(--dark);
-  font-weight:800;
-  margin-bottom:5px;
-}
-
-.form-subtitle{
-  color:#666;
-  margin-bottom:30px;
-}
-
-.section-heading{
-  color:var(--lotus);
-  font-weight:700;
-  margin-top:25px;
-  margin-bottom:20px;
-  border-left:5px solid var(--lotus);
-  padding-left:12px;
-}
-
-/* ================= LABELS ================= */
-label{
-  font-weight:700;
-  margin-top:14px;
-  color:var(--dark);
-}
-
-/* ================= INPUTS ================= */
-.form-control,
-.form-select{
-  border-radius:12px;
-  padding:12px 14px;
-  border:1px solid #ddd;
-  margin-top:8px;
-  transition:0.3s ease;
-  box-shadow:none;
-}
-
-.form-control:hover,
-.form-select:hover{
-  border-color:var(--lotus);
-}
-
-.form-control:focus,
-.form-select:focus{
-  border-color:var(--lotus);
-  box-shadow:0 0 0 0.20rem rgba(243,112,33,0.18);
-}
-
-/* ================= QUESTION BLOCK ================= */
-.question-block{
-  background:#fafafa;
-  border-radius:14px;
-  padding:20px;
-  margin-top:20px;
-  border:1px solid #eee;
-  transition:0.3s ease;
-}
-
-.question-block:hover{
-  border-color:#ffd5bb;
-  background:#fffdfc;
-  transform:translateY(-2px);
-}
-
-/* ================= RADIO BUTTONS ================= */
-.form-check{
-  margin-bottom:10px;
-  padding-left:5px;
-}
-
-.form-check input[type="radio"]{
-  accent-color:var(--lotus);
-  width:18px;
-  height:18px;
-  margin-right:10px;
-  cursor:pointer;
-}
-
-.form-check label{
-  font-weight:500;
-  cursor:pointer;
-  margin:0;
-  color:#444;
-}
-
-/* ================= HR ================= */
-.custom-divider{
-  border:none;
-  height:1px;
-  background:linear-gradient(to right,transparent,#ddd,transparent);
-  margin:30px 0;
-}
-
-/* ================= BUTTON ================= */
-.submit-btn{
-  background:linear-gradient(135deg,#ff9933,#f37021);
-  border:none;
-  color:white;
-  padding:14px;
-  border-radius:12px;
-  font-weight:700;
-  font-size:16px;
-  transition:0.3s ease;
-  width:100%;
-}
-
-.submit-btn:hover{
-  transform:translateY(-2px);
-  opacity:0.95;
-  box-shadow:0 10px 20px rgba(243,112,33,0.25);
-}
-
-/* ================= RESPONSIVE ================= */
-@media(max-width:992px){
-
-  .survey-wrapper{
-    flex-direction:column;
+  .issues-page {
+    --issue-navy: #172a3a;
+    --issue-ink: #22313b;
+    --issue-muted: #687782;
+    --issue-saffron: #f37021;
+    --issue-border: #e4e9ed;
+    font-family: "Nirmala UI", "Noto Sans Devanagari", Mangal, sans-serif;
+    line-height: 1.7;
+    background: #f5f7f8;
+    color: var(--issue-ink);
   }
 
-  .left-card,
-  .right-card{
-    width:100%;
+  .issues-page h1,
+  .issues-page h2,
+  .issues-page h3 {
+    font-family: "Nirmala UI", "Noto Sans Devanagari", Mangal, sans-serif;
+    text-wrap: balance;
   }
 
-  .left-card{
-    position:relative;
-    top:0;
+  .issue-hero {
+    position: relative;
+    overflow: hidden;
+    padding: clamp(3.5rem, 8vw, 6rem) 0;
+    background:
+      linear-gradient(110deg, rgba(20, 38, 52, 0.96), rgba(27, 45, 59, 0.82)),
+      url("{% static 'images/s8.jpg' %}") center 42% / cover;
+    color: #fff;
   }
 
-}
-
-@media(max-width:768px){
-
-  .issue-hero{
-    padding:70px 0;
+  .issue-hero::after {
+    position: absolute;
+    right: -80px;
+    bottom: -180px;
+    width: 380px;
+    height: 380px;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 50%;
+    content: "";
+    pointer-events: none;
   }
 
-  .issue-hero h1{
-    font-size:32px;
+  .issue-hero-content {
+    position: relative;
+    z-index: 1;
+    max-width: 850px;
   }
 
-  .right-card{
-    padding:25px;
+  .issue-eyebrow,
+  .guide-kicker,
+  .survey-kicker {
+    color: #f37021;
+    font-size: 0.8rem;
+    font-weight: 800;
+    letter-spacing: 0.04em;
   }
 
-}
+  .issue-eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    margin-bottom: 15px;
+    color: #ffd2b5;
+  }
+
+  .issue-eyebrow::before {
+    width: 27px;
+    height: 2px;
+    background: var(--issue-saffron);
+    content: "";
+  }
+
+  .issue-hero h1 {
+    max-width: 790px;
+    margin: 0 0 16px;
+    font-size: clamp(2rem, 5vw, 3.5rem);
+    font-weight: 800;
+    letter-spacing: -0.025em;
+    line-height: 1.25;
+  }
+
+  .issue-hero p {
+    max-width: 700px;
+    margin: 0;
+    color: rgba(255, 255, 255, 0.86);
+    font-size: clamp(1rem, 2vw, 1.12rem);
+  }
+
+  .issue-hero-notes {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px 22px;
+    margin-top: 24px;
+    color: rgba(255, 255, 255, 0.9);
+    font-size: 0.9rem;
+    font-weight: 600;
+  }
+
+  .issue-hero-notes span {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .issue-hero-notes i {
+    color: #ffad70;
+  }
+
+  .issue-content {
+    padding-top: clamp(2rem, 5vw, 3.75rem);
+    padding-bottom: clamp(3rem, 7vw, 5rem);
+  }
+
+  .issue-guide,
+  .survey-card {
+    border: 1px solid rgba(30, 48, 61, 0.07);
+    border-radius: 20px;
+    background: #fff;
+    box-shadow: 0 14px 40px rgba(27, 43, 55, 0.07);
+  }
+
+  .issue-guide {
+    position: sticky;
+    top: 24px;
+    padding: clamp(1.3rem, 3vw, 2rem);
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+  }
+
+  .issue-guide:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 18px 44px rgba(27, 43, 55, 0.11);
+  }
+
+  .issue-guide h2 {
+    margin: 10px 0 12px;
+    color: var(--issue-navy);
+    font-size: 1.5rem;
+    font-weight: 800;
+    line-height: 1.4;
+  }
+
+  .issue-guide-intro {
+    margin: 0;
+    color: var(--issue-muted);
+    font-size: 0.95rem;
+  }
+
+  .guide-list {
+    display: grid;
+    gap: 18px;
+    margin: 24px 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .guide-list li {
+    display: grid;
+    grid-template-columns: 39px 1fr;
+    gap: 12px;
+    align-items: start;
+  }
+
+  .guide-icon {
+    display: grid;
+    width: 39px;
+    height: 39px;
+    place-items: center;
+    border-radius: 12px;
+    background: #fff1e8;
+    color: var(--issue-saffron);
+    font-size: 1rem;
+  }
+
+  .guide-list strong {
+    display: block;
+    margin: 1px 0 4px;
+    color: var(--issue-navy);
+    font-size: 0.92rem;
+  }
+
+  .guide-list span {
+    display: block;
+    color: var(--issue-muted);
+    font-size: 0.84rem;
+    line-height: 1.6;
+  }
+
+  .privacy-note {
+    padding: 15px;
+    border: 1px solid #f5dfd0;
+    border-radius: 13px;
+    background: #fff9f5;
+    color: #665348;
+    font-size: 0.83rem;
+  }
+
+  .privacy-note i {
+    margin-right: 5px;
+    color: var(--issue-saffron);
+  }
+
+  .survey-card {
+    padding: clamp(1.25rem, 4vw, 2.4rem);
+    transition: box-shadow 0.25s ease;
+  }
+
+  .survey-card:hover {
+    box-shadow: 0 18px 46px rgba(27, 43, 55, 0.1);
+  }
+
+  .survey-card-header {
+    margin-bottom: 23px;
+  }
+
+  .survey-card-header h2 {
+    margin: 8px 0;
+    color: var(--issue-navy);
+    font-size: clamp(1.5rem, 3vw, 2rem);
+    font-weight: 800;
+    line-height: 1.35;
+  }
+
+  .survey-card-header p {
+    margin: 0;
+    color: var(--issue-muted);
+    font-size: 0.94rem;
+  }
+
+  .survey-progress {
+    margin-bottom: 25px;
+    padding: 15px 16px;
+    border: 1px solid var(--issue-border);
+    border-radius: 14px;
+    background: #fbfcfd;
+  }
+
+  .survey-progress-meta {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 9px;
+    color: var(--issue-navy);
+    font-size: 0.85rem;
+    font-weight: 750;
+  }
+
+  .survey-progress-meta span:last-child {
+    color: var(--issue-muted);
+  }
+
+  .survey-progress .progress {
+    height: 7px;
+    border-radius: 99px;
+    background: #e9edf0;
+  }
+
+  .survey-progress .progress-bar {
+    border-radius: inherit;
+    background: linear-gradient(90deg, #f8a15f, var(--issue-saffron));
+    transition: width 0.3s ease;
+  }
+
+  .survey-step {
+    --step-accent: #d97732;
+    --step-tint: #fff8f2;
+    --step-border: #f1ddce;
+    margin-bottom: 24px;
+    padding: clamp(1rem, 2.5vw, 1.35rem);
+    border: 1px solid var(--step-border);
+    border-radius: 17px;
+    background: var(--step-tint);
+  }
+
+  .survey-step[data-step-panel="1"] {
+    --step-accent: #39768b;
+    --step-tint: #f3f8fa;
+    --step-border: #dbe8ed;
+  }
+
+  .survey-step[data-step-panel="2"] {
+    --step-accent: #49755c;
+    --step-tint: #f3f8f4;
+    --step-border: #dce9df;
+  }
+
+  .survey-step[hidden] {
+    display: none !important;
+  }
+
+  .step-heading {
+    display: flex;
+    align-items: flex-start;
+    gap: 13px;
+    margin-bottom: 19px;
+  }
+
+  .step-number {
+    display: grid;
+    flex: 0 0 40px;
+    width: 40px;
+    height: 40px;
+    place-items: center;
+    border-radius: 13px;
+    background: var(--step-accent);
+    color: #fff;
+    font-size: 0.83rem;
+    font-weight: 800;
+  }
+
+  .step-heading h3 {
+    margin: 1px 0 4px;
+    color: var(--issue-navy);
+    font-size: 1.18rem;
+    font-weight: 800;
+  }
+
+  .step-heading p {
+    margin: 0;
+    color: var(--issue-muted);
+    font-size: 0.87rem;
+  }
+
+  .survey-field label,
+  .survey-question {
+    display: block;
+    margin-bottom: 8px;
+    color: var(--issue-ink);
+    font-size: 0.94rem;
+    font-weight: 750;
+  }
+
+  .required-mark {
+    color: #c34a18;
+  }
+
+  .optional-mark {
+    margin-left: 4px;
+    color: #77838b;
+    font-size: 0.76rem;
+    font-weight: 500;
+  }
+
+  .issues-page .form-control,
+  .issues-page .form-select {
+    min-height: 47px;
+    border-color: #dce3e8;
+    border-radius: 11px;
+    color: var(--issue-ink);
+    font-family: inherit;
+    font-size: 0.93rem;
+  }
+
+  .issues-page textarea.form-control {
+    min-height: 100px;
+    resize: vertical;
+  }
+
+  .issues-page .form-control:focus,
+  .issues-page .form-select:focus {
+    border-color: var(--issue-saffron);
+    box-shadow: 0 0 0 0.2rem rgba(243, 112, 33, 0.14);
+  }
+
+  .field-help {
+    display: block;
+    margin-top: 6px;
+    color: var(--issue-muted);
+    font-size: 0.8rem;
+  }
+
+  .question-card {
+    margin-top: 16px;
+    padding: 16px;
+    border: 1px solid var(--step-border);
+    border-radius: 14px;
+    background: rgba(255, 255, 255, 0.9);
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+  }
+
+  .question-card:focus-within {
+    border-color: var(--step-accent);
+    box-shadow: 0 0 0 3px rgba(35, 57, 70, 0.06);
+  }
+
+  .question-card .survey-question {
+    margin-bottom: 12px;
+    line-height: 1.55;
+  }
+
+  .choice-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 9px;
+  }
+
+  .choice-option {
+    display: flex;
+    min-height: 43px;
+    align-items: center;
+    gap: 9px;
+    padding: 9px 11px;
+    border: 1px solid #e8ecef;
+    border-radius: 10px;
+    background: #fbfcfd;
+    transition: border-color 0.2s ease, background-color 0.2s ease;
+  }
+
+  .choice-option:has(input:checked) {
+    border-color: var(--step-accent);
+    background: var(--step-tint);
+  }
+
+  .choice-option .form-check-input {
+    flex: 0 0 auto;
+    width: 1rem;
+    height: 1rem;
+    margin: 0;
+    accent-color: var(--issue-saffron);
+    cursor: pointer;
+  }
+
+  .choice-option .form-check-label {
+    margin: 0;
+    color: #42515b;
+    cursor: pointer;
+    font-size: 0.85rem;
+    line-height: 1.5;
+  }
+
+  .survey-actions {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    margin-top: 24px;
+    padding-top: 19px;
+    border-top: 1px solid var(--issue-border);
+  }
+
+  .survey-action {
+    display: inline-flex;
+    min-height: 47px;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    padding: 10px 19px;
+    border: 1px solid transparent;
+    border-radius: 11px;
+    font-family: inherit;
+    font-size: 0.9rem;
+    font-weight: 750;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+  }
+
+  .survey-action:hover {
+    transform: translateY(-1px);
+  }
+
+  .survey-action-secondary {
+    border-color: #dce3e8;
+    background: #fff;
+    color: var(--issue-navy);
+  }
+
+  .survey-action-primary {
+    margin-left: auto;
+    background: linear-gradient(135deg, #f89b55, var(--issue-saffron));
+    box-shadow: 0 8px 18px rgba(243, 112, 33, 0.18);
+    color: #fff;
+  }
+
+  .survey-action-primary:hover {
+    box-shadow: 0 11px 23px rgba(243, 112, 33, 0.25);
+    color: #fff;
+  }
+
+  .survey-action:focus-visible {
+    outline: 3px solid rgba(243, 112, 33, 0.4);
+    outline-offset: 3px;
+  }
+
+  .form-footnote {
+    margin: 14px 0 0;
+    color: var(--issue-muted);
+    font-size: 0.8rem;
+    text-align: center;
+  }
+
+  .survey-success {
+    padding: 25px;
+    border: 1px solid #cfe7d7;
+    border-radius: 15px;
+    background: #f4fbf6;
+    color: #2b5638;
+    text-align: center;
+  }
+
+  .survey-success-icon {
+    display: grid;
+    width: 54px;
+    height: 54px;
+    margin: 0 auto 13px;
+    place-items: center;
+    border-radius: 50%;
+    background: #dff3e5;
+    color: #238044;
+    font-size: 1.35rem;
+  }
+
+  .survey-success h3 {
+    color: #214b30;
+    font-size: 1.3rem;
+    font-weight: 800;
+  }
+
+  .survey-success p {
+    margin-bottom: 15px;
+    color: #4a6652;
+  }
+
+  .survey-another-link {
+    color: #a64b13;
+    font-weight: 750;
+    text-decoration: none;
+  }
+
+  .survey-another-link:hover {
+    text-decoration: underline;
+  }
+
+  @media (max-width: 991.98px) {
+    .issue-guide {
+      position: static;
+    }
+  }
+
+  @media (max-width: 575.98px) {
+    .issue-hero {
+      padding: 3.25rem 0;
+    }
+
+    .issue-hero-notes {
+      display: grid;
+      gap: 9px;
+    }
+
+    .choice-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .survey-actions {
+      flex-wrap: wrap;
+    }
+
+    .survey-actions .survey-action {
+      flex: 1 1 auto;
+    }
+
+    .survey-action-primary {
+      margin-left: 0;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .issues-page *,
+    .issues-page *::before,
+    .issues-page *::after {
+      scroll-behavior: auto !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
 </style>
 
-<!-- ================= HERO ================= -->
-<section class="issue-hero">
-  <div class="container">
-    <h1>सार्वजनिक समस्या व विकास सर्वेक्षण</h1>
-    <p>
-      आपल्या चिंता, सूचना आणि विकासाचे प्राधान्य सांगून मतदारसंघाचा विकास सुधारण्यात मदत करा
-    </p>
-  </div>
-</section>
-
-<!-- ================= MAIN SECTION ================= -->
-<section class="container py-5">
-
-<div class="survey-wrapper">
-
-  <!-- ================= LEFT SIDE ================= -->
-  <div class="left-card">
-
-    <h3>📢 हे सर्वेक्षण का महत्त्वाचे आहे?</h3>
-
-    <p>
-      आपल्या अभिप्रायामुळे मतदारसंघातील गावे, शहरे आणि नागरी भागांमधील वास्तववादी सार्वजनिक समस्या ओळखता येतात.
-    </p>
-
-    <p>
-      संकलित झालेल्या प्रतिसादांच्या आधारे विकासनियोजन, धोरण-प्राधान्यक्रम, पायाभूत सुविधा सुधारणा आणि जनकल्याण उपक्रमांना दिशा मिळते.
-    </p>
-    <p>
-      नागरिक रस्ते, आरोग्यसेवा, शिक्षण, पाणीपुरवठा, रोजगार, शेती आणि शासकीय सेवांसंदर्भात तक्रारी मांडू शकतात.
-    </p>
-
-    <p>
-      प्रत्येक प्रतिसादामुळे चांगले प्रशासन, पारदर्शकता आणि अधिक प्रभावी नागरिक सहभागाला बळ मिळते.
-    </p>
-
-    <div class="info-box">
-      <h6>🔒 गोपनीय आणि सुरक्षित</h6>
-      <p class="mb-0">
-        आपली माहिती गोपनीय ठेवली जाते आणि तिचा वापर केवळ विकासकामे आणि सार्वजनिक सेवा सुधारण्यासाठी केला जातो.
-      </p>
+<main class="issues-page">
+  <section class="issue-hero" aria-labelledby="issue-page-title">
+    <div class="container">
+      <div class="issue-hero-content">
+        <span class="issue-eyebrow">आपला आवाज महत्त्वाचा आहे</span>
+        <h1 id="issue-page-title">आपल्या परिसरात कोणत्या गोष्टींकडे लक्ष देण्याची गरज आहे?</h1>
+        <p>आपल्या भागातील समस्या किंवा विकासाची गरज सांगा. आपल्या अनुभवातून नागरिकांच्या महत्त्वाच्या गरजा समजून घेण्यास मदत होईल.</p>
+        <div class="issue-hero-notes" aria-label="सर्वेक्षणाची माहिती">
+          <span><i class="bi bi-clock" aria-hidden="true"></i> सुमारे ३ मिनिटे</span>
+          <span><i class="bi bi-list-check" aria-hidden="true"></i> माहिती नसलेले प्रश्न वगळू शकता</span>
+          <span><i class="bi bi-chat-dots" aria-hidden="true"></i> संपर्कासाठी आपली माहिती आवश्यक</span>
+        </div>
+      </div>
     </div>
+  </section>
 
-  </div>
+  <section class="container issue-content" aria-label="सार्वजनिक समस्या सर्वेक्षण">
+    <div class="row g-4 align-items-start">
+      <div class="col-lg-4">
+        <aside class="issue-guide">
+          <span class="guide-kicker">आपले म्हणणे मांडण्याचा सोपा मार्ग</span>
+          <h2>स्थानिक अनुभवातून योग्य प्राधान्यक्रम ठरतात.</h2>
+          <p class="issue-guide-intro">आपल्या परिसरातील परिस्थिती तेथील रहिवाशांना सर्वाधिक माहिती असते. काय घडत आहे आणि कोणत्या बदलाची गरज आहे ते आम्हाला सांगा.</p>
 
-  <!-- ================= RIGHT SIDE ================= -->
-  <div class="right-card">
+          <ul class="guide-list">
+            <li>
+              <span class="guide-icon"><i class="bi bi-geo-alt" aria-hidden="true"></i></span>
+              <div><strong>समस्या कुठे आहे ते सांगा</strong><span>गाव, शहर किंवा परिसराचे नाव दिल्याने समस्या नेमकी कुठे आहे हे समजण्यास मदत होते.</span></div>
+            </li>
+            <li>
+              <span class="guide-icon"><i class="bi bi-chat-square-text" aria-hidden="true"></i></span>
+              <div><strong>महत्त्वाची बाब स्पष्ट करा</strong><span>मुख्य समस्या निवडा आणि सोयीचे वाटल्यास अधिक माहिती द्या.</span></div>
+            </li>
+            <li>
+              <span class="guide-icon"><i class="bi bi-lightbulb" aria-hidden="true"></i></span>
+              <div><strong>स्थानिक गरजांना प्राधान्य द्या</strong><span>आपला अभिप्राय मतदारसंघातील गरजा समजून घेण्यास मदत करतो.</span></div>
+            </li>
+          </ul>
 
-    <h2 class="form-title">📝 सार्वजनिक सर्वेक्षण फॉर्म</h2>
-    <p class="form-subtitle">
-      आपल्या भागातील समस्या आणि सूचना शेअर करण्यासाठी खालील माहिती भरा
-    </p>
-
-    <form method="POST">
-      {% csrf_token %}
-
-      <!-- ================= PERSONAL INFO ================= -->
-      <h5 class="section-heading">👤 वैयक्तिक माहिती</h5>
-
-      <label>पूर्ण नाव *</label>
-      <input type="text" name="name" class="form-control" placeholder="आपले पूर्ण नाव प्रविष्ट करा" required>
-
-      <label>परिसर / गाव / शहर *</label>
-      <input type="text" name="area" class="form-control" placeholder="आपला परिसर किंवा गाव प्रविष्ट करा" required>
-
-      <label>पत्ता *</label>
-      <textarea name="address" class="form-control" rows="3" placeholder="आपला संपूर्ण पत्ता प्रविष्ट करा"></textarea>
-
-      <label>दूरध्वनी क्रमांक *</label>
-      <input type="tel" name="phone" class="form-control" placeholder="दूरध्वनी क्रमांक प्रविष्ट करा" required>
-
-      <hr class="custom-divider">
-
-      <!-- ================= QUESTIONS ================= -->
-      <h5 class="section-heading">📊 सर्वेक्षण प्रश्न</h5>
-
-      <!-- Q1 -->
-      <div class="question-block">
-        <label>१. आपल्या परिसरातील सर्वात मोठी समस्या कोणती आहे?</label>
-        <select name="main_issue" class="form-select">
-          <option selected disabled>पर्याय निवडा</option>
-          <option>रस्ते व पायाभूत सुविधा</option>
-          <option>पाणीपुरवठा</option>
-          <option>रोजगार</option>
-          <option>वीज</option>
-          <option>आरोग्यसेवा</option>
-          <option>शिक्षण</option>
-          <option>स्वच्छता</option>
-          <option>सार्वजनिक वाहतूक</option>
-          <option>सुरक्षितता व सुरक्षा</option>
-          <option>शेतीविषयक समस्या</option>
-          <option>इतर</option>
-        </select>
+          <div class="privacy-note">
+            <i class="bi bi-shield-lock" aria-hidden="true"></i>
+            आपली संपर्क माहिती समस्या समजून घेण्यासाठी आणि आवश्यक असल्यास पाठपुरावा करण्यासाठी वापरली जाईल. कृपया संवेदनशील वैयक्तिक माहिती देऊ नका.
+          </div>
+        </aside>
       </div>
 
-      <!-- Q2 -->
-      <div class="question-block">
-        <label>२. ही समस्या किती गंभीर आहे?</label>
+      <div class="col-lg-8">
+        <div class="survey-card" id="survey-card">
+          {% if success %}
+            <div class="survey-success" role="status">
+              <span class="survey-success-icon"><i class="bi bi-check-lg" aria-hidden="true"></i></span>
+              <h3>आपली समस्या मांडल्याबद्दल धन्यवाद.</h3>
+              <p>आपला अभिप्राय प्राप्त झाला आहे. स्थानिक विकासाच्या गरजा समजून घेण्यासाठी तो उपयुक्त ठरेल.</p>
+              <a class="survey-another-link" href="{% url 'public_issues_mr' %}">आणखी एक समस्या नोंदवा</a>
+            </div>
+          {% else %}
+            <header class="survey-card-header">
+              <span class="survey-kicker">सार्वजनिक समस्या व विकास सर्वेक्षण</span>
+              <h2>आपल्या परिसरातील परिस्थिती सांगा</h2>
+              <p>प्रथम आपल्या परिसराची थोडी माहिती द्या. त्यानंतर माहिती असलेल्या प्रश्नांची उत्तरे द्या. <span class="required-mark">*</span> असलेली माहिती आवश्यक आहे.</p>
+            </header>
 
-        <div class="form-check">
-          <input type="radio" name="severity" value="Low"> कमी
-        </div>
+            {% if error %}
+              <div class="alert alert-danger" role="alert">{{ error }}</div>
+            {% endif %}
+            {% if form_data %}
+              {{ form_data|json_script:"survey-posted-values" }}
+            {% endif %}
 
-        <div class="form-check">
-          <input type="radio" name="severity" value="Medium"> मध्यम
-        </div>
+            <div class="survey-progress">
+              <div class="survey-progress-meta">
+                <span id="survey-step-label" aria-live="polite">टप्पा १ पैकी ३: आपली माहिती</span>
+                <span id="survey-progress-percent">३३%</span>
+              </div>
+              <div class="progress" id="survey-progress-track" role="progressbar" aria-label="सर्वेक्षणाची प्रगती" aria-valuemin="0" aria-valuemax="100" aria-valuenow="33">
+                <div class="progress-bar" id="survey-progress-bar" style="width: 33%"></div>
+              </div>
+            </div>
 
-        <div class="form-check">
-          <input type="radio" name="severity" value="High"> जास्त
-        </div>
+            <form class="survey-form" id="public-issues-form" method="post" data-start-step="{{ form_step|default:0 }}">
+              {% csrf_token %}
 
-        <div class="form-check">
-          <input type="radio" name="severity" value="Very Critical"> अत्यंत गंभीर
+              <section class="survey-step" data-step-panel="0" aria-labelledby="survey-step-one">
+                <div class="step-heading">
+                  <span class="step-number">०१</span>
+                  <div>
+                    <h3 id="survey-step-one" tabindex="-1">आपली आणि परिसराची माहिती</h3>
+                    <p>आपल्या भागात कुठे मदतीची गरज आहे हे समजण्यासाठी आवश्यक माहिती.</p>
+                  </div>
+                </div>
+
+                <div class="row g-3">
+                  <div class="col-md-6 survey-field">
+                    <label for="issue-name">पूर्ण नाव <span class="required-mark">*</span></label>
+                    <input class="form-control" id="issue-name" name="name" type="text" maxlength="200" autocomplete="name" placeholder="आपले नाव" required>
+                  </div>
+                  <div class="col-md-6 survey-field">
+                    <label for="issue-area">परिसर / गाव / शहर <span class="required-mark">*</span></label>
+                    <input class="form-control" id="issue-area" name="village" type="text" maxlength="200" autocomplete="address-level2" placeholder="आपले गाव किंवा परिसर" required>
+                  </div>
+                  <div class="col-12 survey-field">
+                    <label for="issue-address">जवळची खूण किंवा पत्ता <span class="optional-mark">ऐच्छिक</span></label>
+                    <textarea class="form-control" id="issue-address" name="address" rows="2" autocomplete="street-address" placeholder="जवळची खूण किंवा अधिक नेमका पत्ता दिल्यास परिसर ओळखण्यास मदत होईल."></textarea>
+                  </div>
+                  <div class="col-12 survey-field">
+                    <label for="issue-phone">दूरध्वनी क्रमांक <span class="required-mark">*</span></label>
+                    <input class="form-control" id="issue-phone" name="phone" type="tel" maxlength="15" autocomplete="tel" inputmode="tel" placeholder="पाठपुरावा आवश्यक असल्यास संपर्कासाठी क्रमांक" required>
+                    <small class="field-help">या समस्येसंदर्भात आवश्यक असल्यास आपल्याशी संपर्क साधण्यासाठी हा क्रमांक वापरला जाईल.</small>
+                  </div>
+                </div>
+              </section>
+
+              <section class="survey-step" data-step-panel="1" aria-labelledby="survey-step-two">
+                <div class="step-heading">
+                  <span class="step-number">०२</span>
+                  <div>
+                    <h3 id="survey-step-two" tabindex="-1">समस्येबद्दल सांगा</h3>
+                    <p>आपल्यासाठी सर्वाधिक महत्त्वाची समस्या निवडा. उर्वरित प्रश्न ऐच्छिक आहेत.</p>
+                  </div>
+                </div>
+
+                <div class="survey-field">
+                  <label for="main-issue">आपल्या भागातील सर्वात मोठी समस्या कोणती? <span class="required-mark">*</span></label>
+                  <select class="form-select" id="main-issue" name="main_issue" required>
+                    <option value="" selected disabled>मुख्य समस्या निवडा</option>
+                    <option value="Roads &amp; Infrastructure">रस्ते व पायाभूत सुविधा</option>
+                    <option value="Water Supply">पाणीपुरवठा</option>
+                    <option value="Employment">रोजगार</option>
+                    <option value="Electricity">वीज</option>
+                    <option value="Healthcare">आरोग्यसेवा</option>
+                    <option value="Education">शिक्षण</option>
+                    <option value="Sanitation">स्वच्छता</option>
+                    <option value="Public Transport">सार्वजनिक वाहतूक</option>
+                    <option value="Safety &amp; Security">सुरक्षितता</option>
+                    <option value="Agriculture Issues">शेतीविषयक समस्या</option>
+                    <option value="Other">इतर</option>
+                  </select>
+                </div>
+
+                <fieldset class="question-card">
+                  <legend class="survey-question">ही समस्या किती गंभीर आहे? <span class="optional-mark">ऐच्छिक</span></legend>
+                  <div class="choice-grid">
+                    <div class="choice-option"><input class="form-check-input" id="severity-low" type="radio" name="severity" value="Low"><label class="form-check-label" for="severity-low">कमी</label></div>
+                    <div class="choice-option"><input class="form-check-input" id="severity-medium" type="radio" name="severity" value="Medium"><label class="form-check-label" for="severity-medium">मध्यम</label></div>
+                    <div class="choice-option"><input class="form-check-input" id="severity-high" type="radio" name="severity" value="High"><label class="form-check-label" for="severity-high">जास्त</label></div>
+                    <div class="choice-option"><input class="form-check-input" id="severity-critical" type="radio" name="severity" value="Very Critical"><label class="form-check-label" for="severity-critical">अत्यंत गंभीर</label></div>
+                  </div>
+                </fieldset>
+
+                <fieldset class="question-card">
+                  <legend class="survey-question">ही समस्या किती काळापासून आहे? <span class="optional-mark">ऐच्छिक</span></legend>
+                  <div class="choice-grid">
+                    <div class="choice-option"><input class="form-check-input" id="duration-under-one" type="radio" name="duration" value="Less than 1 year"><label class="form-check-label" for="duration-under-one">१ वर्षापेक्षा कमी</label></div>
+                    <div class="choice-option"><input class="form-check-input" id="duration-one-three" type="radio" name="duration" value="1 to 3 years"><label class="form-check-label" for="duration-one-three">१ ते ३ वर्षे</label></div>
+                    <div class="choice-option"><input class="form-check-input" id="duration-three-five" type="radio" name="duration" value="3 to 5 years"><label class="form-check-label" for="duration-three-five">३ ते ५ वर्षे</label></div>
+                    <div class="choice-option"><input class="form-check-input" id="duration-over-five" type="radio" name="duration" value="More than 5 years"><label class="form-check-label" for="duration-over-five">५ वर्षांपेक्षा जास्त</label></div>
+                  </div>
+                </fieldset>
+
+                <fieldset class="question-card">
+                  <legend class="survey-question">या समस्येमुळे किती लोक प्रभावित झाले आहेत? <span class="optional-mark">ऐच्छिक</span></legend>
+                  <div class="choice-grid">
+                    <div class="choice-option"><input class="form-check-input" id="impact-few" type="radio" name="impact" value="Few"><label class="form-check-label" for="impact-few">काही लोक</label></div>
+                    <div class="choice-option"><input class="form-check-input" id="impact-some" type="radio" name="impact" value="Some households"><label class="form-check-label" for="impact-some">काही कुटुंबे</label></div>
+                    <div class="choice-option"><input class="form-check-input" id="impact-many" type="radio" name="impact" value="Many households"><label class="form-check-label" for="impact-many">अनेक कुटुंबे</label></div>
+                    <div class="choice-option"><input class="form-check-input" id="impact-area" type="radio" name="impact" value="Entire area"><label class="form-check-label" for="impact-area">संपूर्ण परिसर</label></div>
+                  </div>
+                </fieldset>
+
+                <fieldset class="question-card">
+                  <legend class="survey-question">आपण यापूर्वी ही समस्या नोंदवली आहे का? <span class="optional-mark">ऐच्छिक</span></legend>
+                  <div class="choice-grid">
+                    <div class="choice-option"><input class="form-check-input" id="reported-yes" type="radio" name="reported" value="Yes"><label class="form-check-label" for="reported-yes">होय</label></div>
+                    <div class="choice-option"><input class="form-check-input" id="reported-no" type="radio" name="reported" value="No"><label class="form-check-label" for="reported-no">नाही</label></div>
+                  </div>
+                </fieldset>
+              </section>
+
+              <section class="survey-step" data-step-panel="2" aria-labelledby="survey-step-three">
+                <div class="step-heading">
+                  <span class="step-number">०३</span>
+                  <div>
+                    <h3 id="survey-step-three" tabindex="-1">आपल्या परिसराच्या गरजा</h3>
+                    <p>परिसरातील इतर गरजा समजून घेण्यासाठी हे ऐच्छिक प्रश्न आहेत.</p>
+                  </div>
+                </div>
+
+                <div class="survey-field">
+                  <label for="priority">कोणत्या क्षेत्रात तातडीने विकासाची गरज आहे? <span class="optional-mark">ऐच्छिक</span></label>
+                  <select class="form-select" id="priority" name="priority">
+                    <option value="" selected>प्राधान्य क्षेत्र निवडा</option>
+                    <option value="Roads &amp; Infrastructure">रस्ते व पायाभूत सुविधा</option>
+                    <option value="Jobs &amp; Skill Development">रोजगार व कौशल्य विकास</option>
+                    <option value="Water &amp; Sanitation">पाणी व स्वच्छता</option>
+                    <option value="Education">शिक्षण</option>
+                    <option value="Healthcare">आरोग्यसेवा</option>
+                    <option value="Electricity">वीज</option>
+                    <option value="Public Transport">सार्वजनिक वाहतूक</option>
+                    <option value="Agriculture Support">शेतीसाठी मदत</option>
+                    <option value="Digital &amp; Internet Access">डिजिटल व इंटरनेट सुविधा</option>
+                    <option value="Other">इतर</option>
+                  </select>
+                </div>
+
+                <fieldset class="question-card">
+                  <legend class="survey-question">शासकीय योजना आपल्या भागातील नागरिकांपर्यंत पोहोचतात का? <span class="optional-mark">ऐच्छिक</span></legend>
+                  <div class="choice-grid">
+                    <div class="choice-option"><input class="form-check-input" id="scheme-fully" type="radio" name="scheme" value="Yes fully"><label class="form-check-label" for="scheme-fully">होय, पूर्णपणे</label></div>
+                    <div class="choice-option"><input class="form-check-input" id="scheme-partly" type="radio" name="scheme" value="Partially"><label class="form-check-label" for="scheme-partly">अंशतः</label></div>
+                    <div class="choice-option"><input class="form-check-input" id="scheme-no" type="radio" name="scheme" value="No"><label class="form-check-label" for="scheme-no">नाही</label></div>
+                    <div class="choice-option"><input class="form-check-input" id="scheme-unsure" type="radio" name="scheme" value="Not aware"><label class="form-check-label" for="scheme-unsure">माहिती नाही</label></div>
+                  </div>
+                </fieldset>
+
+                <fieldset class="question-card">
+                  <legend class="survey-question">आपल्या भागातील रस्त्यांची स्थिती कशी आहे? <span class="optional-mark">ऐच्छिक</span></legend>
+                  <div class="choice-grid">
+                    <div class="choice-option"><input class="form-check-input" id="roads-good" type="radio" name="roads" value="Good"><label class="form-check-label" for="roads-good">चांगली</label></div>
+                    <div class="choice-option"><input class="form-check-input" id="roads-average" type="radio" name="roads" value="Average"><label class="form-check-label" for="roads-average">साधारण</label></div>
+                    <div class="choice-option"><input class="form-check-input" id="roads-poor" type="radio" name="roads" value="Poor"><label class="form-check-label" for="roads-poor">खराब</label></div>
+                    <div class="choice-option"><input class="form-check-input" id="roads-very-poor" type="radio" name="roads" value="Very Poor"><label class="form-check-label" for="roads-very-poor">अत्यंत खराब</label></div>
+                  </div>
+                </fieldset>
+
+                <fieldset class="question-card">
+                  <legend class="survey-question">पिण्याचे पाणी नियमित उपलब्ध होते का? <span class="optional-mark">ऐच्छिक</span></legend>
+                  <div class="choice-grid">
+                    <div class="choice-option"><input class="form-check-input" id="water-daily" type="radio" name="water" value="Daily"><label class="form-check-label" for="water-daily">दररोज</label></div>
+                    <div class="choice-option"><input class="form-check-input" id="water-sometimes" type="radio" name="water" value="Sometimes"><label class="form-check-label" for="water-sometimes">कधीकधी</label></div>
+                    <div class="choice-option"><input class="form-check-input" id="water-rarely" type="radio" name="water" value="Rarely"><label class="form-check-label" for="water-rarely">क्वचित</label></div>
+                    <div class="choice-option"><input class="form-check-input" id="water-none" type="radio" name="water" value="Not available"><label class="form-check-label" for="water-none">उपलब्ध नाही</label></div>
+                  </div>
+                </fieldset>
+
+                <fieldset class="question-card">
+                  <legend class="survey-question">आपल्या भागातील रोजगाराच्या संधी कशा आहेत? <span class="optional-mark">ऐच्छिक</span></legend>
+                  <div class="choice-grid">
+                    <div class="choice-option"><input class="form-check-input" id="jobs-good" type="radio" name="jobs" value="Good"><label class="form-check-label" for="jobs-good">चांगल्या</label></div>
+                    <div class="choice-option"><input class="form-check-input" id="jobs-average" type="radio" name="jobs" value="Average"><label class="form-check-label" for="jobs-average">साधारण</label></div>
+                    <div class="choice-option"><input class="form-check-input" id="jobs-poor" type="radio" name="jobs" value="Poor"><label class="form-check-label" for="jobs-poor">कमी</label></div>
+                    <div class="choice-option"><input class="form-check-input" id="jobs-very-poor" type="radio" name="jobs" value="Very Poor"><label class="form-check-label" for="jobs-very-poor">अत्यंत कमी</label></div>
+                    <div class="choice-option"><input class="form-check-input" id="jobs-none" type="radio" name="jobs" value="No opportunities"><label class="form-check-label" for="jobs-none">संधी उपलब्ध नाहीत</label></div>
+                  </div>
+                </fieldset>
+
+                <div class="survey-field question-card">
+                  <label class="survey-question" for="service">कोणत्या सार्वजनिक सेवेत सर्वाधिक सुधारणा आवश्यक आहे? <span class="optional-mark">ऐच्छिक</span></label>
+                  <select class="form-select" id="service" name="service">
+                    <option value="" selected>सेवा निवडा</option>
+                    <option value="Healthcare">आरोग्यसेवा</option>
+                    <option value="Education">शिक्षण</option>
+                    <option value="Water Supply">पाणीपुरवठा</option>
+                    <option value="Electricity">वीज</option>
+                    <option value="Roads">रस्ते</option>
+                    <option value="Public Transport">सार्वजनिक वाहतूक</option>
+                    <option value="Ration Services">रेशन सेवा</option>
+                    <option value="Pension Services">पेन्शन सेवा</option>
+                    <option value="Digital Services">डिजिटल सेवा</option>
+                    <option value="Other">इतर</option>
+                  </select>
+                </div>
+
+                <fieldset class="question-card">
+                  <legend class="survey-question">स्थानिक प्रशासनाबद्दल आपण किती समाधानी आहात? <span class="optional-mark">ऐच्छिक</span></legend>
+                  <div class="choice-grid">
+                    <div class="choice-option"><input class="form-check-input" id="satisfaction-very-good" type="radio" name="satisfaction" value="Very satisfied"><label class="form-check-label" for="satisfaction-very-good">अत्यंत समाधानी</label></div>
+                    <div class="choice-option"><input class="form-check-input" id="satisfaction-good" type="radio" name="satisfaction" value="Satisfied"><label class="form-check-label" for="satisfaction-good">समाधानी</label></div>
+                    <div class="choice-option"><input class="form-check-input" id="satisfaction-neutral" type="radio" name="satisfaction" value="Neutral"><label class="form-check-label" for="satisfaction-neutral">तटस्थ</label></div>
+                    <div class="choice-option"><input class="form-check-input" id="satisfaction-unsatisfied" type="radio" name="satisfaction" value="Unsatisfied"><label class="form-check-label" for="satisfaction-unsatisfied">असमाधानी</label></div>
+                    <div class="choice-option"><input class="form-check-input" id="satisfaction-very-unsatisfied" type="radio" name="satisfaction" value="Very unsatisfied"><label class="form-check-label" for="satisfaction-very-unsatisfied">अत्यंत असमाधानी</label></div>
+                  </div>
+                </fieldset>
+
+                <fieldset class="question-card">
+                  <legend class="survey-question">आपला परिसर कोणत्या प्रकारचा आहे? <span class="optional-mark">ऐच्छिक</span></legend>
+                  <div class="choice-grid">
+                    <div class="choice-option"><input class="form-check-input" id="area-rural" type="radio" name="area_type" value="Rural"><label class="form-check-label" for="area-rural">ग्रामीण (गाव)</label></div>
+                    <div class="choice-option"><input class="form-check-input" id="area-semi-urban" type="radio" name="area_type" value="Semi Urban"><label class="form-check-label" for="area-semi-urban">निमशहरी (नगर)</label></div>
+                    <div class="choice-option"><input class="form-check-input" id="area-urban" type="radio" name="area_type" value="Urban"><label class="form-check-label" for="area-urban">शहरी (शहर)</label></div>
+                  </div>
+                </fieldset>
+
+                <div class="survey-field question-card">
+                  <label class="survey-question" for="suggestion">आणखी काही सूचना किंवा माहिती द्यायची आहे का? <span class="optional-mark">ऐच्छिक</span></label>
+                  <textarea class="form-control" id="suggestion" name="suggestion" rows="4" placeholder="आपली सूचना किंवा अधिक माहिती आपल्या शब्दांत लिहा."></textarea>
+                </div>
+              </section>
+
+              <div class="survey-actions">
+                <button class="survey-action survey-action-secondary" id="survey-back" type="button" hidden>
+                  <i class="bi bi-arrow-left" aria-hidden="true"></i> मागे
+                </button>
+                <button class="survey-action survey-action-primary" id="survey-next" type="button" hidden>
+                  पुढे <i class="bi bi-arrow-right" aria-hidden="true"></i>
+                </button>
+                <button class="survey-action survey-action-primary" id="survey-submit" type="submit">
+                  माझा अभिप्राय पाठवा <i class="bi bi-send" aria-hidden="true"></i>
+                </button>
+              </div>
+              <p class="form-footnote"><i class="bi bi-info-circle" aria-hidden="true"></i> कृपया सार्वजनिक समस्येशी संबंधित माहितीच द्या. आपला अभिप्राय स्थानिक गरजा समजून घेण्यास मदत करेल.</p>
+            </form>
+          {% endif %}
         </div>
       </div>
+    </div>
+  </section>
+</main>
 
-      <!-- Q3 -->
-      <div class="question-block">
-        <label>३. ही समस्या किती काळापासून आहे?</label>
+<script>
+  (() => {
+    const form = document.getElementById("public-issues-form");
+    if (!form) return;
 
-        <div class="form-check">
-          <input type="radio" name="duration" value="Less than 1 year"> १ वर्षापेक्षा कमी
-        </div>
+    const panels = Array.from(form.querySelectorAll("[data-step-panel]"));
+    const stepLabel = document.getElementById("survey-step-label");
+    const progressPercent = document.getElementById("survey-progress-percent");
+    const progressTrack = document.getElementById("survey-progress-track");
+    const progressBar = document.getElementById("survey-progress-bar");
+    const backButton = document.getElementById("survey-back");
+    const nextButton = document.getElementById("survey-next");
+    const submitButton = document.getElementById("survey-submit");
+    const stepNames = ["आपली माहिती", "आपली समस्या", "स्थानिक गरजा"];
+    const digits = new Intl.NumberFormat("mr-IN", { useGrouping: false });
+    let activeStep = Math.min(
+      Math.max(Number(form.dataset.startStep || 0), 0),
+      panels.length - 1
+    );
 
-        <div class="form-check">
-          <input type="radio" name="duration" value="1 to 3 years"> १ ते ३ वर्षे
-        </div>
+    const postedValues = document.getElementById("survey-posted-values");
+    if (postedValues) {
+      const values = JSON.parse(postedValues.textContent);
+      Array.from(form.elements).forEach((field) => {
+        if (!(field.name in values)) return;
+        if (field.type === "radio") {
+          field.checked = field.value === values[field.name];
+        } else if (field.type !== "submit" && field.type !== "button") {
+          field.value = values[field.name];
+        }
+      });
+    }
 
-        <div class="form-check">
-          <input type="radio" name="duration" value="3 to 5 years"> ३ ते ५ वर्षे
-        </div>
+    form.classList.add("survey-form-enhanced");
 
-        <div class="form-check">
-          <input type="radio" name="duration" value="More than 5 years"> ५ वर्षांपेक्षा जास्त
-        </div>
-      </div>
+    const renderStep = () => {
+      panels.forEach((panel, index) => {
+        panel.hidden = index !== activeStep;
+      });
 
-      <!-- Q4 -->
-      <div class="question-block">
-        <label>४. या समस्येमुळे किती लोक प्रभावित झाले आहेत?</label>
+      const progress = Math.round(((activeStep + 1) / panels.length) * 100);
+      stepLabel.textContent = `टप्पा ${digits.format(activeStep + 1)} पैकी ${digits.format(panels.length)}: ${stepNames[activeStep]}`;
+      progressPercent.textContent = `${digits.format(progress)}%`;
+      progressTrack.setAttribute("aria-valuenow", String(progress));
+      progressBar.style.width = `${progress}%`;
+      backButton.hidden = activeStep === 0;
+      nextButton.hidden = activeStep === panels.length - 1;
+      submitButton.hidden = activeStep !== panels.length - 1;
+    };
 
-        <div class="form-check">
-          <input type="radio" name="impact" value="Few"> केवळ काही लोक
-        </div>
+    nextButton.addEventListener("click", () => {
+      const invalidField = panels[activeStep].querySelector(":invalid");
+      if (invalidField) {
+        invalidField.reportValidity();
+        invalidField.focus();
+        return;
+      }
 
-        <div class="form-check">
-          <input type="radio" name="impact" value="Some households"> काही कुटुंबे
-        </div>
+      activeStep = Math.min(activeStep + 1, panels.length - 1);
+      renderStep();
+      document.getElementById("survey-card").scrollIntoView({
+        behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth",
+        block: "start"
+      });
+      panels[activeStep].querySelector("h3").focus({ preventScroll: true });
+    });
 
-        <div class="form-check">
-          <input type="radio" name="impact" value="Many households"> अनेक कुटुंबे
-        </div>
+    backButton.addEventListener("click", () => {
+      activeStep = Math.max(activeStep - 1, 0);
+      renderStep();
+      panels[activeStep].querySelector("h3").focus({ preventScroll: true });
+    });
 
-        <div class="form-check">
-          <input type="radio" name="impact" value="Entire area"> संपूर्ण परिसर
-        </div>
-      </div>
-
-      <!-- Q5 -->
-      <div class="question-block">
-        <label>५. कोणत्या क्षेत्रात तातडीने विकासाची गरज आहे?</label>
-
-        <select name="priority" class="form-select">
-          <option selected disabled>पर्याय निवडा</option>
-          <option>रस्ते व पायाभूत सुविधा</option>
-          <option>रोजगार व कौशल्य विकास</option>
-          <option>पाणी व स्वच्छता</option>
-          <option>शिक्षण</option>
-          <option>आरोग्यसेवा</option>
-          <option>वीज</option>
-          <option>सार्वजनिक वाहतूक</option>
-          <option>कृषी सहाय्य</option>
-          <option>डिजिटल व इंटरनेट सुविधा</option>
-          <option>इतर</option>
-        </select>
-      </div>
-
-      <!-- Q6 -->
-      <div class="question-block">
-        <label>६. शासकीय योजना नागरिकांपर्यंत योग्य प्रकारे पोहोचत आहेत का?</label>
-
-        <div class="form-check">
-          <input type="radio" name="scheme" value="Yes fully"> होय, पूर्णपणे
-        </div>
-
-        <div class="form-check">
-          <input type="radio" name="scheme" value="Partially"> अंशतः
-        </div>
-
-        <div class="form-check">
-          <input type="radio" name="scheme" value="No"> नाही
-        </div>
-
-        <div class="form-check">
-          <input type="radio" name="scheme" value="Not aware"> माहिती नाही
-        </div>
-      </div>
-
-      <!-- Q7 -->
-      <div class="question-block">
-        <label>७. आपण यापूर्वी ही समस्या नोंदवली आहे का?</label>
-
-        <div class="form-check">
-          <input type="radio" name="reported" value="Yes"> होय
-        </div>
-
-        <div class="form-check">
-          <input type="radio" name="reported" value="No"> नाही
-        </div>
-      </div>
-
-      <!-- Q8 -->
-      <div class="question-block">
-        <label>८. आपल्या परिसरातील रस्त्यांची स्थिती कशी आहे?</label>
-
-        <div class="form-check">
-          <input type="radio" name="roads" value="Good"> चांगली
-        </div>
-
-        <div class="form-check">
-          <input type="radio" name="roads" value="Average"> सरासरी
-        </div>
-
-        <div class="form-check">
-          <input type="radio" name="roads" value="Poor"> खराब
-        </div>
-
-        <div class="form-check">
-          <input type="radio" name="roads" value="Very Poor"> अत्यंत खराब
-        </div>
-      </div>
-
-      <!-- Q9 -->
-      <div class="question-block">
-        <label>९. पिण्याच्या पाण्याची उपलब्धता</label>
-
-        <div class="form-check">
-          <input type="radio" name="water" value="Daily"> दररोज
-        </div>
-
-        <div class="form-check">
-          <input type="radio" name="water" value="Sometimes"> कधीकधी
-        </div>
-
-        <div class="form-check">
-          <input type="radio" name="water" value="Rarely"> क्वचितच
-        </div>
-
-        <div class="form-check">
-          <input type="radio" name="water" value="Not available"> उपलब्ध नाही
-        </div>
-      </div>
-
-      <!-- Q10 -->
-      <div class="question-block">
-        <label>१०. आपल्या परिसरातील रोजगाराच्या संधी कशा आहेत?</label>
-
-        <div class="form-check">
-          <input type="radio" name="jobs" value="Good"> चांगल्या
-        </div>
-
-        <div class="form-check">
-          <input type="radio" name="jobs" value="Average"> सरासरी
-        </div>
-
-        <div class="form-check">
-          <input type="radio" name="jobs" value="Poor"> खराब
-        </div>
-
-        <div class="form-check">
-          <input type="radio" name="jobs" value="Very Poor"> अत्यंत खराब
-        </div>
-
-        <div class="form-check">
-          <input type="radio" name="jobs" value="No opportunities"> कोणत्याही संधी नाहीत
-        </div>
-      </div>
-
-      <!-- Q11 -->
-      <div class="question-block">
-        <label>११. कोणत्या शासकीय सेवेत सर्वाधिक सुधारणा आवश्यक आहे?</label>
-
-        <select name="service" class="form-select">
-          <option selected disabled>पर्याय निवडा</option>
-          <option>आरोग्यसेवा</option>
-          <option>शिक्षण</option>
-          <option>पाणीपुरवठा</option>
-          <option>वीज</option>
-          <option>रस्ते</option>
-          <option>सार्वजनिक वाहतूक</option>
-          <option>रेशन सेवा</option>
-          <option>पेन्शन सेवा</option>
-          <option>डिजिटल सेवा</option>
-          <option>इतर</option>
-        </select>
-      </div>
-
-      <!-- Q12 -->
-      <div class="question-block">
-        <label>१२. स्थानिक प्रशासनाबद्दल आपले समाधान किती आहे?</label>
-
-        <div class="form-check">
-          <input type="radio" name="satisfaction" value="Very satisfied"> पूर्णपणे समाधानी
-        </div>
-
-        <div class="form-check">
-          <input type="radio" name="satisfaction" value="Satisfied"> समाधानी
-        </div>
-
-        <div class="form-check">
-          <input type="radio" name="satisfaction" value="Neutral"> तटस्थ
-        </div>
-
-        <div class="form-check">
-          <input type="radio" name="satisfaction" value="Unsatisfied"> असमाधानी
-        </div>
-
-        <div class="form-check">
-          <input type="radio" name="satisfaction" value="Very unsatisfied"> अत्यंत असमाधानी
-        </div>
-      </div>
-
-      <!-- Q13 -->
-      <div class="question-block">
-        <label>१३. आपल्या परिसराचा प्रकार</label>
-
-        <div class="form-check">
-          <input type="radio" name="area_type" value="Rural"> ग्रामीण (गाव)
-        </div>
-
-        <div class="form-check">
-          <input type="radio" name="area_type" value="Semi Urban"> निमशहरी (नगर)
-        </div>
-
-        <div class="form-check">
-          <input type="radio" name="area_type" value="Urban"> शहरी (शहर)
-        </div>
-      </div>
-
-      <!-- Q14 -->
-      <div class="question-block">
-        <label>१४. आपली सूचना</label>
-
-        <textarea
-          name="suggestion"
-          rows="4"
-          class="form-control"
-          placeholder="आपली मौल्यवान सूचना येथे लिहा..."
-        ></textarea>
-      </div>
-
-      <div class="mt-4">
-        <button type="submit" class="submit-btn">
-          सर्वेक्षण सादर करा
-        </button>
-      </div>
-
-    </form>
-
-  </div>
-
-</div>
-</section>
-
+    renderStep();
+  })();
+</script>
 {% endblock %}

@@ -1,0 +1,187 @@
+{% extends "app/base_mr.html" %}
+
+{% block title %}अक्कलकोट छायाचित्र संग्रह | सचिन कल्याणशेट्टी{% endblock %}
+{% block meta_description %}अक्कलकोटमधील सार्वजनिक कार्यक्रम, मतदारसंघ भेटी आणि विकासकामांची छायाचित्रे पाहा.{% endblock %}
+
+{% block content %}
+<main class="managed-gallery">
+    <section class="managed-gallery-hero">
+        <div class="container">
+            <span class="managed-gallery-kicker">समाजासोबतचे काही क्षण</span>
+            <h1>छायाचित्र संग्रह</h1>
+            <p>कार्यक्रम, सार्वजनिक भेटी आणि समाजोपयोगी कामांची छायाचित्रे पाहा. प्रशासनाकडून जोडलेली नवीन छायाचित्रे येथे दिसतील.</p>
+            <div class="managed-gallery-counts">
+                <span><i class="fas fa-images me-2" aria-hidden="true"></i>{{ total_images }} छायाचित्रे</span>
+                <span><i class="fas fa-folder-open me-2" aria-hidden="true"></i>{{ category_count }} श्रेणी</span>
+            </div>
+        </div>
+    </section>
+
+    <section class="managed-gallery-content">
+        <div class="container">
+            <div class="managed-gallery-heading">
+                <span>संग्रह पाहा</span>
+                <h2>लोक, ठिकाणे आणि सामूहिक प्रगती</h2>
+                <p>श्रेणीनुसार छायाचित्रे निवडा किंवा पूर्ण आकारात पाहण्यासाठी छायाचित्र उघडा.</p>
+            </div>
+
+            {% if galleries %}
+                <div class="managed-gallery-filters" role="group" aria-label="छायाचित्र संग्रहातील श्रेणी निवडा">
+                    <button type="button" class="is-active" data-filter="all" aria-pressed="true">सर्व छायाचित्रे</button>
+                    {% for category in categories %}
+                        <button type="button" data-filter="{{ category|slugify }}" aria-pressed="false">{{ category }}</button>
+                    {% endfor %}
+                </div>
+
+                <p class="managed-gallery-result" id="galleryResult" aria-live="polite">{{ total_images }} छायाचित्रे दाखवत आहोत</p>
+                <div class="row g-4" id="managedGalleryGrid">
+                    {% for gallery in galleries %}
+                        <div class="col-sm-6 col-lg-4 managed-gallery-item" data-category="{% if gallery.category %}{{ gallery.category|slugify }}{% else %}general{% endif %}">
+                            <article class="managed-gallery-card">
+                                {% if gallery.image %}
+                                    <button class="managed-gallery-image-link" type="button" data-image-url="{{ gallery.image.url }}" data-image-title="{{ gallery.title }}" data-image-category="{{ gallery.category|default:'सर्वसाधारण' }}" aria-label="छायाचित्र पूर्ण आकारात पाहा: {{ gallery.title }}" aria-haspopup="dialog">
+                                        <img src="{{ gallery.image.url }}" alt="{{ gallery.title }}" loading="lazy" decoding="async">
+                                        <span class="managed-gallery-zoom" aria-hidden="true"><i class="fas fa-expand"></i></span>
+                                    </button>
+                                {% endif %}
+                                <div class="managed-gallery-caption">
+                                    <span>{{ gallery.category|default:"सर्वसाधारण" }}</span>
+                                    <h3>{{ gallery.title }}</h3>
+                                </div>
+                            </article>
+                        </div>
+                    {% endfor %}
+                </div>
+                <p class="managed-gallery-empty-filter d-none" id="galleryEmptyFilter">या श्रेणीमध्ये छायाचित्रे उपलब्ध नाहीत.</p>
+            {% else %}
+                <div class="managed-gallery-empty">
+                    <i class="far fa-images" aria-hidden="true"></i>
+                    <h2>छायाचित्र संग्रह अद्ययावत होत आहे</h2>
+                    <p>प्रशासनाकडून नवीन छायाचित्रे जोडल्यावर ती येथे दिसतील.</p>
+                </div>
+            {% endif %}
+        </div>
+    </section>
+    <dialog class="managed-gallery-lightbox" id="galleryLightbox" aria-labelledby="galleryLightboxTitle">
+        <div class="managed-gallery-lightbox-inner">
+            <button class="managed-gallery-lightbox-close" type="button" aria-label="छायाचित्र पूर्वावलोकन बंद करा">
+                <i class="fas fa-times" aria-hidden="true"></i>
+            </button>
+            <img class="managed-gallery-lightbox-image" id="galleryLightboxImage" alt="">
+            <div class="managed-gallery-lightbox-caption">
+                <div>
+                    <span id="galleryLightboxCategory"></span>
+                    <h2 id="galleryLightboxTitle"></h2>
+                </div>
+                <a class="managed-gallery-download" id="galleryLightboxDownload" href="" download>
+                    <i class="fas fa-download" aria-hidden="true"></i>
+                    डाउनलोड करा
+                </a>
+            </div>
+        </div>
+    </dialog>
+</main>
+
+<style>
+    .managed-gallery { --gallery-accent: #f37021; color: #1d2b34; background: #f7f9fa; }
+    .managed-gallery-hero { padding: clamp(4rem, 8vw, 7rem) 0; color: #fff; text-align: center; background: radial-gradient(ellipse at 85% 15%, rgba(243,112,33,.2), transparent 35%), linear-gradient(125deg,#17242c,#263c49 58%,#1b2b35); }
+    .managed-gallery-kicker { color: #ffd1ad; font-size: .78rem; font-weight: 800; letter-spacing: .12em; }
+    .managed-gallery-hero h1 { margin: 12px 0; color: #fff; font-size: clamp(2.6rem,6vw,4.7rem); font-weight: 800; }
+    .managed-gallery-hero p { max-width: 720px; margin: 0 auto; color: rgba(255,255,255,.82); line-height: 1.7; }
+    .managed-gallery-counts { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-top: 24px; }
+    .managed-gallery-counts span { padding: 8px 14px; border: 1px solid rgba(255,255,255,.24); border-radius: 999px; font-size: .9rem; }
+    .managed-gallery-content { padding: clamp(3rem,7vw,5rem) 0; }
+    .managed-gallery-heading { max-width: 700px; margin: 0 auto 24px; text-align: center; }
+    .managed-gallery-heading > span { color: var(--gallery-accent); font-size: .76rem; font-weight: 800; letter-spacing: .1em; }
+    .managed-gallery-heading h2 { margin: 8px 0; font-size: clamp(1.7rem,3vw,2.4rem); font-weight: 800; }
+    .managed-gallery-heading p, .managed-gallery-result { color: #687985; }
+    .managed-gallery-filters { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin: 22px 0 12px; }
+    .managed-gallery-filters button { padding: 9px 16px; border: 1px solid #dfe5e9; border-radius: 999px; background: #fff; color: #40515d; font-weight: 600; }
+    .managed-gallery-filters button.is-active, .managed-gallery-filters button:hover { border-color: var(--gallery-accent); background: var(--gallery-accent); color: #fff; }
+    .managed-gallery-result { margin-bottom: 16px; text-align: center; font-size: .9rem; }
+    .managed-gallery-card { height: 100%; overflow: hidden; border: 1px solid #e7edf1; border-radius: 16px; background: #fff; box-shadow: 0 5px 18px rgba(27,48,62,.05); transition: transform .18s ease, box-shadow .18s ease; }
+    .managed-gallery-card:hover { transform: translateY(-3px); box-shadow: 0 12px 28px rgba(27,48,62,.12); }
+    .managed-gallery-image-link { position: relative; display: block; width: 100%; padding: 0; overflow: hidden; border: 0; background: #e9eef1; text-align: left; cursor: zoom-in; }
+    .managed-gallery-image-link img { display: block; width: 100%; height: 245px; object-fit: cover; transition: transform .25s ease; }
+    .managed-gallery-card:hover .managed-gallery-image-link img { transform: scale(1.035); }
+    .managed-gallery-zoom { position: absolute; right: 12px; bottom: 12px; display: grid; width: 38px; height: 38px; place-items: center; border-radius: 50%; background: rgba(24,39,51,.82); color: #fff; }
+    .managed-gallery-caption { padding: 15px 17px 16px; }
+    .managed-gallery-caption > span { color: var(--gallery-accent); font-size: .75rem; font-weight: 700; }
+    .managed-gallery-caption h3 { overflow: hidden; margin: 4px 0; font-size: 1rem; font-weight: 700; text-overflow: ellipsis; white-space: nowrap; }
+    .managed-gallery-lightbox { position: fixed; width: min(94vw, 1080px); max-width: none; max-height: 92vh; padding: 0; overflow: auto; border: 1px solid rgba(255,255,255,.14); border-radius: 20px; background: #17242c; box-shadow: 0 28px 80px rgba(0,0,0,.45); color: #fff; }
+    .managed-gallery-lightbox::backdrop { background: rgba(8,15,20,.82); backdrop-filter: blur(5px); }
+    .managed-gallery-lightbox-inner { position: relative; }
+    .managed-gallery-lightbox-image { display: block; width: 100%; max-height: 72vh; object-fit: contain; background: #0e171c; }
+    .managed-gallery-lightbox-close { position: absolute; top: 14px; right: 14px; z-index: 2; display: grid; width: 42px; height: 42px; place-items: center; border: 1px solid rgba(255,255,255,.26); border-radius: 50%; background: rgba(20,31,39,.8); color: #fff; cursor: pointer; }
+    .managed-gallery-lightbox-caption { display: flex; align-items: center; justify-content: space-between; gap: 18px; padding: 20px 24px; }
+    .managed-gallery-lightbox-caption span { color: #ffc08e; font-size: .7rem; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; }
+    .managed-gallery-lightbox-caption h2 { margin: 4px 0 0; color: #fff; font-size: 1.25rem; font-weight: 800; }
+    .managed-gallery-download { display: inline-flex; flex: 0 0 auto; align-items: center; gap: 8px; padding: 10px 14px; border: 1px solid rgba(255,255,255,.2); border-radius: 11px; color: #fff; font-size: .85rem; font-weight: 700; text-decoration: none; }
+    .managed-gallery-download:hover { border-color: var(--gallery-accent); background: rgba(243,112,33,.15); color: #fff; }
+    .managed-gallery-lightbox-close:focus-visible, .managed-gallery-download:focus-visible, .managed-gallery-image-link:focus-visible { outline: 3px solid #f37021; outline-offset: 3px; }
+    .managed-gallery-empty, .managed-gallery-empty-filter { padding: 48px 20px; border: 1px dashed #cfd9df; border-radius: 16px; background: #fff; color: #687985; text-align: center; }
+    .managed-gallery-empty i { margin-bottom: 14px; color: var(--gallery-accent); font-size: 2rem; }
+    .managed-gallery-empty h2 { color: #1d2b34; font-size: 1.25rem; font-weight: 700; }
+    .managed-gallery-empty p { margin: 0; }
+    @media (max-width: 575.98px) {
+        .managed-gallery-image-link img { height: 215px; }
+        .managed-gallery-lightbox-caption { align-items: flex-start; flex-direction: column; padding: 18px; }
+    }
+</style>
+
+<script>
+    (function () {
+        var lightbox = document.getElementById("galleryLightbox");
+        var lightboxImage = document.getElementById("galleryLightboxImage");
+        var lightboxTitle = document.getElementById("galleryLightboxTitle");
+        var lightboxCategory = document.getElementById("galleryLightboxCategory");
+        var downloadLink = document.getElementById("galleryLightboxDownload");
+        var closeButton = document.querySelector(".managed-gallery-lightbox-close");
+
+        document.querySelectorAll(".managed-gallery-image-link").forEach(function (button) {
+            button.addEventListener("click", function () {
+                var imageUrl = button.dataset.imageUrl;
+                lightboxImage.src = imageUrl;
+                lightboxImage.alt = button.dataset.imageTitle;
+                lightboxTitle.textContent = button.dataset.imageTitle;
+                lightboxCategory.textContent = button.dataset.imageCategory;
+                downloadLink.href = imageUrl + (imageUrl.indexOf("?") === -1 ? "?" : "&") + "download=1";
+                downloadLink.download = imageUrl.split("/").pop() || "gallery-image";
+                lightbox.showModal();
+            });
+        });
+
+        closeButton.addEventListener("click", function () {
+            lightbox.close();
+        });
+        lightbox.addEventListener("click", function (event) {
+            if (event.target === lightbox) lightbox.close();
+        });
+
+        var filterButtons = document.querySelectorAll(".managed-gallery-filters button");
+        var items = document.querySelectorAll(".managed-gallery-item");
+        var result = document.getElementById("galleryResult");
+        var empty = document.getElementById("galleryEmptyFilter");
+
+        filterButtons.forEach(function (button) {
+            button.addEventListener("click", function () {
+                var filter = button.dataset.filter;
+                var visibleCount = 0;
+
+                filterButtons.forEach(function (item) {
+                    var active = item === button;
+                    item.classList.toggle("is-active", active);
+                    item.setAttribute("aria-pressed", String(active));
+                });
+                items.forEach(function (item) {
+                    var visible = filter === "all" || item.dataset.category === filter;
+                    item.classList.toggle("d-none", !visible);
+                    if (visible) visibleCount += 1;
+                });
+                result.textContent = visibleCount + " छायाचित्रे दाखवत आहोत";
+                empty.classList.toggle("d-none", visibleCount > 0);
+            });
+        });
+    }());
+</script>
+{% endblock %}

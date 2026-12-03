@@ -5,6 +5,7 @@ urlpatterns = [
 
     # Dashboard Home
     path("", views.dashboard_home, name="dashboard_home"),
+    path("visitors/", views.visitor_analytics, name="visitor_analytics"),
 
     # Gallery
     path("gallery/", views.gallery_list, name="gallery_list"),
@@ -30,6 +31,12 @@ urlpatterns = [
     path("contact-messages/<int:pk>/", views.contact_detail, name="contact_detail"),
     path("contact-messages/edit/<int:pk>/", views.contact_edit, name="contact_edit"),
     path("contact-messages/delete/<int:pk>/", views.contact_delete, name="contact_delete"),
+
+    # Join registrations
+    path("join/", views.join_list, name="join_list"),
+    path("join/<int:pk>/", views.join_detail, name="join_detail"),
+    path("join/<int:pk>/review/", views.join_toggle_review, name="join_toggle_review"),
+    path("join/<int:pk>/delete/", views.join_delete, name="join_delete"),
 
 # =====================================================
 # News

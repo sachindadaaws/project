@@ -1,740 +1,602 @@
 {% extends "app/base_mr.html" %}
 {% load static %}
 
-{% block title %}आमच्याशी संपर्क साधा - सचिन कल्याणशेट्टी{% endblock %}
+{% block title %}सचिन कल्याणशेट्टी यांच्याशी संपर्क | अक्कलकोट कार्यालय{% endblock %}
+{% block meta_description %}अक्कलकोटचे आमदार सचिन कल्याणशेट्टी यांच्या कार्यालयाशी संपर्क साधा किंवा मतदारसंघातील प्रश्नाबाबत संदेश पाठवा.{% endblock %}
 
 {% block content %}
-
 <style>
-:root{
-    --lotus:#f37021;
-    --dark:#1f2a33;
-    --light:#f8f9fa;
-}
+  .contact-page {
+    --contact-navy: #1b2c3b;
+    --contact-ink: #263640;
+    --contact-muted: #687782;
+    --contact-orange: #ef762b;
+    --contact-border: #e3e9ed;
+    color: var(--contact-ink);
+    background: #f5f7f8;
+    font-family: "Nirmala UI", "Noto Sans Devanagari", Mangal, sans-serif;
+    line-height: 1.7;
+  }
 
-/* ================= HERO ================= */
-.contact-hero{
+  .contact-page h1,
+  .contact-page h2,
+  .contact-page h3 {
+    font-family: "Nirmala UI", "Noto Sans Devanagari", Mangal, sans-serif;
+    text-wrap: balance;
+  }
+
+  .contact-hero {
+    position: relative;
+    overflow: hidden;
+    padding: clamp(3.5rem, 8vw, 6rem) 0;
+    color: #fff;
     background:
-    linear-gradient(rgba(31,42,51,.88),rgba(31,42,51,.88)),
-    url("{% static 'images/s8.jpg' %}") center/cover;
-    color:white;
-    padding:100px 0;
-    text-align:center;
-}
+      linear-gradient(105deg, rgba(20, 38, 52, 0.96), rgba(27, 45, 59, 0.8)),
+      url("{% static 'images/s8.jpg' %}") center 42% / cover;
+  }
 
-.contact-hero h1{
-    font-weight:800;
-}
+  .contact-hero::after {
+    position: absolute;
+    right: -120px;
+    bottom: -270px;
+    width: 520px;
+    height: 520px;
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    border-radius: 50%;
+    content: "";
+    pointer-events: none;
+  }
 
-.contact-hero p{
-    max-width:750px;
-    margin:auto;
-    opacity:0.95;
-}
+  .contact-hero-content { position: relative; z-index: 1; max-width: 830px; }
 
-/* ================= MAIN WRAPPER ================= */
-.contact-wrapper{
-    margin-top:-50px;
-    position:relative;
-    z-index:10;
-}
+  .contact-eyebrow,
+  .contact-section-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    color: #f4a36a;
+    font-size: 0.8rem;
+    font-weight: 800;
+  }
 
-/* ================= CARD ================= */
-.contact-card,
-.info-card,
-.office-card,
-.staff-card{
-    background:white;
-    border-radius:18px;
-    box-shadow:0 8px 24px rgba(0,0,0,0.08);
-    transition:0.35s;
-}
+  .contact-hero h1 {
+    max-width: 750px;
+    margin: 15px 0;
+    font-size: clamp(2rem, 5vw, 3.5rem);
+    font-weight: 850;
+    line-height: 1.25;
+  }
 
-.contact-card{
-    padding:35px;
-}
+  .contact-hero p {
+    max-width: 720px;
+    margin: 0;
+    color: rgba(255, 255, 255, 0.86);
+    font-size: clamp(1rem, 2vw, 1.1rem);
+    line-height: 1.8;
+  }
 
-.info-card{
-    padding:25px;
-    text-align:center;
-    height:100%;
-}
+  .contact-hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 24px; }
 
-.office-card{
-    padding:28px;
-    height:100%;
-}
+  .contact-hero-actions a {
+    display: inline-flex;
+    min-height: 46px;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    padding: 10px 17px;
+    border: 1px solid rgba(255, 255, 255, 0.34);
+    border-radius: 12px;
+    color: #fff;
+    font-size: 0.9rem;
+    font-weight: 750;
+    text-decoration: none;
+    transition: transform 0.2s ease, background 0.2s ease, border-color 0.2s ease;
+  }
 
-.staff-card{
-    padding:22px;
-    text-align:center;
-}
+  .contact-hero-actions a:first-child { border-color: var(--contact-orange); background: var(--contact-orange); }
 
-.contact-card:hover,
-.info-card:hover,
-.office-card:hover,
-.staff-card:hover{
-    transform:translateY(-6px);
-    box-shadow:0 18px 40px rgba(0,0,0,0.14);
-}
+  .contact-hero-actions a:hover {
+    transform: translateY(-2px);
+    border-color: #fff;
+    background: rgba(255, 255, 255, 0.12);
+    color: #fff;
+  }
 
-/* ================= ICON ================= */
-.info-icon{
-    width:65px;
-    height:65px;
-    display:flex;
-    align-items:center;
-    justify-content:center;
-    margin:auto auto 15px;
-    border-radius:50%;
-    background:rgba(243,112,33,0.1);
-}
+  .contact-hero-actions a:first-child:hover { border-color: #ff9a5c; background: #ff8a45; }
 
-.info-icon i{
-    color:var(--lotus);
-    font-size:28px;
-}
+  .contact-content { padding-top: clamp(2rem, 5vw, 3.75rem); padding-bottom: clamp(3rem, 6vw, 5rem); }
 
-/* ================= TITLES ================= */
-.section-title{
-    font-weight:800;
-    color:var(--dark);
-    margin-bottom:25px;
-}
+  .contact-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.35fr) minmax(280px, 0.75fr);
+    align-items: start;
+    gap: clamp(1.25rem, 3vw, 2rem);
+  }
 
-.contact-card h4{
-    font-weight:800;
-    color:var(--dark);
-}
+  .contact-form-card,
+  .contact-side-card,
+  .contact-location-card,
+  .contact-next-card {
+    border: 1px solid rgba(30, 48, 61, 0.08);
+    border-radius: 20px;
+    background: #fff;
+    box-shadow: 0 14px 36px rgba(27, 43, 55, 0.07);
+  }
 
-/* ================= FORM ================= */
-.form-label{
-    font-weight:600;
-    margin-bottom:8px;
-}
+  .contact-form-card {
+    padding: clamp(1.2rem, 3.5vw, 2.35rem);
+    border-top: 4px solid var(--contact-orange);
+  }
 
-.form-control,
-.form-select{
-    border-radius:12px;
-    padding:12px 15px;
-    border:1px solid #ddd;
-}
+  .contact-form-heading { margin-bottom: 22px; }
 
-.form-control:focus,
-.form-select:focus{
-    border-color:var(--lotus);
-    box-shadow:0 0 0 0.2rem rgba(243,112,33,0.18);
-}
+  .contact-form-heading h2 {
+    margin: 8px 0;
+    color: var(--contact-navy);
+    font-size: clamp(1.45rem, 3vw, 1.95rem);
+    font-weight: 850;
+  }
 
-/* ================= BUTTON ================= */
-.submit-btn{
-    background:linear-gradient(135deg,#ff9933,#f37021);
-    color:white;
-    border:none;
-    padding:14px;
-    border-radius:12px;
-    font-weight:700;
-    transition:0.3s;
-}
+  .contact-form-heading p { margin: 0; color: var(--contact-muted); }
+  .contact-page .alert { border-radius: 12px; }
 
-.submit-btn:hover{
-    transform:translateY(-2px);
-    box-shadow:0 12px 25px rgba(243,112,33,0.28);
-    color:white;
-}
+  .contact-page .form-label {
+    margin-bottom: 7px;
+    color: #354752;
+    font-size: 0.9rem;
+    font-weight: 750;
+  }
 
-/* ================= MAP ================= */
-.map-box{
-    overflow:hidden;
-    border-radius:18px;
-    box-shadow:0 8px 24px rgba(0,0,0,0.08);
-}
+  .contact-page .form-control,
+  .contact-page .form-select {
+    min-height: 49px;
+    border: 1px solid #dce4e8;
+    border-radius: 12px;
+    background-color: #fbfcfd;
+    color: var(--contact-ink);
+    font-family: inherit;
+    font-size: 0.93rem;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+  }
 
-/* ================= OFFICE INFO ================= */
-.office-list{
-    list-style:none;
-    padding:0;
-    margin:0;
-}
+  .contact-page textarea.form-control { min-height: 150px; resize: vertical; }
 
-.office-list li{
-    padding:10px 0;
-    border-bottom:1px solid #eee;
-}
+  .contact-page .form-control:focus,
+  .contact-page .form-select:focus {
+    border-color: var(--contact-orange);
+    background: #fff;
+    box-shadow: 0 0 0 0.22rem rgba(239, 118, 43, 0.15);
+  }
 
-.office-list li:last-child{
-    border-bottom:none;
-}
+  .contact-page .is-invalid { border-color: #dc3545; }
 
-/* ================= STAFF ================= */
-.staff-card h6{
-    font-weight:700;
-    margin-top:12px;
-}
+  .contact-field-help { display: block; margin-top: 6px; color: var(--contact-muted); font-size: 0.8rem; }
 
-.staff-role{
-    color:var(--lotus);
-    font-weight:600;
-    font-size:14px;
-}
+  .contact-form-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    margin-top: 8px;
+  }
 
-/* ================= QUICK SUPPORT ================= */
-.support-box{
-    background:#fff8f2;
-    border-left:5px solid var(--lotus);
-    padding:25px;
-    border-radius:14px;
-}
+  .contact-character-count { color: var(--contact-muted); font-size: 0.8rem; }
 
-/* ================= RESPONSIVE ================= */
-@media(max-width:768px){
+  .contact-submit {
+    display: inline-flex;
+    min-height: 50px;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    padding: 12px 20px;
+    border: 0;
+    border-radius: 12px;
+    background: linear-gradient(130deg, #f99a4e, #e96320);
+    box-shadow: 0 10px 22px rgba(222, 97, 34, 0.2);
+    color: #fff;
+    font-family: inherit;
+    font-weight: 800;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+  }
 
-    .contact-hero{
-        padding:80px 0;
-    }
+  .contact-submit:hover { transform: translateY(-2px); box-shadow: 0 14px 28px rgba(222, 97, 34, 0.28); color: #fff; }
 
-    .contact-wrapper{
-        margin-top:20px;
-    }
+  .contact-privacy-note {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    margin: 18px 0 0;
+    padding: 13px 15px;
+    border-radius: 12px;
+    background: #f4f8f6;
+    color: #52685e;
+    font-size: 0.83rem;
+  }
 
-}
+  .contact-privacy-note i { margin-top: 4px; color: #438269; }
+  .contact-sidebar { display: grid; gap: 18px; }
+
+  .contact-side-card { padding: clamp(1.2rem, 2.5vw, 1.6rem); }
+
+  .contact-side-card h2,
+  .contact-location-card h2 {
+    margin: 8px 0;
+    color: var(--contact-navy);
+    font-size: 1.2rem;
+    font-weight: 850;
+  }
+
+  .contact-side-card > p,
+  .contact-location-card p { margin: 0; color: var(--contact-muted); font-size: 0.9rem; }
+
+  .contact-topic-list { display: grid; gap: 9px; margin-top: 17px; }
+
+  .contact-topic {
+    display: flex;
+    width: 100%;
+    min-height: 48px;
+    align-items: center;
+    gap: 11px;
+    padding: 9px 11px;
+    border: 1px solid var(--contact-border);
+    border-radius: 12px;
+    background: #fff;
+    color: #344852;
+    font-family: inherit;
+    font-size: 0.88rem;
+    font-weight: 700;
+    text-align: right;
+    transition: transform 0.18s ease, border-color 0.18s ease, background 0.18s ease, box-shadow 0.18s ease;
+  }
+
+  .contact-topic i {
+    display: grid;
+    flex: 0 0 32px;
+    width: 32px;
+    height: 32px;
+    place-items: center;
+    border-radius: 10px;
+    background: #fff1e8;
+    color: var(--contact-orange);
+    font-size: 1rem;
+  }
+
+  .contact-topic:hover,
+  .contact-topic[aria-pressed="true"] {
+    transform: translateX(3px);
+    border-color: #efb18a;
+    background: #fff9f5;
+    box-shadow: 0 6px 15px rgba(27, 43, 55, 0.06);
+  }
+
+  .contact-topic:focus-visible,
+  .contact-hero-actions a:focus-visible,
+  .contact-map-link:focus-visible,
+  .contact-next-card a:focus-visible {
+    outline: 3px solid rgba(239, 118, 43, 0.42);
+    outline-offset: 3px;
+  }
+
+  .contact-topic-status { min-height: 1.4em; margin: 12px 0 0; color: #52685e; font-size: 0.82rem; }
+
+  .contact-steps { display: grid; gap: 13px; margin-top: 17px; }
+
+  .contact-step { display: grid; grid-template-columns: 35px minmax(0, 1fr); align-items: start; gap: 11px; }
+
+  .contact-step-number {
+    display: grid;
+    width: 34px;
+    height: 34px;
+    place-items: center;
+    border-radius: 11px;
+    background: #edf3f6;
+    color: #315367;
+    font-size: 0.8rem;
+    font-weight: 850;
+  }
+
+  .contact-step h3 { margin: 0 0 2px; color: var(--contact-navy); font-size: 0.9rem; font-weight: 800; }
+  .contact-step p { margin: 0; color: var(--contact-muted); font-size: 0.83rem; line-height: 1.6; }
+
+  .contact-location-card { overflow: hidden; }
+  .contact-location-copy { padding: 18px 20px 14px; }
+
+  .contact-location-address { display: flex; align-items: flex-start; gap: 9px; margin-top: 11px !important; }
+  .contact-location-address i { margin-top: 5px; color: var(--contact-orange); }
+  .contact-map { display: block; width: 100%; height: 205px; border: 0; }
+
+  .contact-map-link {
+    display: flex;
+    min-height: 44px;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 10px 18px;
+    border-top: 1px solid var(--contact-border);
+    color: #9c4c1d;
+    font-size: 0.86rem;
+    font-weight: 800;
+    text-decoration: none;
+  }
+
+  .contact-map-link:hover { background: #fff8f2; color: #793a16; }
+  .contact-next-step { margin-top: clamp(2rem, 4vw, 3rem); }
+
+  .contact-next-card {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    padding: clamp(1.2rem, 3vw, 1.8rem);
+    background: linear-gradient(110deg, #fff8f2, #fff);
+  }
+
+  .contact-next-card h2 { margin: 0 0 5px; color: var(--contact-navy); font-size: 1.2rem; font-weight: 850; }
+  .contact-next-card p { margin: 0; color: var(--contact-muted); font-size: 0.9rem; }
+  .contact-next-links { display: flex; flex: 0 0 auto; flex-wrap: wrap; gap: 9px; }
+
+  .contact-next-links a {
+    display: inline-flex;
+    min-height: 41px;
+    align-items: center;
+    gap: 7px;
+    padding: 9px 13px;
+    border: 1px solid #ecd3c2;
+    border-radius: 10px;
+    background: #fff;
+    color: #7d461f;
+    font-size: 0.84rem;
+    font-weight: 750;
+    text-decoration: none;
+    transition: transform 0.18s ease, background 0.18s ease;
+  }
+
+  .contact-next-links a:hover { transform: translateY(-2px); background: #fff1e6; }
+
+  @media (max-width: 991.98px) {
+    .contact-grid { grid-template-columns: minmax(0, 1fr); }
+    .contact-sidebar { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .contact-location-card { grid-column: 1 / -1; }
+  }
+
+  @media (max-width: 575.98px) {
+    .contact-hero { padding: 3.25rem 0; }
+    .contact-hero-actions { align-items: stretch; flex-direction: column; }
+    .contact-hero-actions a { width: 100%; }
+    .contact-sidebar { grid-template-columns: minmax(0, 1fr); }
+    .contact-location-card { grid-column: auto; }
+    .contact-form-footer,
+    .contact-next-card { align-items: stretch; flex-direction: column; }
+    .contact-submit { width: 100%; }
+    .contact-next-links a { flex: 1 1 auto; justify-content: center; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .contact-page *,
+    .contact-page *::before,
+    .contact-page *::after { scroll-behavior: auto !important; transition-duration: 0.01ms !important; }
+    .contact-topic:hover,
+    .contact-hero-actions a:hover,
+    .contact-submit:hover,
+    .contact-next-links a:hover { transform: none; }
+  }
 </style>
 
-<!-- ================= HERO ================= -->
-<section class="contact-hero">
+<main class="contact-page">
+  <section class="contact-hero" aria-labelledby="contact-title">
     <div class="container">
+      <div class="contact-hero-content">
+        <span class="contact-eyebrow"><i class="bi bi-chat-heart" aria-hidden="true"></i> आपले म्हणणे महत्त्वाचे आहे</span>
+        <h1 id="contact-title">आम्ही आपली कशी मदत करू शकतो ते सांगा</h1>
+        <p>स्थानिक समस्या, मार्गदर्शनाची गरज किंवा सूचना आमच्यापर्यंत पोहोचवा. आपला संदेश कार्यालयाला मिळेल; आपण आपली बाब स्वतःच्या शब्दांत सांगू शकता.</p>
+        <div class="contact-hero-actions">
+          <a href="#contact-form"><i class="bi bi-pencil-square" aria-hidden="true"></i> कार्यालयाला संदेश लिहा</a>
+          <a href="#office-location"><i class="bi bi-geo-alt" aria-hidden="true"></i> कार्यालयाचा पत्ता पहा</a>
+        </div>
+      </div>
+    </div>
+  </section>
 
-        <h1 class="display-4 mb-3">
-            सार्वजनिक कार्यालयाशी संपर्क साधा
-        </h1>
+  <div class="container contact-content">
+    <div class="contact-grid">
+      <section class="contact-form-card" id="contact-form" aria-labelledby="contact-form-title">
+        <div class="contact-form-heading">
+          <span class="contact-section-label">संपर्क साधण्याचा सोपा मार्ग</span>
+          <h2 id="contact-form-title">आम्हाला संदेश पाठवा</h2>
+          <p>काय घडत आहे आणि कार्यालयाकडून कोणती मदत अपेक्षित आहे ते सांगा. * असलेली माहिती आवश्यक आहे.</p>
+        </div>
 
-        <p class="lead">
-            आपल्या सूचना, सार्वजनिक तक्रारी,
-            विकास योजनेच्या प्रस्तावांबद्दल आणि मतदारसंघाशी संबंधित समस्यांबद्दल आपल्या कार्यालयाशी शेअर करा.
-            आपण प्रत्येक नागरिकाला कार्यक्षमपणे मदत करण्यासाठी कटिबद्ध आहोत.
+        {% if messages %}
+          {% for message in messages %}
+            <div class="alert alert-{{ message.tags }} mb-4" role="status">{{ message }}</div>
+          {% endfor %}
+        {% endif %}
+        {% if form_error %}
+          <div class="alert alert-danger mb-4" role="alert">{{ form_error }}</div>
+        {% endif %}
+
+        <form method="post" id="office-contact-form">
+          {% csrf_token %}
+
+          <div class="row g-3">
+            <div class="col-md-6">
+              <label class="form-label" for="contact-name">आपले नाव *</label>
+              <input class="form-control{% if form.name.errors %} is-invalid{% endif %}" id="contact-name" name="name" type="text" maxlength="100" autocomplete="name" placeholder="आपल्याला कोणत्या नावाने संबोधावे?" value="{{ form.name.value|default_if_none:'' }}" required>
+            </div>
+            <div class="col-md-6">
+              <label class="form-label" for="contact-phone">दूरध्वनी क्रमांक *</label>
+              <input class="form-control{% if form.phone.errors %} is-invalid{% endif %}" id="contact-phone" name="phone" type="tel" maxlength="15" autocomplete="tel" inputmode="tel" placeholder="गरज पडल्यास संपर्कासाठी" value="{{ form.phone.value|default_if_none:'' }}" required>
+            </div>
+            <div class="col-md-6">
+              <label class="form-label" for="contact-email">ई-मेल पत्ता *</label>
+              <input class="form-control{% if form.email.errors %} is-invalid{% endif %}" id="contact-email" name="email" type="email" maxlength="254" autocomplete="email" placeholder="name@example.com" value="{{ form.email.value|default_if_none:'' }}" required>
+            </div>
+            <div class="col-md-6">
+              <label class="form-label" for="contact-subject">विषय *</label>
+              <input class="form-control{% if form.subject.errors %} is-invalid{% endif %}" id="contact-subject" name="subject" type="text" maxlength="200" placeholder="आपल्या संदेशाचा थोडक्यात विषय" value="{{ form.subject.value|default_if_none:'' }}" required>
+            </div>
+            <div class="col-12">
+              <label class="form-label" for="contact-category">संदेश कोणत्या विषयाबद्दल आहे? *</label>
+              <select class="form-select{% if form.grievance_type.errors %} is-invalid{% endif %}" id="contact-category" name="grievance_type" aria-describedby="contact-category-help" required>
+                <option value="">जवळचा विषय निवडा</option>
+                <option value="Infrastructure Issues"{% if form.grievance_type.value == "Infrastructure Issues" %} selected{% endif %}>रस्ते व पायाभूत सुविधा</option>
+                <option value="Water Supply"{% if form.grievance_type.value == "Water Supply" %} selected{% endif %}>पाणीपुरवठा</option>
+                <option value="Healthcare Services"{% if form.grievance_type.value == "Healthcare Services" %} selected{% endif %}>आरोग्यसेवा</option>
+                <option value="Education and Schools"{% if form.grievance_type.value == "Education and Schools" %} selected{% endif %}>शिक्षण व शाळा</option>
+                <option value="Social Welfare Schemes"{% if form.grievance_type.value == "Social Welfare Schemes" %} selected{% endif %}>शासकीय योजना व कल्याणकारी मदत</option>
+                <option value="Electricity"{% if form.grievance_type.value == "Electricity" %} selected{% endif %}>वीज</option>
+                <option value="Sanitation"{% if form.grievance_type.value == "Sanitation" %} selected{% endif %}>स्वच्छता</option>
+                <option value="Public Transport"{% if form.grievance_type.value == "Public Transport" %} selected{% endif %}>सार्वजनिक वाहतूक</option>
+                <option value="Law and Order"{% if form.grievance_type.value == "Law and Order" %} selected{% endif %}>कायदा व सार्वजनिक सुरक्षितता</option>
+                <option value="Land and Property"{% if form.grievance_type.value == "Land and Property" %} selected{% endif %}>जमीन व मालमत्ता</option>
+                <option value="Other"{% if form.grievance_type.value == "Other" %} selected{% endif %}>इतर विषय</option>
+              </select>
+              <small class="contact-field-help" id="contact-category-help">जवळचा विषय निवडा. अधिक तपशील खाली लिहू शकता.</small>
+            </div>
+            <div class="col-12">
+              <label class="form-label" for="contact-message">आपला संदेश *</label>
+              <textarea class="form-control{% if form.message.errors %} is-invalid{% endif %}" id="contact-message" name="message" rows="5" maxlength="1500" placeholder="काय घडले, कुठे घडत आहे आणि कोणती मदत उपयोगी ठरेल ते लिहा." required>{{ form.message.value|default_if_none:'' }}</textarea>
+              <div class="contact-form-footer">
+                <small class="contact-field-help mt-0">गाव किंवा परिसराचे नाव दिल्यास समस्या समजून घेण्यास मदत होईल.</small>
+                <span class="contact-character-count" id="contact-character-count" aria-live="polite">० / १५००</span>
+              </div>
+            </div>
+            <div class="col-12">
+              <button class="contact-submit" type="submit">
+                <i class="bi bi-send" aria-hidden="true"></i> संदेश पाठवा
+              </button>
+            </div>
+          </div>
+        </form>
+
+        <p class="contact-privacy-note">
+          <i class="bi bi-shield-check" aria-hidden="true"></i>
+          <span>आपल्या सुरक्षिततेसाठी OTP, पासवर्ड, PIN किंवा बँक तपशील देऊ नका. आपल्या विनंतीशी संबंधित माहितीच शेअर करा.</span>
         </p>
+      </section>
 
-    </div>
-</section>
+      <aside class="contact-sidebar" aria-label="संपर्क मार्गदर्शन">
+        <section class="contact-side-card" aria-labelledby="contact-topics-title">
+          <span class="contact-section-label">कुठून सुरुवात करावी हे समजत नाही?</span>
+          <h2 id="contact-topics-title">सामान्य विषय निवडा</h2>
+          <p>विषय निवडल्यावर तो फॉर्ममध्ये भरला जाईल. आपण तो कधीही बदलू शकता.</p>
+          <div class="contact-topic-list">
+            <button class="contact-topic" type="button" data-category="Infrastructure Issues" aria-pressed="false">
+              <i class="bi bi-cone-striped" aria-hidden="true"></i> रस्ते व स्थानिक पायाभूत सुविधा
+            </button>
+            <button class="contact-topic" type="button" data-category="Water Supply" aria-pressed="false">
+              <i class="bi bi-droplet-half" aria-hidden="true"></i> पाणीपुरवठा
+            </button>
+            <button class="contact-topic" type="button" data-category="Healthcare Services" aria-pressed="false">
+              <i class="bi bi-heart-pulse" aria-hidden="true"></i> आरोग्यसेवा
+            </button>
+            <button class="contact-topic" type="button" data-category="Social Welfare Schemes" aria-pressed="false">
+              <i class="bi bi-people" aria-hidden="true"></i> शासकीय योजना व कल्याणकारी मदत
+            </button>
+          </div>
+          <p class="contact-topic-status" id="contact-topic-status" aria-live="polite"></p>
+        </section>
 
-<!-- ================= MAIN ================= -->
-<section class="py-5">
-<div class="container contact-wrapper">
-
-    <div class="row g-5 align-items-start">
-
-        <!-- ================= FORM ================= -->
-        <div class="col-lg-7">
-
-            <div class="contact-card">
-
-                <h4 class="mb-2">
-                    आपला संदेश पाठवा
-                </h4>
-
-                <p class="text-muted mb-4">
-                    खालील फॉर्म भरा आणि आमच्या कार्यालयाच्या टीमकडून लवकरच संपर्क साधला जाईल.
-                </p>
-
-                {% if messages %}
-                    {% for message in messages %}
-                        <div class="alert alert-{{ message.tags }}">
-                            {{ message }}
-                        </div>
-                    {% endfor %}
-                {% endif %}
-
-                <form method="POST">
-                    {% csrf_token %}
-
-                    <div class="row">
-
-                        <div class="col-md-6 mb-3">
-                            <label class="form-label">
-                                पूर्ण नाव *
-                            </label>
-
-                            <input type="text"
-                                   name="name"
-                                   class="form-control"
-                                   placeholder="आपले पूर्ण नाव प्रविष्ट करा"
-                                   required>
-                        </div>
-
-                        <div class="col-md-6 mb-3">
-                            <label class="form-label">
-                                दूरध्वनी क्रमांक *
-                            </label>
-
-                            <input type="text"
-                                   name="phone"
-                                   class="form-control"
-                                   placeholder="मोबाइल क्रमांक प्रविष्ट करा"
-                                   required>
-                        </div>
-
-                    </div>
-
-                    <div class="mb-3">
-                        <label class="form-label">
-                            ई-मेल पत्ता *
-                        </label>
-
-                        <input type="email"
-                               name="email"
-                               class="form-control"
-                               placeholder="ई-मेल पत्ता प्रविष्ट करा"
-                               required>
-                    </div>
-
-                    <div class="mb-3">
-                        <label class="form-label">
-                            विषय *
-                        </label>
-
-                        <input type="text"
-                               name="subject"
-                               class="form-control"
-                               placeholder="विषय प्रविष्ट करा"
-                               required>
-                    </div>
-
-                    <div class="mb-3">
-                        <label class="form-label">
-                            तक्रार / विभाग *
-                        </label>
-
-                        <select name="grievance_type"
-                                class="form-select"
-                                required>
-
-                            <option value="">
-                                श्रेणी निवडा
-                            </option>
-
-                            <option>
-                                रस्ते व पायाभूत सुविधा
-                            </option>
-
-                            <option>
-                                पाणीपुरवठा
-                            </option>
-
-                            <option>
-                                आरोग्यसेवा
-                            </option>
-
-                            <option>
-                                शिक्षण व शाळा
-                            </option>
-
-                            <option>
-                                शासकीय योजना
-                            </option>
-
-                            <option>
-                                वीज समस्या
-                            </option>
-
-                            <option>
-                                स्वच्छता व साफसफाई
-                            </option>
-
-                            <option>
-                                सार्वजनिक वाहतूक
-                            </option>
-
-                            <option>
-                                शेती व शेतकरी
-                            </option>
-
-                            <option>
-                                महिला व बालकल्याण
-                            </option>
-
-                            <option>
-                                पेन्शन व वृद्ध नागरिक
-                            </option>
-
-                            <option>
-                                कायदा व सुव्यवस्था
-                            </option>
-
-                            <option>
-                                इतर
-                            </option>
-
-                        </select>
-                    </div>
-
-                    <div class="mb-4">
-                        <label class="form-label">
-                            आपला संदेश *
-                        </label>
-
-                        <textarea
-                        name="message"
-                        rows="5"
-                        class="form-control"
-                        placeholder="आपली समस्या, तक्रार, सूचना किंवा विनंती सविस्तर लिहा..."
-                        required></textarea>
-                    </div>
-
-                    <button type="submit"
-                            class="btn submit-btn w-100">
-
-                        संदेश पाठवा
-
-                    </button>
-
-                </form>
-
+        <section class="contact-side-card" aria-labelledby="contact-next-title">
+          <span class="contact-section-label">पुढे काय होईल?</span>
+          <h2 id="contact-next-title">तीन सोपी पावले</h2>
+          <div class="contact-steps">
+            <div class="contact-step">
+              <span class="contact-step-number">०१</span>
+              <div><h3>समस्या सांगा</h3><p>विषय निवडा आणि समस्या आपल्या शब्दांत स्पष्ट करा.</p></div>
             </div>
-
-        </div>
-
-        <!-- ================= RIGHT SIDE ================= -->
-        <div class="col-lg-5">
-
-            <div class="row g-4">
-
-                <!-- ADDRESS -->
-                <div class="col-md-6">
-                    <div class="info-card">
-
-                        <div class="info-icon">
-                            <i class="bi bi-geo-alt-fill"></i>
-                        </div>
-
-                        <h6 class="fw-bold">
-                            कार्यालयाचा पत्ता
-                        </h6>
-
-                        <p class="mb-0 text-muted">
-                            एमएलए कार्यालय,<br>
-                            अक्कलकोट, सोलापूर,<br>
-                            महाराष्ट्र – 413216
-                        </p>
-
-                    </div>
-                </div>
-
-                <!-- PHONE -->
-                <div class="col-md-6">
-                    <div class="info-card">
-
-                        <div class="info-icon">
-                            <i class="bi bi-telephone-fill"></i>
-                        </div>
-
-                        <h6 class="fw-bold">
-                            फोन समर्थन
-                        </h6>
-
-                        <p class="mb-0 text-muted">
-                            +91-XXXXXXXXXX
-                        </p>
-
-                    </div>
-                </div>
-
-                <!-- EMAIL -->
-                <div class="col-md-6">
-                    <div class="info-card">
-
-                        <div class="info-icon">
-                            <i class="bi bi-envelope-fill"></i>
-                        </div>
-
-                        <h6 class="fw-bold">
-                            ई-मेल पत्ता
-                        </h6>
-
-                        <p class="mb-0 text-muted">
-                            office@akkalkotmla.in
-                        </p>
-
-                    </div>
-                </div>
-
-                <!-- HOURS -->
-                <div class="col-md-6">
-                    <div class="info-card">
-
-                        <div class="info-icon">
-                            <i class="bi bi-clock-fill"></i>
-                        </div>
-
-                        <h6 class="fw-bold">
-                            कार्यालयाचे वेळ
-                        </h6>
-
-                        <p class="mb-0 text-muted">
-                            सोम – शनि<br>
-                            10:00 AM – 6:00 PM
-                        </p>
-
-                    </div>
-                </div>
-
+            <div class="contact-step">
+              <span class="contact-step-number">०२</span>
+              <div><h3>संपर्काची माहिती द्या</h3><p>गरज पडल्यास कार्यालयाला संपर्क करता यावा म्हणून दूरध्वनी व ई-मेल द्या.</p></div>
             </div>
-
-            <!-- MAP -->
-            <div class="map-box mt-4">
-
-                <iframe
-                src="https://www.google.com/maps?q=Akkalkot,+Maharashtra&output=embed"
-                width="100%"
-                height="300"
-                style="border:0;"
-                allowfullscreen=""
-                loading="lazy">
-                </iframe>
-
+            <div class="contact-step">
+              <span class="contact-step-number">०३</span>
+              <div><h3>संदेशाचा विषय लक्षात ठेवा</h3><p>पुन्हा संपर्क साधताना संदेशाचा विषय सांगितल्यास संदर्भ शोधणे सोपे जाईल.</p></div>
             </div>
+          </div>
+        </section>
 
-        </div>
-
+        <section class="contact-location-card" id="office-location" aria-labelledby="office-location-title">
+          <div class="contact-location-copy">
+            <span class="contact-section-label">मतदारसंघ कार्यालय</span>
+            <h2 id="office-location-title">कार्यालयाचा पत्ता</h2>
+            <p class="contact-location-address">
+              <i class="bi bi-geo-alt-fill" aria-hidden="true"></i>
+              <span>अक्कलकोट, जिल्हा सोलापूर, महाराष्ट्र – ४१३२१६</span>
+            </p>
+          </div>
+          <iframe
+            class="contact-map"
+            src="https://www.google.com/maps?q=Akkalkot,+Maharashtra&amp;output=embed"
+            title="अक्कलकोट, महाराष्ट्राचा नकाशा"
+            loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade"
+            allowfullscreen>
+          </iframe>
+          <a class="contact-map-link" href="https://www.google.com/maps/search/?api=1&amp;query=Akkalkot%2C%20Maharashtra" target="_blank" rel="noopener noreferrer">
+            Google Maps मध्ये मार्ग पहा <i class="bi bi-box-arrow-up-right" aria-hidden="true"></i>
+          </a>
+        </section>
+      </aside>
     </div>
 
-</div>
-</section>
-
-<!-- ================= OFFICE INFO ================= -->
-<section class="py-5 bg-light">
-<div class="container">
-
-    <div class="row g-4">
-
-        <!-- OFFICE SERVICES -->
-        <div class="col-lg-4">
-
-            <div class="office-card">
-
-                <h4 class="section-title">
-                    कार्यालयातील सेवा
-                </h4>
-
-                <ul class="office-list">
-
-                    <li>
-                        शासकीय योजना मार्गदर्शन
-                    </li>
-
-                    <li>
-                        सार्वजनिक तक्रारी समर्थन
-                    </li>
-
-                    <li>
-                        प्रमाणपत्र सहाय्य
-                    </li>
-
-                    <li>
-                        शेतकरी व विद्यार्थी मदत केंद्र
-                    </li>
-
-                    <li>
-                        पेन्शन व कल्याण समर्थन
-                    </li>
-
-                    <li>
-                        मतदारसंघ विकास विनंत्या
-                    </li>
-
-                </ul>
-
-            </div>
-
+    <section class="contact-next-step" aria-labelledby="contact-next-step-title">
+      <div class="contact-next-card">
+        <div>
+          <h2 id="contact-next-step-title">इतर प्रकारची मदत हवी आहे?</h2>
+          <p>नागरिक सेवा पहा किंवा स्थानिक समस्या सार्वजनिक सर्वेक्षणात नोंदवा.</p>
         </div>
+        <nav class="contact-next-links" aria-label="मदतीसाठी इतर पर्याय">
+          <a href="{% url 'services_mr' %}"><i class="bi bi-grid" aria-hidden="true"></i> नागरिक सेवा</a>
+          <a href="{% url 'public_issues_mr' %}"><i class="bi bi-chat-square-text" aria-hidden="true"></i> सार्वजनिक समस्या</a>
+        </nav>
+      </div>
+    </section>
+  </div>
+</main>
 
-        <!-- VISITING HOURS -->
-        <div class="col-lg-4">
+<script>
+  (() => {
+    const page = document.querySelector(".contact-page");
+    if (!page) return;
 
-            <div class="office-card">
+    const categorySelect = page.querySelector("#contact-category");
+    const topicButtons = page.querySelectorAll(".contact-topic");
+    const topicStatus = page.querySelector("#contact-topic-status");
+    const messageField = page.querySelector("#contact-message");
+    const characterCount = page.querySelector("#contact-character-count");
+    const digits = new Intl.NumberFormat("mr-IN", { useGrouping: false });
 
-                <h4 class="section-title">
-                    भेटीची माहिती
-                </h4>
+    const updateSelectedTopic = () => {
+      let selectedTopicLabel = "";
+      topicButtons.forEach((button) => {
+        const selected = button.dataset.category === categorySelect.value;
+        button.setAttribute("aria-pressed", String(selected));
+        if (selected) selectedTopicLabel = button.textContent.trim();
+      });
+      if (!selectedTopicLabel && categorySelect.value) {
+        selectedTopicLabel = categorySelect.options[categorySelect.selectedIndex].textContent.trim();
+      }
+      topicStatus.textContent = selectedTopicLabel ? `निवडलेला विषय: ${selectedTopicLabel}` : "";
+    };
 
-                <ul class="office-list">
+    topicButtons.forEach((button) => {
+      button.addEventListener("click", () => {
+        categorySelect.value = button.dataset.category;
+        categorySelect.dispatchEvent(new Event("change", { bubbles: true }));
+        categorySelect.focus();
+      });
+    });
 
-                    <li>
-                        सार्वजनिक meetings:
-                        सोम – शनि (11 AM – 2 PM)
-                    </li>
+    categorySelect.addEventListener("change", updateSelectedTopic);
 
-                    <li>
-                        भेटीचे वेळापत्रक:
-                        विनंतीनुसार
-                    </li>
+    const updateCharacterCount = () => {
+      characterCount.textContent = `${digits.format(messageField.value.length)} / ${digits.format(messageField.maxLength)}`;
+    };
 
-                    <li>
-                        आपत्कालीन मदत:
-                        प्राधान्यप्रमाणे
-                    </li>
-
-                    <li>
-                        रविवार:
-                        बंद
-                    </li>
-
-                </ul>
-
-            </div>
-
-        </div>
-
-        <!-- QUICK HELP -->
-        <div class="col-lg-4">
-
-            <div class="support-box h-100">
-
-                <h4 class="fw-bold mb-3">
-                    ताबडतोब मदत हवी आहे?
-                </h4>
-
-                <p class="text-muted">
-                    आपत्कालीन मतदारसंघातील समस्या, कल्याण सहाय्य,
-                    किंवा योजना मदतीसाठी कार्यकाळात थेट आमच्या कार्यालयाशी संपर्क साधा.
-                </p>
-
-                <a href="tel:+91XXXXXXXXXX"
-                   class="btn submit-btn mt-2">
-
-                    कार्यालयाला कॉल करा
-
-                </a>
-
-            </div>
-
-        </div>
-
-    </div>
-
-</div>
-</section>
-
-<!-- ================= STAFF DIRECTORY ================= -->
-<section class="py-5">
-<div class="container">
-
-    <div class="text-center mb-5">
-
-        <h2 class="fw-bold">
-            कर्मचारी निर्देशिका
-        </h2>
-
-        <p class="text-muted">
-            नागरिक सहाय्य आणि मतदारसंघ विकासासाठी कार्यरत समर्पित कार्यसंघ
-        </p>
-
-    </div>
-
-    <div class="row g-4">
-
-        <!-- STAFF 1 -->
-        <div class="col-lg-3 col-md-6">
-
-            <div class="staff-card">
-
-                <div class="info-icon">
-                    <i class="bi bi-person-badge-fill"></i>
-                </div>
-
-                <h6>
-                    कार्यालय व्यवस्थापक
-                </h6>
-
-                <p class="staff-role">
-                    प्रशासन व समन्वय
-                </p>
-
-                <p class="small text-muted mb-0">
-                    +91-XXXXXXXXXX
-                </p>
-
-            </div>
-
-        </div>
-
-        <!-- STAFF 2 -->
-        <div class="col-lg-3 col-md-6">
-
-            <div class="staff-card">
-
-                <div class="info-icon">
-                    <i class="bi bi-people-fill"></i>
-                </div>
-
-                <h6>
-                    सार्वजनिक संबंध अधिकारी
-                </h6>
-
-                <p class="staff-role">
-                    नागरिक संवाद
-                </p>
-
-                <p class="small text-muted mb-0">
-                    +91-XXXXXXXXXX
-                </p>
-
-            </div>
-
-        </div>
-
-        <!-- STAFF 3 -->
-        <div class="col-lg-3 col-md-6">
-
-            <div class="staff-card">
-
-                <div class="info-icon">
-                    <i class="bi bi-journal-check"></i>
-                </div>
-
-                <h6>
-                    योजना समन्वयक
-                </h6>
-
-                <p class="staff-role">
-                    कल्याण योजना सहाय्य
-                </p>
-
-                <p class="small text-muted mb-0">
-                    +91-XXXXXXXXXX
-                </p>
-
-            </div>
-
-        </div>
-
-        <!-- STAFF 4 -->
-        <div class="col-lg-3 col-md-6">
-
-            <div class="staff-card">
-
-                <div class="info-icon">
-                    <i class="bi bi-laptop-fill"></i>
-                </div>
-
-                <h6>
-                    तांत्रिक समर्थन
-                </h6>
-
-                <p class="staff-role">
-                    वेबसाइट आणि डिजिटल सेवा
-                </p>
-
-                <p class="small text-muted mb-0">
-                    +91-XXXXXXXXXX
-                </p>
-
-            </div>
-
-        </div>
-
-    </div>
-
-</div>
-</section>
-
+    messageField.addEventListener("input", updateCharacterCount);
+    updateSelectedTopic();
+    updateCharacterCount();
+  })();
+</script>
 {% endblock %}

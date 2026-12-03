@@ -1,589 +1,980 @@
 {% extends "app/base.html" %}
 {% load static %}
 
-{% block title %}Gallery - Sachin{% endblock %}
+{% block title %}Photo Gallery | Sachin Kalyanshetti{% endblock %}
 
 {% block content %}
+<main class="photo-gallery">
+  <section class="gallery-hero" aria-labelledby="gallery-title">
+    <div class="container">
+      <span class="gallery-eyebrow"><span aria-hidden="true"></span> Moments from the community</span>
+      <h1 id="gallery-title">Photo Gallery</h1>
+      <p>
+        Explore memorable moments, development initiatives, public events, social activities,
+        and constituency programs across Maharashtra.
+      </p>
+    </div>
+  </section>
+
+  <section class="gallery-content" aria-labelledby="gallery-collection-title">
+    <div class="container">
+      <div class="gallery-section-heading">
+        <span class="gallery-section-kicker">Explore the collection</span>
+        <h2 id="gallery-collection-title">People, places, and shared progress</h2>
+        <p>Choose a category or open any photograph to see it in full size.</p>
+      </div>
+
+      <div class="gallery-filters" role="group" aria-label="Filter gallery photographs">
+        <button type="button" class="gallery-filter-button is-active" data-filter="all" aria-pressed="true">All Events</button>
+        <button type="button" class="gallery-filter-button" data-filter="development" aria-pressed="false">Development</button>
+        <button type="button" class="gallery-filter-button" data-filter="meetings" aria-pressed="false">Public Meetings</button>
+        <button type="button" class="gallery-filter-button" data-filter="social" aria-pressed="false">Social Work</button>
+        <button type="button" class="gallery-filter-button" data-filter="campaigns" aria-pressed="false">Campaigns</button>
+      </div>
+
+      <p class="gallery-result-count" id="gallery-result-count" aria-live="polite">Showing 8 of 27 photographs</p>
+
+      <div class="row g-4" id="gallery-grid">
+        <div class="col-sm-6 col-lg-4 gallery-item" data-category="events">
+          <figure class="gallery-card">
+            <button
+              type="button"
+              class="gallery-image-button"
+              data-gallery-image="{% static 'images/g1.jpg' %}"
+              data-gallery-alt="Public event with a community gathering"
+              data-gallery-category="Events"
+              data-gallery-title="Public Event"
+              data-gallery-description="Community gathering and citizen interaction program"
+              aria-label="Open full image: Public Event"
+              aria-haspopup="dialog">
+              <img src="{% static 'images/g1.jpg' %}" alt="Public event with a community gathering" loading="lazy" decoding="async">
+              <span class="gallery-zoom-icon" aria-hidden="true"><i class="fas fa-expand"></i></span>
+            </button>
+            <figcaption class="gallery-card-content">
+              <span class="gallery-category-label">Events</span>
+              <h3>Public Event</h3>
+              <p>Community gathering and citizen interaction program</p>
+            </figcaption>
+          </figure>
+        </div>
+
+        <div class="col-sm-6 col-lg-4 gallery-item" data-category="development">
+          <figure class="gallery-card">
+            <button
+              type="button"
+              class="gallery-image-button"
+              data-gallery-image="{% static 'images/g2.jpg' %}"
+              data-gallery-alt="Development and public welfare event"
+              data-gallery-category="Development"
+              data-gallery-title="Development Work"
+              data-gallery-description="Infrastructure and public welfare initiative"
+              aria-label="Open full image: Development Work"
+              aria-haspopup="dialog">
+              <img src="{% static 'images/g2.jpg' %}" alt="Development and public welfare event" loading="lazy" decoding="async">
+              <span class="gallery-zoom-icon" aria-hidden="true"><i class="fas fa-expand"></i></span>
+            </button>
+            <figcaption class="gallery-card-content">
+              <span class="gallery-category-label">Development</span>
+              <h3>Development Work</h3>
+              <p>Infrastructure and public welfare initiative</p>
+            </figcaption>
+          </figure>
+        </div>
+
+        <div class="col-sm-6 col-lg-4 gallery-item" data-category="meetings">
+          <figure class="gallery-card">
+            <button
+              type="button"
+              class="gallery-image-button"
+              data-gallery-image="{% static 'images/g3.jpg' %}"
+              data-gallery-alt="Public meeting with community members"
+              data-gallery-category="Public Meetings"
+              data-gallery-title="Citizen Meeting"
+              data-gallery-description="Discussion with local residents and representatives"
+              aria-label="Open full image: Citizen Meeting"
+              aria-haspopup="dialog">
+              <img src="{% static 'images/g3.jpg' %}" alt="Public meeting with community members" loading="lazy" decoding="async">
+              <span class="gallery-zoom-icon" aria-hidden="true"><i class="fas fa-expand"></i></span>
+            </button>
+            <figcaption class="gallery-card-content">
+              <span class="gallery-category-label">Public Meetings</span>
+              <h3>Citizen Meeting</h3>
+              <p>Discussion with local residents and representatives</p>
+            </figcaption>
+          </figure>
+        </div>
+
+        <div class="col-sm-6 col-lg-4 gallery-item" data-category="social">
+          <figure class="gallery-card">
+            <button
+              type="button"
+              class="gallery-image-button"
+              data-gallery-image="{% static 'images/g4.jpg' %}"
+              data-gallery-alt="Community welfare activity"
+              data-gallery-category="Social Work"
+              data-gallery-title="Social Welfare"
+              data-gallery-description="Public support and welfare distribution activity"
+              aria-label="Open full image: Social Welfare"
+              aria-haspopup="dialog">
+              <img src="{% static 'images/g4.jpg' %}" alt="Community welfare activity" loading="lazy" decoding="async">
+              <span class="gallery-zoom-icon" aria-hidden="true"><i class="fas fa-expand"></i></span>
+            </button>
+            <figcaption class="gallery-card-content">
+              <span class="gallery-category-label">Social Work</span>
+              <h3>Social Welfare</h3>
+              <p>Public support and welfare distribution activity</p>
+            </figcaption>
+          </figure>
+        </div>
+
+        <div class="col-sm-6 col-lg-4 gallery-item" data-category="campaigns">
+          <figure class="gallery-card">
+            <button
+              type="button"
+              class="gallery-image-button"
+              data-gallery-image="{% static 'images/g5.jpg' %}"
+              data-gallery-alt="Campaign activity and public outreach"
+              data-gallery-category="Campaigns"
+              data-gallery-title="Campaign Activity"
+              data-gallery-description="Public outreach and constituency engagement"
+              aria-label="Open full image: Campaign Activity"
+              aria-haspopup="dialog">
+              <img src="{% static 'images/g5.jpg' %}" alt="Campaign activity and public outreach" loading="lazy" decoding="async">
+              <span class="gallery-zoom-icon" aria-hidden="true"><i class="fas fa-expand"></i></span>
+            </button>
+            <figcaption class="gallery-card-content">
+              <span class="gallery-category-label">Campaigns</span>
+              <h3>Campaign Activity</h3>
+              <p>Public outreach and constituency engagement</p>
+            </figcaption>
+          </figure>
+        </div>
+
+        <div class="col-sm-6 col-lg-4 gallery-item" data-category="campaigns">
+          <figure class="gallery-card">
+            <button
+              type="button"
+              class="gallery-image-button"
+              data-gallery-image="{% static 'images/g6.jpg' %}"
+              data-gallery-alt="Campaign activity and public outreach"
+              data-gallery-category="Campaigns"
+              data-gallery-title="Campaign Activity"
+              data-gallery-description="Public outreach and constituency engagement"
+              aria-label="Open full image: Campaign Activity"
+              aria-haspopup="dialog">
+              <img src="{% static 'images/g6.jpg' %}" alt="Campaign activity and public outreach" loading="lazy" decoding="async">
+              <span class="gallery-zoom-icon" aria-hidden="true"><i class="fas fa-expand"></i></span>
+            </button>
+            <figcaption class="gallery-card-content">
+              <span class="gallery-category-label">Campaigns</span>
+              <h3>Campaign Activity</h3>
+              <p>Public outreach and constituency engagement</p>
+            </figcaption>
+          </figure>
+        </div>
+
+        <div class="col-sm-6 col-lg-4 gallery-item" data-category="campaigns">
+          <figure class="gallery-card">
+            <button
+              type="button"
+              class="gallery-image-button"
+              data-gallery-image="{% static 'images/g7.jpg' %}"
+              data-gallery-alt="Campaign activity and public outreach"
+              data-gallery-category="Campaigns"
+              data-gallery-title="Campaign Activity"
+              data-gallery-description="Public outreach and constituency engagement"
+              aria-label="Open full image: Campaign Activity"
+              aria-haspopup="dialog">
+              <img src="{% static 'images/g7.jpg' %}" alt="Campaign activity and public outreach" loading="lazy" decoding="async">
+              <span class="gallery-zoom-icon" aria-hidden="true"><i class="fas fa-expand"></i></span>
+            </button>
+            <figcaption class="gallery-card-content">
+              <span class="gallery-category-label">Campaigns</span>
+              <h3>Campaign Activity</h3>
+              <p>Public outreach and constituency engagement</p>
+            </figcaption>
+          </figure>
+        </div>
+
+        <div class="col-sm-6 col-lg-4 gallery-item" data-category="campaigns">
+          <figure class="gallery-card">
+            <button
+              type="button"
+              class="gallery-image-button"
+              data-gallery-image="{% static 'images/g8.jpg' %}"
+              data-gallery-alt="Campaign activity and public outreach"
+              data-gallery-category="Campaigns"
+              data-gallery-title="Campaign Activity"
+              data-gallery-description="Public outreach and constituency engagement"
+              aria-label="Open full image: Campaign Activity"
+              aria-haspopup="dialog">
+              <img src="{% static 'images/g8.jpg' %}" alt="Campaign activity and public outreach" loading="lazy" decoding="async">
+              <span class="gallery-zoom-icon" aria-hidden="true"><i class="fas fa-expand"></i></span>
+            </button>
+            <figcaption class="gallery-card-content">
+              <span class="gallery-category-label">Campaigns</span>
+              <h3>Campaign Activity</h3>
+              <p>Public outreach and constituency engagement</p>
+            </figcaption>
+          </figure>
+        </div>
+
+        <div class="col-sm-6 col-lg-4 gallery-item" data-category="events" hidden>
+          <figure class="gallery-card">
+            <button type="button" class="gallery-image-button" data-gallery-image="{% static 'images/1773209547824.jpg' %}" data-gallery-alt="Constituency event photograph" data-gallery-category="Events" data-gallery-title="Community Moment 01" data-gallery-description="A photograph from a constituency programme." aria-label="Open full image: Community Moment 01" aria-haspopup="dialog">
+              <img src="{% static 'images/1773209547824.jpg' %}" alt="Constituency event photograph" loading="lazy" decoding="async">
+              <span class="gallery-zoom-icon" aria-hidden="true"><i class="fas fa-expand"></i></span>
+            </button>
+            <figcaption class="gallery-card-content"><span class="gallery-category-label">Events</span><h3>Community Moment 01</h3><p>A photograph from a constituency programme.</p></figcaption>
+          </figure>
+        </div>
+
+        <div class="col-sm-6 col-lg-4 gallery-item" data-category="events" hidden>
+          <figure class="gallery-card">
+            <button type="button" class="gallery-image-button" data-gallery-image="{% static 'images/1773209547829.jpg' %}" data-gallery-alt="Constituency event photograph" data-gallery-category="Events" data-gallery-title="Community Moment 02" data-gallery-description="A photograph from a constituency programme." aria-label="Open full image: Community Moment 02" aria-haspopup="dialog">
+              <img src="{% static 'images/1773209547829.jpg' %}" alt="Constituency event photograph" loading="lazy" decoding="async">
+              <span class="gallery-zoom-icon" aria-hidden="true"><i class="fas fa-expand"></i></span>
+            </button>
+            <figcaption class="gallery-card-content"><span class="gallery-category-label">Events</span><h3>Community Moment 02</h3><p>A photograph from a constituency programme.</p></figcaption>
+          </figure>
+        </div>
+
+        <div class="col-sm-6 col-lg-4 gallery-item" data-category="events" hidden>
+          <figure class="gallery-card">
+            <button type="button" class="gallery-image-button" data-gallery-image="{% static 'images/1773209547838.jpg' %}" data-gallery-alt="Constituency event photograph" data-gallery-category="Events" data-gallery-title="Community Moment 03" data-gallery-description="A photograph from a constituency programme." aria-label="Open full image: Community Moment 03" aria-haspopup="dialog">
+              <img src="{% static 'images/1773209547838.jpg' %}" alt="Constituency event photograph" loading="lazy" decoding="async">
+              <span class="gallery-zoom-icon" aria-hidden="true"><i class="fas fa-expand"></i></span>
+            </button>
+            <figcaption class="gallery-card-content"><span class="gallery-category-label">Events</span><h3>Community Moment 03</h3><p>A photograph from a constituency programme.</p></figcaption>
+          </figure>
+        </div>
+
+        <div class="col-sm-6 col-lg-4 gallery-item" data-category="events" hidden>
+          <figure class="gallery-card">
+            <button type="button" class="gallery-image-button" data-gallery-image="{% static 'images/1773209547852.jpg' %}" data-gallery-alt="Constituency event photograph" data-gallery-category="Events" data-gallery-title="Community Moment 04" data-gallery-description="A photograph from a constituency programme." aria-label="Open full image: Community Moment 04" aria-haspopup="dialog">
+              <img src="{% static 'images/1773209547852.jpg' %}" alt="Constituency event photograph" loading="lazy" decoding="async">
+              <span class="gallery-zoom-icon" aria-hidden="true"><i class="fas fa-expand"></i></span>
+            </button>
+            <figcaption class="gallery-card-content"><span class="gallery-category-label">Events</span><h3>Community Moment 04</h3><p>A photograph from a constituency programme.</p></figcaption>
+          </figure>
+        </div>
+
+        <div class="col-sm-6 col-lg-4 gallery-item" data-category="events" hidden>
+          <figure class="gallery-card">
+            <button type="button" class="gallery-image-button" data-gallery-image="{% static 'images/1773209547856.jpg' %}" data-gallery-alt="Constituency event photograph" data-gallery-category="Events" data-gallery-title="Community Moment 05" data-gallery-description="A photograph from a constituency programme." aria-label="Open full image: Community Moment 05" aria-haspopup="dialog">
+              <img src="{% static 'images/1773209547856.jpg' %}" alt="Constituency event photograph" loading="lazy" decoding="async">
+              <span class="gallery-zoom-icon" aria-hidden="true"><i class="fas fa-expand"></i></span>
+            </button>
+            <figcaption class="gallery-card-content"><span class="gallery-category-label">Events</span><h3>Community Moment 05</h3><p>A photograph from a constituency programme.</p></figcaption>
+          </figure>
+        </div>
+
+        <div class="col-sm-6 col-lg-4 gallery-item" data-category="events" hidden>
+          <figure class="gallery-card">
+            <button type="button" class="gallery-image-button" data-gallery-image="{% static 'images/1773209547869.jpg' %}" data-gallery-alt="Constituency event photograph" data-gallery-category="Events" data-gallery-title="Community Moment 06" data-gallery-description="A photograph from a constituency programme." aria-label="Open full image: Community Moment 06" aria-haspopup="dialog">
+              <img src="{% static 'images/1773209547869.jpg' %}" alt="Constituency event photograph" loading="lazy" decoding="async">
+              <span class="gallery-zoom-icon" aria-hidden="true"><i class="fas fa-expand"></i></span>
+            </button>
+            <figcaption class="gallery-card-content"><span class="gallery-category-label">Events</span><h3>Community Moment 06</h3><p>A photograph from a constituency programme.</p></figcaption>
+          </figure>
+        </div>
+
+        <div class="col-sm-6 col-lg-4 gallery-item" data-category="events" hidden>
+          <figure class="gallery-card">
+            <button type="button" class="gallery-image-button" data-gallery-image="{% static 'images/1773209547873.jpg' %}" data-gallery-alt="Constituency event photograph" data-gallery-category="Events" data-gallery-title="Community Moment 07" data-gallery-description="A photograph from a constituency programme." aria-label="Open full image: Community Moment 07" aria-haspopup="dialog">
+              <img src="{% static 'images/1773209547873.jpg' %}" alt="Constituency event photograph" loading="lazy" decoding="async">
+              <span class="gallery-zoom-icon" aria-hidden="true"><i class="fas fa-expand"></i></span>
+            </button>
+            <figcaption class="gallery-card-content"><span class="gallery-category-label">Events</span><h3>Community Moment 07</h3><p>A photograph from a constituency programme.</p></figcaption>
+          </figure>
+        </div>
+
+        <div class="col-sm-6 col-lg-4 gallery-item" data-category="events" hidden>
+          <figure class="gallery-card">
+            <button type="button" class="gallery-image-button" data-gallery-image="{% static 'images/1773209547883.jpg' %}" data-gallery-alt="Constituency event photograph" data-gallery-category="Events" data-gallery-title="Community Moment 08" data-gallery-description="A photograph from a constituency programme." aria-label="Open full image: Community Moment 08" aria-haspopup="dialog">
+              <img src="{% static 'images/1773209547883.jpg' %}" alt="Constituency event photograph" loading="lazy" decoding="async">
+              <span class="gallery-zoom-icon" aria-hidden="true"><i class="fas fa-expand"></i></span>
+            </button>
+            <figcaption class="gallery-card-content"><span class="gallery-category-label">Events</span><h3>Community Moment 08</h3><p>A photograph from a constituency programme.</p></figcaption>
+          </figure>
+        </div>
+
+        <div class="col-sm-6 col-lg-4 gallery-item" data-category="development" hidden>
+          <figure class="gallery-card">
+            <button type="button" class="gallery-image-button" data-gallery-image="{% static 'images/project1.jpg' %}" data-gallery-alt="Development and public outreach photograph" data-gallery-category="Development" data-gallery-title="Development Initiative 01" data-gallery-description="A moment from local development and public welfare work." aria-label="Open full image: Development Initiative 01" aria-haspopup="dialog">
+              <img src="{% static 'images/project1.jpg' %}" alt="Development and public outreach photograph" loading="lazy" decoding="async">
+              <span class="gallery-zoom-icon" aria-hidden="true"><i class="fas fa-expand"></i></span>
+            </button>
+            <figcaption class="gallery-card-content"><span class="gallery-category-label">Development</span><h3>Development Initiative 01</h3><p>A moment from local development and public welfare work.</p></figcaption>
+          </figure>
+        </div>
+
+        <div class="col-sm-6 col-lg-4 gallery-item" data-category="development" hidden>
+          <figure class="gallery-card">
+            <button type="button" class="gallery-image-button" data-gallery-image="{% static 'images/project2.jpg' %}" data-gallery-alt="Development and public outreach photograph" data-gallery-category="Development" data-gallery-title="Development Initiative 02" data-gallery-description="A moment from local development and public welfare work." aria-label="Open full image: Development Initiative 02" aria-haspopup="dialog">
+              <img src="{% static 'images/project2.jpg' %}" alt="Development and public outreach photograph" loading="lazy" decoding="async">
+              <span class="gallery-zoom-icon" aria-hidden="true"><i class="fas fa-expand"></i></span>
+            </button>
+            <figcaption class="gallery-card-content"><span class="gallery-category-label">Development</span><h3>Development Initiative 02</h3><p>A moment from local development and public welfare work.</p></figcaption>
+          </figure>
+        </div>
+
+        <div class="col-sm-6 col-lg-4 gallery-item" data-category="events" hidden>
+          <figure class="gallery-card">
+            <button type="button" class="gallery-image-button" data-gallery-image="{% static 'images/sachin-about.jpg' %}" data-gallery-alt="Sachin Kalyanshetti speaking at a public event" data-gallery-category="Events" data-gallery-title="Public Engagement 01" data-gallery-description="Sachin Kalyanshetti at a public event." aria-label="Open full image: Public Engagement 01" aria-haspopup="dialog">
+              <img src="{% static 'images/sachin-about.jpg' %}" alt="Sachin Kalyanshetti speaking at a public event" loading="lazy" decoding="async">
+              <span class="gallery-zoom-icon" aria-hidden="true"><i class="fas fa-expand"></i></span>
+            </button>
+            <figcaption class="gallery-card-content"><span class="gallery-category-label">Events</span><h3>Public Engagement 01</h3><p>Sachin Kalyanshetti at a public event.</p></figcaption>
+          </figure>
+        </div>
+
+        <div class="col-sm-6 col-lg-4 gallery-item" data-category="events" hidden>
+          <figure class="gallery-card">
+            <button type="button" class="gallery-image-button" data-gallery-image="{% static 'images/sachin.jpg' %}" data-gallery-alt="Sachin Kalyanshetti speaking at a public event" data-gallery-category="Events" data-gallery-title="Public Engagement 02" data-gallery-description="Sachin Kalyanshetti at a public event." aria-label="Open full image: Public Engagement 02" aria-haspopup="dialog">
+              <img src="{% static 'images/sachin.jpg' %}" alt="Sachin Kalyanshetti speaking at a public event" loading="lazy" decoding="async">
+              <span class="gallery-zoom-icon" aria-hidden="true"><i class="fas fa-expand"></i></span>
+            </button>
+            <figcaption class="gallery-card-content"><span class="gallery-category-label">Events</span><h3>Public Engagement 02</h3><p>Sachin Kalyanshetti at a public event.</p></figcaption>
+          </figure>
+        </div>
+
+        <div class="col-sm-6 col-lg-4 gallery-item" data-category="campaigns" hidden>
+          <figure class="gallery-card">
+            <button type="button" class="gallery-image-button" data-gallery-image="{% static 'images/s2.jpg' %}" data-gallery-alt="Public outreach event" data-gallery-category="Campaigns" data-gallery-title="Public Outreach 01" data-gallery-description="A moment from public outreach and constituency engagement." aria-label="Open full image: Public Outreach 01" aria-haspopup="dialog">
+              <img src="{% static 'images/s2.jpg' %}" alt="Public outreach event" loading="lazy" decoding="async">
+              <span class="gallery-zoom-icon" aria-hidden="true"><i class="fas fa-expand"></i></span>
+            </button>
+            <figcaption class="gallery-card-content"><span class="gallery-category-label">Campaigns</span><h3>Public Outreach 01</h3><p>A moment from public outreach and constituency engagement.</p></figcaption>
+          </figure>
+        </div>
+
+        <div class="col-sm-6 col-lg-4 gallery-item" data-category="campaigns" hidden>
+          <figure class="gallery-card">
+            <button type="button" class="gallery-image-button" data-gallery-image="{% static 'images/s3.jpg' %}" data-gallery-alt="Public outreach event" data-gallery-category="Campaigns" data-gallery-title="Public Outreach 02" data-gallery-description="A moment from public outreach and constituency engagement." aria-label="Open full image: Public Outreach 02" aria-haspopup="dialog">
+              <img src="{% static 'images/s3.jpg' %}" alt="Public outreach event" loading="lazy" decoding="async">
+              <span class="gallery-zoom-icon" aria-hidden="true"><i class="fas fa-expand"></i></span>
+            </button>
+            <figcaption class="gallery-card-content"><span class="gallery-category-label">Campaigns</span><h3>Public Outreach 02</h3><p>A moment from public outreach and constituency engagement.</p></figcaption>
+          </figure>
+        </div>
+
+        <div class="col-sm-6 col-lg-4 gallery-item" data-category="campaigns" hidden>
+          <figure class="gallery-card">
+            <button type="button" class="gallery-image-button" data-gallery-image="{% static 'images/s4.jpg' %}" data-gallery-alt="Public outreach event" data-gallery-category="Campaigns" data-gallery-title="Public Outreach 03" data-gallery-description="A moment from public outreach and constituency engagement." aria-label="Open full image: Public Outreach 03" aria-haspopup="dialog">
+              <img src="{% static 'images/s4.jpg' %}" alt="Public outreach event" loading="lazy" decoding="async">
+              <span class="gallery-zoom-icon" aria-hidden="true"><i class="fas fa-expand"></i></span>
+            </button>
+            <figcaption class="gallery-card-content"><span class="gallery-category-label">Campaigns</span><h3>Public Outreach 03</h3><p>A moment from public outreach and constituency engagement.</p></figcaption>
+          </figure>
+        </div>
+
+        <div class="col-sm-6 col-lg-4 gallery-item" data-category="campaigns" hidden>
+          <figure class="gallery-card">
+            <button type="button" class="gallery-image-button" data-gallery-image="{% static 'images/s5.jpg' %}" data-gallery-alt="Public outreach event" data-gallery-category="Campaigns" data-gallery-title="Public Outreach 04" data-gallery-description="A moment from public outreach and constituency engagement." aria-label="Open full image: Public Outreach 04" aria-haspopup="dialog">
+              <img src="{% static 'images/s5.jpg' %}" alt="Public outreach event" loading="lazy" decoding="async">
+              <span class="gallery-zoom-icon" aria-hidden="true"><i class="fas fa-expand"></i></span>
+            </button>
+            <figcaption class="gallery-card-content"><span class="gallery-category-label">Campaigns</span><h3>Public Outreach 04</h3><p>A moment from public outreach and constituency engagement.</p></figcaption>
+          </figure>
+        </div>
+
+        <div class="col-sm-6 col-lg-4 gallery-item" data-category="campaigns" hidden>
+          <figure class="gallery-card">
+            <button type="button" class="gallery-image-button" data-gallery-image="{% static 'images/s6.jpg' %}" data-gallery-alt="Public outreach event" data-gallery-category="Campaigns" data-gallery-title="Public Outreach 05" data-gallery-description="A moment from public outreach and constituency engagement." aria-label="Open full image: Public Outreach 05" aria-haspopup="dialog">
+              <img src="{% static 'images/s6.jpg' %}" alt="Public outreach event" loading="lazy" decoding="async">
+              <span class="gallery-zoom-icon" aria-hidden="true"><i class="fas fa-expand"></i></span>
+            </button>
+            <figcaption class="gallery-card-content"><span class="gallery-category-label">Campaigns</span><h3>Public Outreach 05</h3><p>A moment from public outreach and constituency engagement.</p></figcaption>
+          </figure>
+        </div>
+
+        <div class="col-sm-6 col-lg-4 gallery-item" data-category="campaigns" hidden>
+          <figure class="gallery-card">
+            <button type="button" class="gallery-image-button" data-gallery-image="{% static 'images/s8.jpg' %}" data-gallery-alt="Public outreach event" data-gallery-category="Campaigns" data-gallery-title="Public Outreach 06" data-gallery-description="A moment from public outreach and constituency engagement." aria-label="Open full image: Public Outreach 06" aria-haspopup="dialog">
+              <img src="{% static 'images/s8.jpg' %}" alt="Public outreach event" loading="lazy" decoding="async">
+              <span class="gallery-zoom-icon" aria-hidden="true"><i class="fas fa-expand"></i></span>
+            </button>
+            <figcaption class="gallery-card-content"><span class="gallery-category-label">Campaigns</span><h3>Public Outreach 06</h3><p>A moment from public outreach and constituency engagement.</p></figcaption>
+          </figure>
+        </div>
+
+        <div class="col-sm-6 col-lg-4 gallery-item" data-category="campaigns" hidden>
+          <figure class="gallery-card">
+            <button type="button" class="gallery-image-button" data-gallery-image="{% static 'images/lotus.png' %}" data-gallery-alt="Bharatiya Janata Party lotus symbol" data-gallery-category="Campaigns" data-gallery-title="Bharatiya Janata Party Symbol" data-gallery-description="Party symbol used in campaign materials." aria-label="Open full image: Bharatiya Janata Party Symbol" aria-haspopup="dialog">
+              <img class="gallery-symbol-image" src="{% static 'images/lotus.png' %}" alt="Bharatiya Janata Party lotus symbol" loading="lazy" decoding="async">
+              <span class="gallery-zoom-icon" aria-hidden="true"><i class="fas fa-expand"></i></span>
+            </button>
+            <figcaption class="gallery-card-content"><span class="gallery-category-label">Campaigns</span><h3>Bharatiya Janata Party Symbol</h3><p>Party symbol used in campaign materials.</p></figcaption>
+          </figure>
+        </div>
+      </div>
+
+      <div class="gallery-show-all-wrap">
+        <button type="button" class="gallery-show-all" id="gallery-show-all" aria-expanded="false">
+          Show all images <i class="fas fa-arrow-down" aria-hidden="true"></i>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <dialog class="gallery-lightbox" id="gallery-lightbox" aria-labelledby="gallery-lightbox-title" aria-describedby="gallery-lightbox-description">
+    <div class="gallery-lightbox-inner">
+      <button type="button" class="gallery-lightbox-close" aria-label="Close image preview">
+        <i class="fas fa-times" aria-hidden="true"></i>
+      </button>
+      <img class="gallery-lightbox-image" id="gallery-lightbox-image" alt="">
+      <div class="gallery-lightbox-caption">
+        <div>
+          <span class="gallery-lightbox-category" id="gallery-lightbox-category"></span>
+          <h2 id="gallery-lightbox-title"></h2>
+          <p id="gallery-lightbox-description"></p>
+        </div>
+        <a class="gallery-download-link" id="gallery-download-link" href="" download>
+          <i class="fas fa-download" aria-hidden="true"></i>
+          Download
+        </a>
+      </div>
+    </div>
+  </dialog>
+</main>
 
 <style>
-:root{
-  --lotus:#f37021;
-  --dark:#1f2a33;
-  --light:#f8f9fa;
-}
-
-/* ================= HERO ================= */
-.gallery-hero{
-  background:
-  linear-gradient(rgba(31,42,51,.88),rgba(31,42,51,.88)),
-  url("{% static 'images/s8.jpg' %}") center/cover;
-  min-height:340px;
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  text-align:center;
-  color:white;
-  position:relative;
-}
-
-.hero-overlay{
-  background:rgba(0,0,0,0.45);
-  padding:40px;
-  border-radius:18px;
-  backdrop-filter:blur(4px);
-  max-width:850px;
-}
-
-.hero-overlay h1{
-  font-weight:800;
-}
-
-.hero-overlay p{
-  opacity:0.95;
-}
-
-/* ================= FILTERS ================= */
-.gallery-filter{
-  text-align:center;
-  margin-bottom:40px;
-}
-
-.filter-btn{
-  border:1px solid #ddd;
-  background:white;
-  padding:10px 22px;
-  border-radius:30px;
-  margin:5px;
-  font-weight:600;
-  transition:0.3s;
-}
-
-.filter-btn.active,
-.filter-btn:hover{
-  background:linear-gradient(135deg,#ff9933,#f37021);
-  color:white;
-  border-color:transparent;
-  transform:translateY(-2px);
-}
-
-/* ================= GALLERY CARD ================= */
-.gallery-card{
-  border:none;
-  border-radius:18px;
-  overflow:hidden;
-  background:white;
-  box-shadow:0 10px 30px rgba(0,0,0,0.08);
-  transition:0.4s;
-  position:relative;
-  height:100%;
-}
-
-.gallery-card:hover{
-  transform:translateY(-8px);
-  box-shadow:0 20px 45px rgba(0,0,0,0.16);
-}
-
-.img-wrapper{
-  position:relative;
-  overflow:hidden;
-}
-
-.gallery-card img{
-  width:100%;
-  height:260px;
-  object-fit:cover;
-  transition:0.5s;
-}
-
-.gallery-card:hover img{
-  transform:scale(1.08);
-}
-
-/* ================= OVERLAY ================= */
-.gallery-overlay{
-  position:absolute;
-  bottom:0;
-  left:0;
-  width:100%;
-  padding:20px;
-  background:linear-gradient(to top,rgba(0,0,0,0.85),transparent);
-  color:white;
-  opacity:0;
-  transition:0.4s;
-}
-
-.gallery-card:hover .gallery-overlay{
-  opacity:1;
-}
-
-.gallery-overlay h6{
-  font-weight:700;
-  margin-bottom:5px;
-}
-
-.gallery-overlay p{
-  font-size:13px;
-  margin-bottom:0;
-  opacity:0.9;
-}
-
-/* ================= ACTION BUTTONS ================= */
-.gallery-actions{
-  position:absolute;
-  top:12px;
-  right:12px;
-  display:flex;
-  gap:10px;
-}
-
-.action-btn{
-  width:40px;
-  height:40px;
-  border-radius:50%;
-  background:rgba(0,0,0,0.6);
-  color:white;
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  text-decoration:none;
-  transition:0.3s;
-}
-
-.action-btn:hover{
-  background:var(--lotus);
-  color:white;
-  transform:scale(1.08);
-}
-
-/* ================= STATS ================= */
-.gallery-stats{
-  background:white;
-  border-radius:18px;
-  padding:30px;
-  margin-bottom:45px;
-  box-shadow:0 8px 24px rgba(0,0,0,0.08);
-}
-
-.stat-box{
-  text-align:center;
-}
-
-.stat-box h3{
-  color:var(--lotus);
-  font-weight:800;
-}
-
-.stat-box p{
-  margin:0;
-  color:#666;
-}
-
-/* ================= BUTTON ================= */
-.view-btn{
-  background:linear-gradient(135deg,#ff9933,#f37021);
-  border:none;
-  color:white;
-  padding:13px 32px;
-  border-radius:10px;
-  font-weight:700;
-  transition:0.3s;
-}
-
-.view-btn:hover{
-  transform:translateY(-3px);
-  color:white;
-  box-shadow:0 12px 25px rgba(243,112,33,0.3);
-}
-
-/* ================= LIGHTBOX ================= */
-.gallery-card{
-  cursor:pointer;
-}
-
-/* ================= RESPONSIVE ================= */
-@media(max-width:768px){
-
-  .gallery-card img{
-    height:220px;
+  .photo-gallery {
+    --gallery-saffron: #f37021;
+    --gallery-ink: #1d2b34;
+    --gallery-muted: #63717c;
+    overflow: hidden;
+    color: var(--gallery-ink);
+    background: #f7f9fa;
   }
 
-  .hero-overlay{
-    padding:25px;
+  .gallery-hero {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    padding: clamp(4.5rem, 8vw, 7rem) 0 clamp(4.25rem, 7vw, 6rem);
+    background:
+      radial-gradient(ellipse at 86% 16%, rgba(243, 112, 33, 0.2), transparent 34%),
+      linear-gradient(125deg, #17242c 0%, #263c49 58%, #1b2b35 100%);
+    color: #fff;
+    text-align: center;
   }
 
-  .gallery-hero{
-    min-height:280px;
+  .gallery-hero::before,
+  .gallery-hero::after {
+    position: absolute;
+    z-index: -1;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 50%;
+    content: "";
+    pointer-events: none;
   }
 
-}
+  .gallery-hero::before {
+    top: -260px;
+    right: -80px;
+    width: 580px;
+    height: 580px;
+  }
+
+  .gallery-hero::after {
+    bottom: -340px;
+    left: -100px;
+    width: 500px;
+    height: 500px;
+    border-color: rgba(243, 112, 33, 0.18);
+  }
+
+  .gallery-eyebrow,
+  .gallery-section-kicker {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    color: #ffd1ad;
+    font-size: 0.76rem;
+    font-weight: 800;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+  }
+
+  .gallery-eyebrow {
+    margin-bottom: 15px;
+  }
+
+  .gallery-eyebrow span {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--gallery-saffron);
+    box-shadow: 0 0 0 5px rgba(243, 112, 33, 0.16);
+  }
+
+  .gallery-hero h1 {
+    margin: 0;
+    color: #fff;
+    font-size: clamp(2.6rem, 6vw, 4.7rem);
+    font-weight: 800;
+    letter-spacing: -0.045em;
+    line-height: 1.05;
+  }
+
+  .gallery-hero p {
+    max-width: 760px;
+    margin: 18px auto 0;
+    color: rgba(255, 255, 255, 0.78);
+    font-size: clamp(1rem, 2vw, 1.12rem);
+    line-height: 1.75;
+  }
+
+  .gallery-content {
+    padding: clamp(3.5rem, 7vw, 5.5rem) 0;
+    background: linear-gradient(180deg, #f7f9fa, #fff 75%);
+  }
+
+  .gallery-section-heading {
+    max-width: 720px;
+    margin: 0 auto 25px;
+    text-align: center;
+  }
+
+  .gallery-section-kicker {
+    color: var(--gallery-saffron);
+  }
+
+  .gallery-section-heading h2 {
+    margin: 9px 0;
+    color: var(--gallery-ink);
+    font-size: clamp(1.75rem, 3.4vw, 2.6rem);
+    font-weight: 800;
+    letter-spacing: -0.035em;
+    line-height: 1.2;
+  }
+
+  .gallery-section-heading p {
+    margin: 0;
+    color: var(--gallery-muted);
+  }
+
+  .gallery-filters {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 9px;
+    margin: 25px 0 12px;
+  }
+
+  .gallery-filter-button {
+    min-height: 42px;
+    padding: 9px 16px;
+    border: 1px solid rgba(31, 42, 51, 0.12);
+    border-radius: 999px;
+    background: #fff;
+    color: #46545e;
+    font-size: 0.86rem;
+    font-weight: 700;
+    transition: color 0.2s ease, background 0.2s ease, border-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+  }
+
+  .gallery-filter-button:hover {
+    transform: translateY(-2px);
+    border-color: rgba(243, 112, 33, 0.42);
+    color: #c85a18;
+  }
+
+  .gallery-filter-button.is-active {
+    border-color: transparent;
+    background: linear-gradient(135deg, #ff9f5b, var(--gallery-saffron));
+    box-shadow: 0 8px 18px rgba(243, 112, 33, 0.2);
+    color: #fff;
+  }
+
+  .gallery-filter-button:focus-visible,
+  .gallery-image-button:focus-visible,
+  .gallery-lightbox-close:focus-visible,
+  .gallery-download-link:focus-visible {
+    outline: 3px solid #f37021;
+    outline-offset: 3px;
+  }
+
+  .gallery-result-count {
+    margin: 0 0 19px;
+    color: var(--gallery-muted);
+    font-size: 0.84rem;
+    text-align: center;
+  }
+
+  .gallery-show-all-wrap {
+    display: flex;
+    justify-content: center;
+    margin-top: 30px;
+  }
+
+  .gallery-show-all {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    min-height: 46px;
+    padding: 11px 20px;
+    border: 0;
+    border-radius: 12px;
+    background: linear-gradient(135deg, #ff9f5b, var(--gallery-saffron));
+    box-shadow: 0 10px 24px rgba(243, 112, 33, 0.2);
+    color: #fff;
+    font-size: 0.9rem;
+    font-weight: 800;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+  }
+
+  .gallery-show-all:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 14px 28px rgba(243, 112, 33, 0.27);
+  }
+
+  .gallery-show-all:focus-visible {
+    outline: 3px solid #f37021;
+    outline-offset: 3px;
+  }
+
+  .gallery-show-all[hidden],
+  .gallery-item[hidden] {
+    display: none !important;
+  }
+
+  .gallery-card {
+    height: 100%;
+    margin: 0;
+    overflow: hidden;
+    border: 1px solid rgba(31, 42, 51, 0.08);
+    border-radius: 20px;
+    background: #fff;
+    box-shadow: 0 12px 30px rgba(31, 42, 51, 0.07);
+    transition: transform 0.28s ease, box-shadow 0.28s ease, border-color 0.28s ease;
+  }
+
+  .gallery-card:hover {
+    transform: translateY(-6px);
+    border-color: rgba(243, 112, 33, 0.27);
+    box-shadow: 0 22px 42px rgba(31, 42, 51, 0.13);
+  }
+
+  .gallery-image-button {
+    position: relative;
+    display: block;
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    padding: 0;
+    overflow: hidden;
+    border: 0;
+    background: #e8edf0;
+    cursor: zoom-in;
+  }
+
+  .gallery-image-button::after {
+    position: absolute;
+    inset: 45% 0 0;
+    background: linear-gradient(180deg, transparent, rgba(15, 25, 32, 0.4));
+    content: "";
+    pointer-events: none;
+  }
+
+  .gallery-image-button img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.55s ease;
+  }
+
+  .gallery-image-button img.gallery-symbol-image {
+    padding: 28px;
+    object-fit: contain;
+    background: #f7f9fa;
+  }
+
+  .gallery-card:hover .gallery-image-button img,
+  .gallery-image-button:focus-visible img {
+    transform: scale(1.055);
+  }
+
+  .gallery-zoom-icon {
+    position: absolute;
+    right: 14px;
+    bottom: 14px;
+    z-index: 1;
+    display: grid;
+    width: 42px;
+    height: 42px;
+    place-items: center;
+    border: 1px solid rgba(255, 255, 255, 0.42);
+    border-radius: 14px;
+    background: rgba(24, 37, 46, 0.74);
+    color: #fff;
+    opacity: 0;
+    transform: translateY(5px);
+    transition: opacity 0.2s ease, transform 0.2s ease, background 0.2s ease;
+    backdrop-filter: blur(8px);
+  }
+
+  .gallery-card:hover .gallery-zoom-icon,
+  .gallery-image-button:focus-visible .gallery-zoom-icon {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  .gallery-zoom-icon:hover {
+    background: var(--gallery-saffron);
+  }
+
+  .gallery-card-content {
+    padding: 18px 19px 20px;
+  }
+
+  .gallery-category-label {
+    display: inline-flex;
+    margin-bottom: 8px;
+    padding: 5px 10px;
+    border-radius: 999px;
+    background: #fff1e6;
+    color: #c85a18;
+    font-size: 0.7rem;
+    font-weight: 800;
+    letter-spacing: 0.04em;
+  }
+
+  .gallery-card-content h3 {
+    margin: 0 0 6px;
+    color: var(--gallery-ink);
+    font-size: 1.08rem;
+    font-weight: 800;
+  }
+
+  .gallery-card-content p {
+    margin: 0;
+    color: var(--gallery-muted);
+    font-size: 0.88rem;
+    line-height: 1.6;
+  }
+
+  .gallery-lightbox {
+    position: fixed;
+    width: min(94vw, 1080px);
+    max-width: none;
+    max-height: 92vh;
+    padding: 0;
+    overflow: auto;
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    border-radius: 20px;
+    background: #17242c;
+    box-shadow: 0 28px 80px rgba(0, 0, 0, 0.45);
+    color: #fff;
+  }
+
+  .gallery-lightbox::backdrop {
+    background: rgba(8, 15, 20, 0.82);
+    backdrop-filter: blur(5px);
+  }
+
+  .gallery-lightbox-inner {
+    position: relative;
+  }
+
+  .gallery-lightbox-image {
+    display: block;
+    width: 100%;
+    max-height: 72vh;
+    object-fit: contain;
+    background: #0e171c;
+  }
+
+  .gallery-lightbox-close {
+    position: absolute;
+    top: 14px;
+    right: 14px;
+    z-index: 2;
+    display: grid;
+    width: 42px;
+    height: 42px;
+    place-items: center;
+    border: 1px solid rgba(255, 255, 255, 0.26);
+    border-radius: 50%;
+    background: rgba(20, 31, 39, 0.8);
+    color: #fff;
+    cursor: pointer;
+  }
+
+  .gallery-lightbox-caption {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 18px;
+    padding: 20px 24px;
+  }
+
+  .gallery-lightbox-category {
+    color: #ffc08e;
+    font-size: 0.7rem;
+    font-weight: 800;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+
+  .gallery-lightbox-caption h2 {
+    margin: 4px 0;
+    color: #fff;
+    font-size: 1.25rem;
+    font-weight: 800;
+  }
+
+  .gallery-lightbox-caption p {
+    margin: 0;
+    color: rgba(255, 255, 255, 0.72);
+    font-size: 0.9rem;
+  }
+
+  .gallery-download-link {
+    display: inline-flex;
+    flex: 0 0 auto;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 14px;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 11px;
+    color: #fff;
+    font-size: 0.85rem;
+    font-weight: 700;
+  }
+
+  .gallery-download-link:hover {
+    border-color: var(--gallery-saffron);
+    background: rgba(243, 112, 33, 0.15);
+    color: #fff;
+  }
+
+  @media (max-width: 575.98px) {
+    .gallery-hero {
+      padding: 4rem 0 3.7rem;
+    }
+
+    .gallery-filters {
+      gap: 7px;
+    }
+
+    .gallery-filter-button {
+      min-height: 39px;
+      padding: 8px 12px;
+      font-size: 0.8rem;
+    }
+
+    .gallery-lightbox-caption {
+      align-items: flex-start;
+      flex-direction: column;
+      padding: 18px;
+    }
+  }
+
+  @media (hover: none) {
+    .gallery-zoom-icon {
+      opacity: 1;
+      transform: none;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .photo-gallery *,
+    .photo-gallery *::before,
+    .photo-gallery *::after {
+      scroll-behavior: auto !important;
+      transition-duration: 0.01ms !important;
+    }
+
+    .gallery-card:hover,
+    .gallery-card:hover .gallery-image-button img,
+    .gallery-zoom-icon,
+    .gallery-filter-button:hover {
+      transform: none;
+    }
+  }
 </style>
 
-<!-- ================= HERO ================= -->
-<section class="gallery-hero">
-
-  <div class="container">
-
-    <div class="hero-overlay">
-
-      <h1 class="display-5 mb-3">
-        Photo Gallery
-      </h1>
-
-      <p class="lead">
-        Explore memorable moments, development initiatives,
-        public events, social activities, and constituency programs
-        across Maharashtra.
-      </p>
-
-    </div>
-
-  </div>
-
-</section>
-
-<!-- ================= GALLERY SECTION ================= -->
-<section class="py-5 bg-light">
-
-<div class="container">
-
-  <!-- ================= STATS ================= -->
-  <div class="gallery-stats">
-
-    <div class="row">
-
-      <div class="col-md-3 col-6 mb-3 mb-md-0">
-        <div class="stat-box">
-          <h3>500+</h3>
-          <p>Public Events</p>
-        </div>
-      </div>
-
-      <div class="col-md-3 col-6 mb-3 mb-md-0">
-        <div class="stat-box">
-          <h3>120+</h3>
-          <p>Development Works</p>
-        </div>
-      </div>
-
-      <div class="col-md-3 col-6">
-        <div class="stat-box">
-          <h3>50K+</h3>
-          <p>Citizens Reached</p>
-        </div>
-      </div>
-
-      <div class="col-md-3 col-6">
-        <div class="stat-box">
-          <h3>300+</h3>
-          <p>Community Programs</p>
-        </div>
-      </div>
-
-    </div>
-
-  </div>
-
-  <!-- ================= FILTERS ================= -->
-  <div class="gallery-filter">
-
-    <button class="filter-btn active" data-filter="all">
-      All
-    </button>
-
-    <button class="filter-btn" data-filter="events">
-      Events
-    </button>
-
-    <button class="filter-btn" data-filter="development">
-      Development
-    </button>
-
-    <button class="filter-btn" data-filter="meetings">
-      Public Meetings
-    </button>
-
-    <button class="filter-btn" data-filter="social">
-      Social Work
-    </button>
-
-    <button class="filter-btn" data-filter="campaigns">
-      Campaigns
-    </button>
-
-  </div>
-
-  <!-- ================= GALLERY GRID ================= -->
-  <div class="row g-4">
-
-    <!-- IMAGE 1 -->
-    <div class="col-lg-3 col-md-4 col-sm-6 gallery-item"
-         data-category="events">
-
-      <div class="gallery-card">
-
-        <div class="img-wrapper">
-
-          <img src="{% static 'images/g1.jpg' %}"
-               alt="Gallery Image">
-
-          <!-- ACTIONS -->
-          <div class="gallery-actions">
-
-            <a href="{% static 'images/g1.jpg' %}"
-               download
-               class="action-btn">
-
-              <i class="bi bi-download"></i>
-
-            </a>
-
-          </div>
-
-          <!-- OVERLAY -->
-          <div class="gallery-overlay">
-
-            <h6>
-              Public Event
-            </h6>
-
-            <p>
-              Community gathering and citizen interaction program
-            </p>
-
-          </div>
-
-        </div>
-
-      </div>
-
-    </div>
-
-    <!-- IMAGE 2 -->
-    <div class="col-lg-3 col-md-4 col-sm-6 gallery-item"
-         data-category="development">
-
-      <div class="gallery-card">
-
-        <div class="img-wrapper">
-
-          <img src="{% static 'images/g2.jpg' %}"
-               alt="Gallery Image">
-
-          <div class="gallery-actions">
-
-            <a href="{% static 'images/g2.jpg' %}"
-               download
-               class="action-btn">
-
-              <i class="bi bi-download"></i>
-
-            </a>
-
-          </div>
-
-          <div class="gallery-overlay">
-
-            <h6>
-              Development Work
-            </h6>
-
-            <p>
-              Infrastructure and public welfare initiative
-            </p>
-
-          </div>
-
-        </div>
-
-      </div>
-
-    </div>
-
-    <!-- IMAGE 3 -->
-    <div class="col-lg-3 col-md-4 col-sm-6 gallery-item"
-         data-category="meetings">
-
-      <div class="gallery-card">
-
-        <div class="img-wrapper">
-
-          <img src="{% static 'images/g3.jpg' %}"
-               alt="Gallery Image">
-
-          <div class="gallery-actions">
-
-            <a href="{% static 'images/g3.jpg' %}"
-               download
-               class="action-btn">
-
-              <i class="bi bi-download"></i>
-
-            </a>
-
-          </div>
-
-          <div class="gallery-overlay">
-
-            <h6>
-              Citizen Meeting
-            </h6>
-
-            <p>
-              Discussion with local residents and representatives
-            </p>
-
-          </div>
-
-        </div>
-
-      </div>
-
-    </div>
-
-    <!-- IMAGE 4 -->
-    <div class="col-lg-3 col-md-4 col-sm-6 gallery-item"
-         data-category="social">
-
-      <div class="gallery-card">
-
-        <div class="img-wrapper">
-
-          <img src="{% static 'images/g4.jpg' %}"
-               alt="Gallery Image">
-
-          <div class="gallery-actions">
-
-            <a href="{% static 'images/g4.jpg' %}"
-               download
-               class="action-btn">
-
-              <i class="bi bi-download"></i>
-
-            </a>
-
-          </div>
-
-          <div class="gallery-overlay">
-
-            <h6>
-              Social Welfare
-            </h6>
-
-            <p>
-              Public support and welfare distribution activity
-            </p>
-
-          </div>
-
-        </div>
-
-      </div>
-
-    </div>
-
-    <!-- LOOP REMAINING -->
-    {% for i in "5678910111213141516" %}
-
-    <div class="col-lg-3 col-md-4 col-sm-6 gallery-item d-none"
-         data-category="campaigns">
-
-      <div class="gallery-card">
-
-        <div class="img-wrapper">
-
-          <img src="{% static 'images/g'|add:i|add:'.jpg' %}"
-               alt="Gallery Image">
-
-          <div class="gallery-actions">
-
-            <a href="{% static 'images/g'|add:i|add:'.jpg' %}"
-               download
-               class="action-btn">
-
-              <i class="bi bi-download"></i>
-
-            </a>
-
-          </div>
-
-          <div class="gallery-overlay">
-
-            <h6>
-              Campaign Activity
-            </h6>
-
-            <p>
-              Public outreach and constituency engagement
-            </p>
-
-          </div>
-
-        </div>
-
-      </div>
-
-    </div>
-
-    {% endfor %}
-
-  </div>
-
-  <!-- ================= BUTTON ================= -->
-  <div class="text-center mt-5">
-
-    <button id="viewAllBtn"
-            class="btn view-btn">
-
-      View All Images
-
-    </button>
-
-  </div>
-
-</div>
-</section>
-
-<!-- ================= SCRIPT ================= -->
 <script>
+  (() => {
+    const filterButtons = [...document.querySelectorAll(".gallery-filter-button")];
+    const galleryItems = [...document.querySelectorAll(".gallery-item")];
+    const resultCount = document.getElementById("gallery-result-count");
+    const lightbox = document.getElementById("gallery-lightbox");
+    const lightboxImage = document.getElementById("gallery-lightbox-image");
+    const lightboxCategory = document.getElementById("gallery-lightbox-category");
+    const lightboxTitle = document.getElementById("gallery-lightbox-title");
+    const lightboxDescription = document.getElementById("gallery-lightbox-description");
+    const downloadLink = document.getElementById("gallery-download-link");
+    const closeButton = document.querySelector(".gallery-lightbox-close");
+    const showAllButton = document.getElementById("gallery-show-all");
+    const initialImageCount = 8;
+    let activeFilter = "all";
+    let allImagesShown = false;
 
-/* VIEW ALL */
-document.getElementById('viewAllBtn').addEventListener('click', function(){
+    const updateGallery = () => {
+      let visibleCount = 0;
 
-  document.querySelectorAll('.gallery-item.d-none').forEach(el => {
-      el.classList.remove('d-none');
-  });
+      galleryItems.forEach((item, index) => {
+        const matchesFilter = activeFilter === "all" || item.dataset.category === activeFilter;
+        const withinInitialSet = activeFilter !== "all" || allImagesShown || index < initialImageCount;
+        const isVisible = matchesFilter && withinInitialSet;
+        item.hidden = !isVisible;
+        if (isVisible) visibleCount += 1;
+      });
 
-  this.style.display = 'none';
+      const hasMoreImages = galleryItems.length > initialImageCount;
+      showAllButton.hidden = activeFilter !== "all" || allImagesShown || !hasMoreImages;
+      showAllButton.setAttribute("aria-expanded", String(allImagesShown));
 
-});
-
-/* FILTER */
-const filterBtns = document.querySelectorAll(".filter-btn");
-const galleryItems = document.querySelectorAll(".gallery-item");
-
-filterBtns.forEach(btn => {
-
-  btn.addEventListener("click", () => {
-
-    filterBtns.forEach(b => b.classList.remove("active"));
-    btn.classList.add("active");
-
-    const filter = btn.getAttribute("data-filter");
-
-    galleryItems.forEach(item => {
-
-      if(filter === "all" || item.dataset.category === filter){
-          item.style.display = "block";
-      }else{
-          item.style.display = "none";
+      if (activeFilter === "all" && !allImagesShown && hasMoreImages) {
+        resultCount.textContent = `Showing ${visibleCount} of ${galleryItems.length} photographs`;
+      } else {
+        resultCount.textContent = `Showing ${visibleCount} ${visibleCount === 1 ? "photograph" : "photographs"}`;
       }
+    };
 
+    filterButtons.forEach((button) => {
+      button.addEventListener("click", () => {
+        filterButtons.forEach((filterButton) => {
+          const isActive = filterButton === button;
+          filterButton.classList.toggle("is-active", isActive);
+          filterButton.setAttribute("aria-pressed", String(isActive));
+        });
+
+        activeFilter = button.dataset.filter;
+        updateGallery();
+      });
     });
 
-  });
+    showAllButton.addEventListener("click", () => {
+      allImagesShown = true;
+      updateGallery();
+    });
 
-});
+    document.querySelectorAll(".gallery-image-button").forEach((button) => {
+      button.addEventListener("click", () => {
+        const imageSource = button.dataset.galleryImage;
+        lightboxImage.src = imageSource;
+        lightboxImage.alt = button.dataset.galleryAlt;
+        lightboxCategory.textContent = button.dataset.galleryCategory;
+        lightboxTitle.textContent = button.dataset.galleryTitle;
+        lightboxDescription.textContent = button.dataset.galleryDescription;
+        downloadLink.href = imageSource;
+        downloadLink.download = imageSource.split("/").pop() || "gallery-image";
+        lightbox.showModal();
+      });
+    });
 
+    closeButton.addEventListener("click", () => lightbox.close());
+    lightbox.addEventListener("click", (event) => {
+      if (event.target === lightbox) lightbox.close();
+    });
+
+    updateGallery();
+  })();
 </script>
-
 {% endblock %}

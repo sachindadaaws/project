@@ -1,1053 +1,289 @@
 {% extends 'dashboard/base.html' %}
 
-{% block title %}Citizen Services{% endblock %}
-
-{% block page_title %}
-Citizen Services
-{% endblock %}
-
-{% block page_subtitle %}
-Manage all citizen services from one powerful dashboard.
-{% endblock %}
+{% block title %}Citizen services{% endblock %}
+{% block page_title %}Citizen services{% endblock %}
+{% block page_subtitle %}Manage the services and schemes available on the public website.{% endblock %}
 
 {% block content %}
-
-<!-- ===========================================
-            PAGE HEADER
-=========================================== -->
-
-<div class="service-header mb-4">
-
-    <div class="row align-items-center">
-
-        <div class="col-lg-8">
-
-            <span class="header-badge">
-
-                <i class="fas fa-layer-group"></i>
-
-                CMS MANAGEMENT
-
-            </span>
-
-            <h2 class="mt-3">
-
-                Citizen Services
-
-            </h2>
-
-            <p>
-
-                Create, organize and manage every public service available
-                on the website from one centralized dashboard.
-
-            </p>
-
-        </div>
-
-        <div class="col-lg-4 text-lg-end mt-4 mt-lg-0">
-
-            <a href="{% url 'service_add' %}"
-
-               class="btn btn-warning btn-lg px-4 shadow">
-
-                <i class="fas fa-plus-circle me-2"></i>
-
-                Add New Service
-
-            </a>
-
-        </div>
-
+<section class="admin-card service-manager-hero mb-4">
+    <div class="service-manager-copy">
+        <span class="service-manager-eyebrow"><i class="fa-solid fa-layer-group me-2" aria-hidden="true"></i>Content management</span>
+        <h2>Citizen services</h2>
+        <p>Keep service information organized, up to date, and easy for residents to find.</p>
     </div>
-
-</div>
-
-
-<!-- ===========================================
-            STATISTICS
-=========================================== -->
-
-<div class="row g-4 mb-4">
-
-    <!-- Total -->
-
-    <div class="col-xl-3 col-md-6">
-
-        <div class="stats-card total-card">
-
-            <div class="stats-icon">
-
-                <i class="fas fa-layer-group"></i>
-
-            </div>
-
-            <div class="stats-info">
-
-                <h3>
-
-                    {{ services|length }}
-
-                </h3>
-
-                <p>
-
-                    Total Services
-
-                </p>
-
-            </div>
-
-        </div>
-
+    <div class="service-manager-actions">
+        <a class="btn btn-outline-secondary" href="{% url 'services' %}" target="_blank" rel="noopener">
+            <i class="fa-solid fa-arrow-up-right-from-square me-1" aria-hidden="true"></i> Preview public page
+        </a>
+        <a class="btn btn-warning" href="{% url 'service_add' %}">
+            <i class="fa-solid fa-plus me-1" aria-hidden="true"></i> Add service
+        </a>
     </div>
+</section>
 
-    <!-- Active -->
-
-    <div class="col-xl-3 col-md-6">
-
-        <div class="stats-card success-card">
-
-            <div class="stats-icon">
-
-                <i class="fas fa-check-circle"></i>
-
-            </div>
-
-            <div class="stats-info">
-
-                <h3>
-
-                    {{ active_services|default:"0" }}
-
-                </h3>
-
-                <p>
-
-                    Active Services
-
-                </p>
-
-            </div>
-
-        </div>
-
+<section class="row g-3 service-stats mb-4" aria-label="Service totals">
+    <div class="col-6 col-xl-3">
+        <article class="service-stat-card">
+            <span class="service-stat-icon service-stat-total"><i class="fa-solid fa-layer-group" aria-hidden="true"></i></span>
+            <div><p>Total services</p><strong>{{ service_counts.total }}</strong></div>
+        </article>
     </div>
-
-    <!-- Inactive -->
-
-    <div class="col-xl-3 col-md-6">
-
-        <div class="stats-card danger-card">
-
-            <div class="stats-icon">
-
-                <i class="fas fa-ban"></i>
-
-            </div>
-
-            <div class="stats-info">
-
-                <h3>
-
-                    {{ inactive_services|default:"0" }}
-
-                </h3>
-
-                <p>
-
-                    Inactive Services
-
-                </p>
-
-            </div>
-
-        </div>
-
+    <div class="col-6 col-xl-3">
+        <article class="service-stat-card">
+            <span class="service-stat-icon service-stat-active"><i class="fa-solid fa-check" aria-hidden="true"></i></span>
+            <div><p>Active</p><strong>{{ service_counts.active }}</strong></div>
+        </article>
     </div>
-
-    <!-- Monthly -->
-
-    <div class="col-xl-3 col-md-6">
-
-        <div class="stats-card warning-card">
-
-            <div class="stats-icon">
-
-                <i class="fas fa-chart-line"></i>
-
-            </div>
-
-            <div class="stats-info">
-
-                <h3>
-
-                    {{ monthly_services|default:"0" }}
-
-                </h3>
-
-                <p>
-
-                    Added This Month
-
-                </p>
-
-            </div>
-
-        </div>
-
+    <div class="col-6 col-xl-3">
+        <article class="service-stat-card">
+            <span class="service-stat-icon service-stat-inactive"><i class="fa-solid fa-pause" aria-hidden="true"></i></span>
+            <div><p>Inactive</p><strong>{{ service_counts.inactive }}</strong></div>
+        </article>
     </div>
-
-</div>
-
-
-<!-- ===========================================
-            TOOLBAR
-=========================================== -->
-
-<div class="toolbar-card mb-4">
-
-    <div class="row align-items-center">
-
-        <div class="col-lg-4 mb-3 mb-lg-0">
-
-            <div class="search-box">
-
-                <i class="fas fa-search"></i>
-
-                <input type="text"
-
-                       id="searchService"
-
-                       class="form-control"
-
-                       placeholder="Search service...">
-
-            </div>
-
-        </div>
-
-        <div class="col-lg-8">
-
-            <div class="d-flex justify-content-lg-end flex-wrap gap-2">
-
-                <select class="form-select w-auto">
-
-                    <option>
-
-                        All Status
-
-                    </option>
-
-                    <option>
-
-                        Active
-
-                    </option>
-
-                    <option>
-
-                        Inactive
-
-                    </option>
-
-                </select>
-
-                <button class="btn btn-light">
-
-                    <i class="fas fa-filter me-2"></i>
-
-                    Filter
-
-                </button>
-
-                <button class="btn btn-light">
-
-                    <i class="fas fa-download me-2"></i>
-
-                    Export
-
-                </button>
-
-                <button class="btn btn-light">
-
-                    <i class="fas fa-sync-alt me-2"></i>
-
-                    Refresh
-
-                </button>
-
-                <button class="btn btn-warning">
-
-                    <i class="fas fa-plus me-2"></i>
-
-                    New Service
-
-                </button>
-
-            </div>
-
-        </div>
-
+    <div class="col-6 col-xl-3">
+        <article class="service-stat-card">
+            <span class="service-stat-icon service-stat-scheme"><i class="fa-solid fa-hand-holding-heart" aria-hidden="true"></i></span>
+            <div><p>Public schemes</p><strong>{{ service_counts.schemes }}</strong></div>
+        </article>
     </div>
+</section>
 
-</div>
-
-<!-- ===========================================
-        TABLE STARTS IN PART 2
-=========================================== -->
-```
-<!-- ===========================================
-            SERVICES TABLE
-=========================================== -->
-
-<div class="card border-0 shadow-lg rounded-4 overflow-hidden">
-
-    <div class="card-header bg-white py-3 d-flex justify-content-between align-items-center">
-
+<section class="admin-card service-filter-panel mb-4">
+    <div class="service-filter-form">
         <div>
-
-            <h4 class="fw-bold mb-1">
-
-                <i class="fas fa-layer-group text-warning me-2"></i>
-
-                Services Directory
-
-            </h4>
-
-            <small class="text-muted">
-
-                Manage, edit and monitor all citizen services.
-
-            </small>
-
+            <label class="form-label" for="serviceSearch">Search services</label>
+            <div class="service-search-input">
+                <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
+                <input id="serviceSearch" class="form-control" type="search" placeholder="Search title, category or description">
+            </div>
         </div>
-
-        <span class="badge bg-warning text-dark px-3 py-2">
-
-            {{ services|length }} Services
-
-        </span>
-
-    </div>
-
-    <div class="card-body p-0">
-
-        <div class="table-responsive">
-
-            <table class="table table-hover align-middle mb-0" id="serviceTable">
-
-                <thead class="table-dark">
-
-                <tr>
-
-                    <th width="60">
-
-                        #
-
-                    </th>
-
-                    <th width="90">
-
-                        Icon
-
-                    </th>
-
-                    <th>
-
-                        Service Details
-
-                    </th>
-
-                    <th>
-
-                        Description
-
-                    </th>
-
-                    <th>
-
-                        Button
-
-                    </th>
-
-                    <th>
-
-                        Status
-
-                    </th>
-
-                    <th>
-
-                        Created
-
-                    </th>
-
-                    <th width="180">
-
-                        Action
-
-                    </th>
-
-                </tr>
-
-                </thead>
-
-                <tbody>
-
-                {% for service in services %}
-
-                <tr>
-
-                    <td>
-
-                        <strong>
-
-                            #{{ service.id }}
-
-                        </strong>
-
-                    </td>
-
-                    <td>
-
-                        <div class="service-icon-circle">
-
-                            <i class="fas {{ service.icon }}"></i>
-
-                        </div>
-
-                    </td>
-
-                    <td>
-
-                        <h6 class="fw-bold mb-1">
-
-                            {{ service.title }}
-
-                        </h6>
-
-                        <small class="text-muted">
-
-                            Citizen Service
-
-                        </small>
-
-                    </td>
-
-                    <td>
-
-                        {{ service.description|truncatewords:14 }}
-
-                    </td>
-
-                    <td>
-
-                        <span class="badge bg-primary">
-
-                            {{ service.button_text }}
-
-                        </span>
-
-                    </td>
-
-                    <td>
-
-                        {% if service.status %}
-
-                        <span class="badge bg-success px-3 py-2">
-
-                            <i class="fas fa-check-circle me-1"></i>
-
-                            Active
-
-                        </span>
-
-                        {% else %}
-
-                        <span class="badge bg-danger px-3 py-2">
-
-                            <i class="fas fa-times-circle me-1"></i>
-
-                            Inactive
-
-                        </span>
-
-                        {% endif %}
-
-                    </td>
-
-                    <td>
-
-                        <div>
-
-                            <strong>
-
-                                {{ service.created_at|date:"d M Y" }}
-
-                            </strong>
-
-                            <br>
-
-                            <small class="text-muted">
-
-                                {{ service.created_at|date:"h:i A" }}
-
-                            </small>
-
-                        </div>
-
-                    </td>
-
-                    <td>
-
-                        <div class="d-flex gap-2">
-
-                            <a href="{% url 'service_edit' service.id %}"
-
-                               class="btn btn-warning btn-sm rounded-pill">
-
-                                <i class="fas fa-edit"></i>
-
-                            </a>
-
-                            <a href="{% url 'service_delete' service.id %}"
-
-                               class="btn btn-danger btn-sm rounded-pill">
-
-                                <i class="fas fa-trash"></i>
-
-                            </a>
-
-                        </div>
-
-                    </td>
-
-                </tr>
-
-                {% empty %}
-
-                <tr>
-
-                    <td colspan="8" class="text-center py-5">
-
-                        <div class="py-5">
-
-                            <i class="fas fa-layer-group fa-5x text-warning mb-4"></i>
-
-                            <h3 class="fw-bold">
-
-                                No Services Available
-
-                            </h3>
-
-                            <p class="text-muted">
-
-                                Start by creating your first citizen service.
-
-                            </p>
-
-                            <a href="{% url 'service_add' %}"
-
-                               class="btn btn-warning btn-lg mt-3">
-
-                                <i class="fas fa-plus-circle me-2"></i>
-
-                                Create First Service
-
-                            </a>
-
-                        </div>
-
-                    </td>
-
-                </tr>
-
+        <div>
+            <label class="form-label" for="serviceStatus">Status</label>
+            <select id="serviceStatus" class="form-select">
+                <option value="">All statuses</option>
+                <option value="active">Active</option>
+                <option value="inactive">Inactive</option>
+            </select>
+        </div>
+        <div>
+            <label class="form-label" for="serviceCategory">Category</label>
+            <select id="serviceCategory" class="form-select">
+                <option value="">All categories</option>
+                {% for value, label in service_categories %}
+                    <option value="{{ value }}">{{ label }}</option>
                 {% endfor %}
-
-                </tbody>
-
-            </table>
-
+            </select>
         </div>
-
-    </div>
-
-    <div class="card-footer bg-white">
-
-        <div class="d-flex justify-content-between align-items-center">
-
-            <small class="text-muted">
-
-                Showing
-
-                <strong>
-
-                    {{ services|length }}
-
-                </strong>
-
-                services
-
-            </small>
-
-            <nav>
-
-                <ul class="pagination pagination-sm mb-0">
-
-                    <li class="page-item disabled">
-
-                        <a class="page-link">
-
-                            Previous
-
-                        </a>
-
-                    </li>
-
-                    <li class="page-item active">
-
-                        <a class="page-link">
-
-                            1
-
-                        </a>
-
-                    </li>
-
-                    <li class="page-item disabled">
-
-                        <a class="page-link">
-
-                            Next
-
-                        </a>
-
-                    </li>
-
-                </ul>
-
-            </nav>
-
+        <div>
+            <label class="form-label" for="serviceType">Type</label>
+            <select id="serviceType" class="form-select">
+                <option value="">Services and schemes</option>
+                <option value="service">Site services</option>
+                <option value="scheme">Public schemes</option>
+            </select>
         </div>
-
+        <button class="btn btn-outline-secondary service-reset-button" id="resetServiceFilters" type="button">
+            <i class="fa-solid fa-rotate me-1" aria-hidden="true"></i> Reset
+        </button>
     </div>
-
-</div>
-
-<!-- CSS & JavaScript in Part 3 -->
- <style>
-
-/*=========================================
-            PAGE HEADER
-=========================================*/
-
-.service-header{
-
-    background:#fff;
-
-    border-radius:22px;
-
-    padding:35px;
-
-    box-shadow:0 10px 30px rgba(0,0,0,.06);
-
-}
-
-.header-badge{
-
-    display:inline-flex;
-
-    align-items:center;
-
-    gap:8px;
-
-    background:#fff3e8;
-
-    color:#f37021;
-
-    padding:8px 18px;
-
-    border-radius:30px;
-
-    font-size:13px;
-
-    font-weight:600;
-
-}
-
-.service-header h2{
-
-    font-size:34px;
-
-    font-weight:700;
-
-    margin-top:15px;
-
-}
-
-.service-header p{
-
-    color:#777;
-
-    font-size:15px;
-
-    max-width:700px;
-
-}
-
-/*=========================================
-            STATS CARD
-=========================================*/
-
-.stats-card{
-
-    background:#fff;
-
-    border-radius:20px;
-
-    padding:25px;
-
-    display:flex;
-
-    align-items:center;
-
-    gap:18px;
-
-    box-shadow:0 12px 28px rgba(0,0,0,.06);
-
-    transition:.35s;
-
-}
-
-.stats-card:hover{
-
-    transform:translateY(-8px);
-
-    box-shadow:0 20px 45px rgba(243,112,33,.20);
-
-}
-
-.stats-icon{
-
-    width:72px;
-
-    height:72px;
-
-    border-radius:18px;
-
-    display:flex;
-
-    align-items:center;
-
-    justify-content:center;
-
-    font-size:28px;
-
-    color:#fff;
-
-}
-
-.total-card .stats-icon{
-
-    background:linear-gradient(135deg,#ff9800,#f37021);
-
-}
-
-.success-card .stats-icon{
-
-    background:linear-gradient(135deg,#28c76f,#10b981);
-
-}
-
-.danger-card .stats-icon{
-
-    background:linear-gradient(135deg,#ea5455,#dc3545);
-
-}
-
-.warning-card .stats-icon{
-
-    background:linear-gradient(135deg,#ffb400,#ff9800);
-
-}
-
-.stats-info h3{
-
-    margin:0;
-
-    font-size:32px;
-
-    font-weight:700;
-
-}
-
-.stats-info p{
-
-    margin:0;
-
-    color:#777;
-
-}
-
-/*=========================================
-            TOOLBAR
-=========================================*/
-
-.toolbar-card{
-
-    background:#fff;
-
-    border-radius:18px;
-
-    padding:22px;
-
-    box-shadow:0 10px 25px rgba(0,0,0,.05);
-
-}
-
-/*=========================================
-            TABLE
-=========================================*/
-
-.table{
-
-    margin-bottom:0;
-
-}
-
-.table thead{
-
-    background:#1f2a33;
-
-    color:#fff;
-
-}
-
-.table th{
-
-    padding:18px;
-
-    border:none;
-
-    font-weight:600;
-
-}
-
-.table td{
-
-    padding:18px;
-
-    vertical-align:middle;
-
-}
-
-.table tbody tr{
-
-    transition:.35s;
-
-}
-
-.table tbody tr:hover{
-
-    background:#fff8f2;
-
-    transform:scale(1.003);
-
-}
-
-/*=========================================
-            ICON
-=========================================*/
-
-.service-icon-circle{
-
-    width:65px;
-
-    height:65px;
-
-    border-radius:18px;
-
-    background:linear-gradient(135deg,#f37021,#ff9800);
-
-    display:flex;
-
-    align-items:center;
-
-    justify-content:center;
-
-    color:#fff;
-
-    font-size:26px;
-
-    box-shadow:0 8px 18px rgba(243,112,33,.30);
-
-}
-
-/*=========================================
-            BADGES
-=========================================*/
-
-.badge{
-
-    border-radius:30px;
-
-    font-size:13px;
-
-    font-weight:600;
-
-}
-
-/*=========================================
-            BUTTONS
-=========================================*/
-
-.btn{
-
-    transition:.3s;
-
-}
-
-.btn:hover{
-
-    transform:translateY(-3px);
-
-}
-
-/*=========================================
-            PAGINATION
-=========================================*/
-
-.pagination .page-link{
-
-    border-radius:10px;
-
-    margin:0 3px;
-
-    border:none;
-
-    color:#444;
-
-}
-
-.pagination .active .page-link{
-
-    background:#f37021;
-
-}
-
-/*=========================================
-            SEARCH
-=========================================*/
-
-.search-box{
-
-    position:relative;
-
-}
-
-.search-box input{
-
-    padding-left:45px;
-
-    border-radius:30px;
-
-}
-
-.search-box i{
-
-    position:absolute;
-
-    left:16px;
-
-    top:14px;
-
-    color:#888;
-
-}
-
-/*=========================================
-            MOBILE
-=========================================*/
-
-@media(max-width:992px){
-
-.service-header{
-
-padding:25px;
-
-}
-
-.stats-card{
-
-margin-bottom:15px;
-
-}
-
-.toolbar-card .d-flex{
-
-justify-content:start!important;
-
-}
-
-}
-
+    <div class="service-results-line">
+        <p class="mb-0" id="serviceResultCount" aria-live="polite">Showing {{ service_counts.total }} of {{ service_counts.total }} services</p>
+        <span class="service-filter-hint"><i class="fa-solid fa-sliders me-1" aria-hidden="true"></i>Filters update as you type</span>
+    </div>
+</section>
+
+{% if services %}
+    <div class="row g-4 service-card-grid" id="serviceCardGrid">
+        {% for service in services %}
+            <div class="col-md-6 col-xxl-4 service-card-item"
+                 data-service-card
+                 data-search="{{ service.title }} {{ service.get_category_display }} {{ service.description }} {{ service.button_text }}"
+                 data-status="{% if service.status %}active{% else %}inactive{% endif %}"
+                 data-category="{{ service.category }}"
+                 data-kind="{% if service.is_scheme %}scheme{% else %}service{% endif %}">
+                <article class="admin-card service-admin-card h-100">
+                    <div class="service-admin-card-body">
+                        <div class="service-card-topline">
+                            <span class="service-admin-icon"><i class="fas {{ service.icon }}" aria-hidden="true"></i></span>
+                            {% if service.status %}
+                                <span class="service-status-badge is-active"><i class="fa-solid fa-circle-check me-1" aria-hidden="true"></i>Active</span>
+                            {% else %}
+                                <span class="service-status-badge is-inactive"><i class="fa-solid fa-circle-pause me-1" aria-hidden="true"></i>Inactive</span>
+                            {% endif %}
+                        </div>
+                        <div class="service-card-heading">
+                            <h2 title="{{ service.title }}">{{ service.title }}</h2>
+                            <div class="service-card-tags">
+                                <span class="service-category-tag">{{ service.get_category_display }}</span>
+                                {% if service.is_scheme %}
+                                    <span class="service-type-tag is-scheme">Public scheme</span>
+                                {% else %}
+                                    <span class="service-type-tag">Site service</span>
+                                {% endif %}
+                            </div>
+                        </div>
+                        <p class="service-card-description">
+                            {% if service.description %}{{ service.description|truncatewords:24 }}{% else %}<span class="service-description-empty">No description has been added.</span>{% endif %}
+                        </p>
+                        <a class="service-public-link" href="{{ service.button_link }}" target="_blank" rel="noopener">
+                            <span><small>Public action</small><strong>{{ service.button_text }}</strong></span>
+                            <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i>
+                        </a>
+                        <div class="service-card-footer">
+                            <span class="service-created-date"><i class="fa-regular fa-calendar me-1" aria-hidden="true"></i>Added {{ service.created_at|date:"d M Y" }}</span>
+                            <span class="service-record-id">#{{ service.pk }}</span>
+                        </div>
+                        <div class="service-card-actions">
+                            <a class="btn btn-outline-secondary" href="{% url 'service_edit' service.pk %}">
+                                <i class="fa-solid fa-pen me-1" aria-hidden="true"></i>Edit service
+                            </a>
+                            <a class="btn btn-outline-danger" href="{% url 'service_delete' service.pk %}" aria-label="Delete {{ service.title }}">
+                                <i class="fa-solid fa-trash me-1" aria-hidden="true"></i>Delete
+                            </a>
+                        </div>
+                    </div>
+                </article>
+            </div>
+        {% endfor %}
+    </div>
+    <section class="admin-card service-no-results" id="serviceNoResults" hidden>
+        <span class="service-no-results-icon"><i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i></span>
+        <h2>No matching services</h2>
+        <p>Try changing or clearing the selected filters.</p>
+        <button class="btn btn-outline-secondary" type="button" data-reset-service-filters>Clear filters</button>
+    </section>
+{% else %}
+    <section class="admin-card service-empty-state">
+        <span class="service-no-results-icon"><i class="fa-solid fa-layer-group" aria-hidden="true"></i></span>
+        <h2>No services yet</h2>
+        <p>Add the first citizen service to start building your public catalogue.</p>
+        <a class="btn btn-warning" href="{% url 'service_add' %}"><i class="fa-solid fa-plus me-1" aria-hidden="true"></i>Add first service</a>
+    </section>
+{% endif %}
+
+<style>
+    .service-manager-hero { display: flex; align-items: center; justify-content: space-between; gap: 24px; padding: 25px 28px; }
+    .service-manager-copy { min-width: 0; }
+    .service-manager-eyebrow { color: #b94d16; font-size: .72rem; font-weight: 800; letter-spacing: .09em; text-transform: uppercase; }
+    .service-manager-copy h2 { margin: 8px 0 5px; font-size: 1.25rem; font-weight: 700; }
+    .service-manager-copy p { margin: 0; color: #687985; font-size: .9rem; }
+    .service-manager-actions { display: flex; flex: 0 0 auto; flex-wrap: wrap; gap: 10px; }
+    .service-stat-card { display: flex; min-height: 104px; align-items: center; gap: 14px; padding: 17px; border: 1px solid #e7edf1; border-radius: 14px; background: #fff; box-shadow: 0 4px 14px rgba(27,48,62,.035); transition: transform .18s ease, box-shadow .18s ease; animation: service-card-enter .4s ease both; }
+    .service-stat-card:hover { transform: translateY(-2px); box-shadow: 0 9px 20px rgba(27,48,62,.08); }
+    .service-stat-icon { display: grid; width: 43px; height: 43px; flex: 0 0 43px; place-items: center; border-radius: 12px; font-size: 17px; }
+    .service-stat-total { background: #fff1e8; color: #d65b1c; }
+    .service-stat-active { background: #e9f8ef; color: #198754; }
+    .service-stat-inactive { background: #fff0ef; color: #c4443e; }
+    .service-stat-scheme { background: #edf2ff; color: #4a66b5; }
+    .service-stat-card p { margin: 0 0 3px; color: #687985; font-size: .77rem; }
+    .service-stat-card strong { color: #1d2b37; font-size: 1.35rem; line-height: 1.1; }
+    .service-filter-panel { padding: 19px 21px 13px; }
+    .service-filter-form { display: grid; grid-template-columns: minmax(210px, 1.6fr) repeat(3, minmax(145px, .75fr)) auto; align-items: end; gap: 13px; }
+    .service-filter-form .form-label { margin-bottom: 7px; color: #43535e; font-size: .77rem; font-weight: 700; }
+    .service-search-input { position: relative; }
+    .service-search-input > i { position: absolute; top: 50%; left: 13px; z-index: 1; color: #8997a0; transform: translateY(-50%); }
+    .service-search-input .form-control { padding-left: 38px; }
+    .service-filter-form .form-control, .service-filter-form .form-select { min-height: 42px; }
+    .service-reset-button { min-height: 42px; white-space: nowrap; }
+    .service-results-line { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 14px; padding-top: 11px; border-top: 1px solid #edf1f3; color: #687985; font-size: .8rem; }
+    .service-filter-hint { color: #87949c; font-size: .73rem; }
+    .service-admin-card { height: 100%; overflow: hidden; border-radius: 15px; transition: transform .2s ease, box-shadow .2s ease, border-color .2s ease; animation: service-card-enter .42s ease both; }
+    .service-admin-card:hover, .service-admin-card:focus-within { transform: translateY(-4px); border-color: #efc3ab; box-shadow: 0 12px 28px rgba(27,48,62,.1); }
+    .service-admin-card-body { display: flex; min-height: 100%; flex-direction: column; padding: 19px; }
+    .service-card-topline { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+    .service-admin-icon { display: grid; width: 48px; height: 48px; place-items: center; border-radius: 14px; background: linear-gradient(145deg,#fff1e8,#ffe3d1); color: #d65b1c; font-size: 19px; }
+    .service-status-badge { padding: 6px 9px; border-radius: 999px; font-size: .69rem; font-weight: 700; }
+    .service-status-badge.is-active { background: #e9f8ef; color: #187447; }
+    .service-status-badge.is-inactive { background: #fff0ef; color: #a93530; }
+    .service-card-heading { margin-top: 15px; }
+    .service-card-heading h2 { display: -webkit-box; min-height: 2.8em; overflow: hidden; margin: 0 0 10px; color: #1d2b37; font-size: 1.03rem; font-weight: 750; line-height: 1.4; overflow-wrap: anywhere; -webkit-box-orient: vertical; -webkit-line-clamp: 2; }
+    .service-card-tags { display: flex; flex-wrap: wrap; gap: 7px; }
+    .service-category-tag, .service-type-tag { padding: 5px 9px; border-radius: 999px; background: #f1f4f6; color: #50616c; font-size: .66rem; font-weight: 700; }
+    .service-type-tag.is-scheme { background: #edf2ff; color: #435fae; }
+    .service-card-description { display: -webkit-box; min-height: 4.5em; overflow: hidden; margin: 14px 0; color: #687985; font-size: .82rem; line-height: 1.5; -webkit-box-orient: vertical; -webkit-line-clamp: 3; }
+    .service-description-empty { color: #95a0a7; font-style: italic; }
+    .service-public-link { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 10px 12px; border: 1px solid #e9eef1; border-radius: 10px; background: #f9fafb; color: #465762; text-decoration: none; transition: border-color .18s ease, background .18s ease; }
+    .service-public-link:hover { border-color: #efc3ab; background: #fff8f4; color: #a54b1a; }
+    .service-public-link span { display: flex; min-width: 0; flex-direction: column; }
+    .service-public-link small { color: #85929a; font-size: .67rem; }
+    .service-public-link strong { overflow: hidden; font-size: .78rem; text-overflow: ellipsis; white-space: nowrap; }
+    .service-public-link > i { flex: 0 0 auto; color: #9aa6ad; font-size: .75rem; }
+    .service-card-footer { display: flex; justify-content: space-between; gap: 12px; margin: 13px 0; color: #77858e; font-size: .71rem; }
+    .service-record-id { color: #89969e; font-weight: 700; }
+    .service-card-actions { display: flex; gap: 8px; margin-top: auto; }
+    .service-card-actions .btn { flex: 1; min-height: 38px; padding: 8px 9px; font-size: .75rem; }
+    .service-admin-card :focus-visible, .service-filter-panel :focus-visible { outline: 3px solid rgba(237,107,36,.35); outline-offset: 2px; }
+    .service-no-results, .service-empty-state { display: flex; min-height: 260px; flex-direction: column; align-items: center; justify-content: center; padding: 32px 20px; text-align: center; }
+    .service-no-results[hidden] { display: none; }
+    .service-no-results-icon { display: grid; width: 54px; height: 54px; place-items: center; margin-bottom: 13px; border-radius: 16px; background: #fff1e8; color: #ed6b24; font-size: 21px; }
+    .service-no-results h2, .service-empty-state h2 { margin: 0 0 7px; color: #1d2b37; font-size: 1.08rem; font-weight: 700; }
+    .service-no-results p, .service-empty-state p { margin: 0 0 17px; color: #687985; font-size: .86rem; }
+    @keyframes service-card-enter { from { opacity: 0; transform: translateY(9px); } to { opacity: 1; transform: translateY(0); } }
+    @media (max-width: 1199.98px) { .service-filter-form { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    @media (max-width: 767.98px) {
+        .service-manager-hero { align-items: flex-start; flex-direction: column; padding: 22px; }
+        .service-manager-actions { width: 100%; }
+        .service-manager-actions .btn { flex: 1; }
+        .service-filter-form { grid-template-columns: 1fr; gap: 11px; }
+        .service-reset-button { justify-self: start; }
+    }
+    @media (max-width: 575.98px) {
+        .service-manager-hero { padding: 18px; }
+        .service-filter-panel { padding: 16px; }
+        .service-results-line { align-items: flex-start; flex-direction: column; }
+        .service-admin-card-body { padding: 16px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+        .service-stat-card, .service-admin-card { animation: none; transition: none; }
+        .service-stat-card:hover, .service-admin-card:hover, .service-admin-card:focus-within { transform: none; }
+    }
 </style>
 
 <script>
+    (function () {
+        var search = document.getElementById("serviceSearch");
+        var status = document.getElementById("serviceStatus");
+        var category = document.getElementById("serviceCategory");
+        var type = document.getElementById("serviceType");
+        var resultCount = document.getElementById("serviceResultCount");
+        var noResults = document.getElementById("serviceNoResults");
+        var cards = Array.prototype.slice.call(document.querySelectorAll("[data-service-card]"));
+        var total = cards.length;
 
-document.getElementById("searchService").addEventListener("keyup",function(){
+        function updateServices() {
+            var query = search.value.trim().toLowerCase();
+            var visible = 0;
 
-let value=this.value.toLowerCase();
+            cards.forEach(function (card) {
+                var matches = (!query || card.dataset.search.toLowerCase().indexOf(query) !== -1)
+                    && (!status.value || card.dataset.status === status.value)
+                    && (!category.value || card.dataset.category === category.value)
+                    && (!type.value || card.dataset.kind === type.value);
+                card.hidden = !matches;
+                if (matches) visible += 1;
+            });
 
-let rows=document.querySelectorAll("#serviceTable tbody tr");
+            resultCount.textContent = "Showing " + visible + " of " + total + " services";
+            if (noResults) noResults.hidden = visible > 0;
+        }
 
-rows.forEach(function(row){
+        function resetFilters() {
+            search.value = "";
+            status.value = "";
+            category.value = "";
+            type.value = "";
+            updateServices();
+            search.focus();
+        }
 
-row.style.display=row.innerText.toLowerCase().includes(value)?"":"none";
-
-});
-
-});
-
-/* Hover Animation */
-
-document.querySelectorAll(".stats-card").forEach(function(card){
-
-card.addEventListener("mouseenter",function(){
-
-this.style.transform="translateY(-8px)";
-
-});
-
-card.addEventListener("mouseleave",function(){
-
-this.style.transform="translateY(0px)";
-
-});
-
-});
-
-/* Fade Animation */
-
-document.querySelectorAll("tbody tr").forEach(function(row,index){
-
-row.style.opacity="0";
-
-row.style.transform="translateY(25px)";
-
-setTimeout(function(){
-
-row.style.transition=".5s";
-
-row.style.opacity="1";
-
-row.style.transform="translateY(0px)";
-
-},index*80);
-
-});
-
+        search.addEventListener("input", updateServices);
+        status.addEventListener("change", updateServices);
+        category.addEventListener("change", updateServices);
+        type.addEventListener("change", updateServices);
+        document.getElementById("resetServiceFilters").addEventListener("click", resetFilters);
+        document.querySelectorAll("[data-reset-service-filters]").forEach(function (button) {
+            button.addEventListener("click", resetFilters);
+        });
+    }());
 </script>
-
 {% endblock %}

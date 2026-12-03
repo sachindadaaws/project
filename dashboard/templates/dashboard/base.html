@@ -1,1466 +1,355 @@
 {% load static %}
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-
 <head>
-
-    <meta charset="UTF-8">
-
-    <meta name="viewport"
-          content="width=device-width, initial-scale=1.0">
-
-    <title>
-
-        {% block title %}
-        Dashboard
-        {% endblock %}
-
-    </title>
-
-    <!-- Bootstrap -->
-
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
-          rel="stylesheet">
-
-    <!-- Font Awesome -->
-
-    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css"
-          rel="stylesheet">
-
-    <!-- Animate -->
-
-    <link href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css"
-          rel="stylesheet">
-
-    <!-- Google Font -->
-
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap"
-          rel="stylesheet">
-
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{% block title %}Admin dashboard{% endblock %}</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
     <style>
-
-        *{
-            margin:0;
-            padding:0;
-            box-sizing:border-box;
+        :root {
+            --admin-ink: #1d2b37;
+            --admin-muted: #687985;
+            --admin-orange: #ed6b24;
+            --admin-border: #e7edf1;
+            --admin-canvas: #f5f7f9;
+            --sidebar-width: 258px;
         }
 
-        body{
-
-            font-family:'Poppins',sans-serif;
-
-            background:#f5f7fb;
-
-            overflow-x:hidden;
-
+        * { box-sizing: border-box; }
+        body {
+            margin: 0;
+            background: var(--admin-canvas);
+            color: var(--admin-ink);
+            font-family: "DM Sans", sans-serif;
         }
-
-        :root{
-
-            --primary:#f37021;
-
-            --dark:#1f2a33;
-
-            --light:#ffffff;
-
-            --border:#ececec;
-
-            --text:#555;
-
+        a { color: inherit; }
+        .admin-sidebar {
+            position: fixed;
+            inset: 0 auto 0 0;
+            z-index: 1040;
+            display: flex;
+            width: var(--sidebar-width);
+            flex-direction: column;
+            overflow-y: auto;
+            background: #182733;
+            color: #e9f0f4;
+            transition: transform .22s ease;
         }
-
-        .dashboard{
-
-            display:flex;
-
-            min-height:100vh;
-
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            min-height: 82px;
+            padding: 18px 20px;
+            border-bottom: 1px solid rgba(255,255,255,.09);
         }
-
-        /*==============================
-                SIDEBAR
-        ==============================*/
-
-        .sidebar{
-
-            width:280px;
-
-            position:fixed;
-
-            left:0;
-
-            top:0;
-
-            height:100vh;
-
-            background:linear-gradient(180deg,#111827,#1f2a33);
-
-            color:#fff;
-
-            overflow-y:auto;
-
-            transition:.35s;
-
-            z-index:999;
-
-            box-shadow:0 0 35px rgba(0,0,0,.25);
-
+        .brand-mark {
+            display: grid;
+            width: 42px;
+            height: 42px;
+            flex: 0 0 42px;
+            place-items: center;
+            border-radius: 13px;
+            background: var(--admin-orange);
+            color: #fff;
+            font-size: 19px;
         }
-
-        .sidebar-logo{
-
-            padding:30px 20px;
-
-            text-align:center;
-
-            border-bottom:1px solid rgba(255,255,255,.08);
-
+        .brand-title { margin: 0; color: #fff; font-size: 14px; font-weight: 700; }
+        .brand-caption { margin: 3px 0 0; color: #aebdc7; font-size: 11px; }
+        .sidebar-user {
+            display: flex;
+            align-items: center;
+            gap: 11px;
+            margin: 16px 14px 8px;
+            padding: 12px;
+            border: 1px solid rgba(255,255,255,.08);
+            border-radius: 12px;
+            background: rgba(255,255,255,.04);
         }
-
-        .sidebar-logo img{
-
-            width:80px;
-
-            margin-bottom:15px;
-
+        .user-initial {
+            display: grid;
+            width: 36px;
+            height: 36px;
+            flex: 0 0 36px;
+            place-items: center;
+            border-radius: 50%;
+            background: #314757;
+            color: #fff;
+            font-weight: 700;
         }
-
-        .sidebar-logo h3{
-
-            font-size:22px;
-
-            font-weight:700;
-
-            margin-bottom:4px;
-
+        .sidebar-user strong { display: block; max-width: 160px; overflow: hidden; color: #fff; font-size: 13px; text-overflow: ellipsis; }
+        .sidebar-user small { color: #aebdc7; font-size: 11px; }
+        .sidebar-nav { padding: 8px 12px 20px; }
+        .nav-label {
+            margin: 19px 10px 7px;
+            color: #8fa1ad;
+            font-size: 10px;
+            font-weight: 700;
+            letter-spacing: .11em;
+            text-transform: uppercase;
         }
-
-        .sidebar-logo p{
-
-            font-size:13px;
-
-            color:#bbb;
-
-            margin:0;
-
+        .admin-sidebar .nav-link {
+            display: flex;
+            align-items: center;
+            gap: 11px;
+            margin: 3px 0;
+            padding: 10px 12px;
+            border-radius: 9px;
+            color: #cfdae0;
+            font-size: 13px;
+            font-weight: 500;
+            text-decoration: none;
+            transition: background .16s ease, color .16s ease;
         }
-
-        /*==============================
-                PROFILE
-        ==============================*/
-
-        .admin-profile{
-
-            display:flex;
-
-            align-items:center;
-
-            gap:15px;
-
-            padding:22px;
-
-            border-bottom:1px solid rgba(255,255,255,.08);
-
+        .admin-sidebar .nav-link i { width: 18px; color: #a9bac5; text-align: center; }
+        .admin-sidebar .nav-link:hover { background: rgba(255,255,255,.08); color: #fff; }
+        .admin-sidebar .nav-link.active { background: var(--admin-orange); color: #fff; font-weight: 700; }
+        .admin-sidebar .nav-link.active i { color: #fff; }
+        .sidebar-bottom { margin-top: auto; padding: 12px; border-top: 1px solid rgba(255,255,255,.09); }
+        .main-panel { min-height: 100vh; margin-left: var(--sidebar-width); }
+        .admin-topbar {
+            position: sticky;
+            top: 0;
+            z-index: 1020;
+            display: flex;
+            min-height: 72px;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+            padding: 12px 28px;
+            border-bottom: 1px solid var(--admin-border);
+            background: rgba(255,255,255,.96);
+            backdrop-filter: blur(10px);
         }
-
-        .admin-profile img{
-
-            width:55px;
-
-            height:55px;
-
-            border-radius:50%;
-
-            border:3px solid var(--primary);
-
-            object-fit:cover;
-
+        .topbar-left, .topbar-right { display: flex; align-items: center; gap: 13px; }
+        .menu-toggle {
+            display: none;
+            width: 40px;
+            height: 40px;
+            border: 1px solid var(--admin-border);
+            border-radius: 10px;
+            background: #fff;
+            color: var(--admin-ink);
         }
-
-        .admin-profile h6{
-
-            margin:0;
-
-            font-weight:600;
-
+        .topbar-heading { margin: 0; font-size: 14px; font-weight: 700; }
+        .topbar-date { color: var(--admin-muted); font-size: 12px; }
+        .signed-in { color: var(--admin-muted); font-size: 12px; }
+        .signed-in strong { color: var(--admin-ink); }
+        .logout-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            padding: 8px 11px;
+            border: 1px solid var(--admin-border);
+            border-radius: 9px;
+            color: #40515d;
+            font-size: 12px;
+            font-weight: 600;
+            text-decoration: none;
         }
-
-        .admin-profile small{
-
-            color:#cfcfcf;
-
+        .logout-link:hover { border-color: #efc3ab; background: #fff8f4; color: #b94d16; }
+        .content-wrapper { width: 100%; max-width: 1600px; margin: 0 auto; padding: 28px; }
+        .admin-card {
+            border: 1px solid var(--admin-border);
+            border-radius: 14px;
+            background: #fff;
+            box-shadow: 0 4px 14px rgba(27,48,62,.035);
         }
-
-        /*==============================
-                MENU
-        ==============================*/
-
-        .sidebar-menu{
-
-            list-style:none;
-
-            padding:20px 0;
-
-            margin:0;
-
+        .page-intro { margin-bottom: 22px; }
+        .page-intro h1 { margin: 0; font-size: clamp(22px, 2.4vw, 29px); font-weight: 700; }
+        .page-intro p { margin: 6px 0 0; color: var(--admin-muted); font-size: 13px; }
+        .metric-card {
+            display: flex;
+            min-height: 144px;
+            align-items: flex-start;
+            gap: 15px;
+            padding: 20px;
+            border: 1px solid var(--admin-border);
+            border-radius: 14px;
+            background: #fff;
+            color: var(--admin-ink);
+            text-decoration: none;
+            transition: border-color .16s ease, box-shadow .16s ease, transform .16s ease;
         }
-
-        .menu-title{
-
-            color:#8893a5;
-
-            font-size:11px;
-
-            letter-spacing:2px;
-
-            padding:15px 25px;
-
-            text-transform:uppercase;
-
-            font-weight:700;
-
+        .metric-card:hover { transform: translateY(-2px); border-color: #efc3ab; box-shadow: 0 8px 22px rgba(27,48,62,.07); }
+        .metric-icon { display: grid; width: 43px; height: 43px; flex: 0 0 43px; place-items: center; border-radius: 12px; background: #fff1e8; color: var(--admin-orange); }
+        .metric-value { margin: 0; font-size: 27px; font-weight: 700; line-height: 1.15; }
+        .metric-label { margin: 5px 0 0; color: var(--admin-muted); font-size: 12px; }
+        .metric-note { margin: 11px 0 0; color: #536571; font-size: 11px; }
+        .queue-card { height: 100%; overflow: hidden; }
+        .queue-card-header { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 16px 18px; border-bottom: 1px solid var(--admin-border); }
+        .queue-card-header h2 { margin: 0; font-size: 14px; font-weight: 700; }
+        .queue-card-header a { color: var(--admin-orange); font-size: 12px; font-weight: 700; text-decoration: none; }
+        .queue-list { margin: 0; padding: 0; list-style: none; }
+        .queue-list li + li { border-top: 1px solid #eef2f4; }
+        .queue-list a { display: block; padding: 13px 18px; text-decoration: none; }
+        .queue-list a:hover { background: #fafbfc; }
+        .queue-item-title { display: block; overflow: hidden; color: var(--admin-ink); font-size: 12px; font-weight: 700; text-overflow: ellipsis; white-space: nowrap; }
+        .queue-item-meta { display: block; margin-top: 3px; color: var(--admin-muted); font-size: 11px; }
+        .queue-empty { padding: 25px 18px; color: var(--admin-muted); font-size: 12px; }
+        .form-control, .form-select { min-height: 42px; border-color: #dce4e9; border-radius: 9px; }
+        .form-control:focus, .form-select:focus { border-color: #ed9a6c; box-shadow: 0 0 0 .2rem rgba(237,107,36,.12); }
+        .btn { border-radius: 9px; font-weight: 600; }
+        .btn-warning { background: var(--admin-orange); border-color: var(--admin-orange); color: #fff; }
+        .btn-warning:hover { background: #d75c1b; border-color: #d75c1b; color: #fff; }
+        .table { margin-bottom: 0; }
+        .table > :not(caption) > * > * { padding: 12px 14px; vertical-align: middle; }
+        .table thead th { background: #f5f7f9; color: #536571; font-size: 11px; font-weight: 700; letter-spacing: .03em; text-transform: uppercase; }
+        #sidebarOverlay { display: none; }
+        @media (max-width: 991.98px) {
+            .admin-sidebar { transform: translateX(-100%); }
+            .admin-sidebar.is-open { transform: translateX(0); }
+            .main-panel { margin-left: 0; }
+            .menu-toggle { display: inline-grid; place-items: center; }
+            #sidebarOverlay.is-visible {
+                position: fixed;
+                inset: 0;
+                z-index: 1030;
+                display: block;
+                background: rgba(14,25,33,.48);
+            }
         }
-
-        .sidebar-menu li{
-
-            width:100%;
-
+        @media (max-width: 575.98px) {
+            .admin-topbar { min-height: 62px; padding: 10px 14px; }
+            .content-wrapper { padding: 18px 14px; }
+            .topbar-date { display: none; }
+            .signed-in { display: none; }
         }
-
-        .sidebar-menu li a{
-
-            display:flex;
-
-            align-items:center;
-
-            justify-content:space-between;
-
-            color:#d8d8d8;
-
-            text-decoration:none;
-
-            padding:15px 25px;
-
-            transition:.35s;
-
-            font-size:15px;
-
-            font-weight:500;
-
-        }
-
-        .sidebar-menu li a:hover{
-
-            background:linear-gradient(90deg,#f37021,#ff9d00);
-
-            color:#fff;
-
-            padding-left:32px;
-
-        }
-
-        .sidebar-menu li a.active{
-
-            background:linear-gradient(90deg,#f37021,#ff9d00);
-
-            color:#fff;
-
-            border-left:5px solid #fff;
-
-        }
-
-        .sidebar-menu li a i{
-
-            width:24px;
-
-            margin-right:12px;
-
-            text-align:center;
-
-        }
-
-        .sidebar-menu .left{
-
-            display:flex;
-
-            align-items:center;
-
-        }
-
-        .sidebar-menu .badge{
-
-            border-radius:30px;
-
-            font-size:11px;
-
-            padding:6px 10px;
-
-        }
-
     </style>
-
 </head>
-
 <body>
-
-<div class="dashboard">
-
-    <!-- ==========================
-            SIDEBAR
-    =========================== -->
-
-    <aside class="sidebar"
-           id="sidebar">
-
-        <div class="sidebar-logo">
-
-            <img src="{% static 'images/lotus.png' %}"
-                 alt="Logo">
-
-            <h3>
-
-                Sachin Kalyanshetti
-
-            </h3>
-
-            <p>
-
-                Administrator Panel
-
-            </p>
-
-        </div>
-
-        <div class="admin-profile">
-
-            <img src="{% static 'images/admin.png' %}"
-                 alt="Admin">
-
-            <div>
-
-                <h6>
-
-                    {{ request.user.username }}
-
-                </h6>
-
-                <small>
-
-                    Super Admin
-
-                </small>
-
-            </div>
-
-        </div>
-
-        <ul class="sidebar-menu">
-
-            <li class="menu-title">
-
-                MAIN MENU
-
-            </li>
-
-            <li>
-
-                <a href="{% url 'dashboard_home' %}"
-                   class="{% if request.resolver_match.url_name == 'dashboard_home' %}active{% endif %}">
-
-                    <div class="left">
-
-                        <i class="fas fa-chart-line"></i>
-
-                        Dashboard
-
-                    </div>
-
-                </a>
-
-            </li>
-
-            <li>
-
-                <a href="{% url 'gallery_list' %}"
-                   class="{% if request.resolver_match.url_name == 'gallery_list' %}active{% endif %}">
-
-                    <div class="left">
-
-                        <i class="fas fa-images"></i>
-
-                        Gallery
-
-                    </div>
-
-                    <span class="badge bg-warning text-dark">
-
-                        {{ gallery_count|default:"0" }}
-
-                    </span>
-
-                </a>
-
-            </li>
-
-            <li>
-
-                <a href="{% url 'service_list' %}">
-
-                    <div class="left">
-
-                        <i class="fas fa-layer-group"></i>
-
-                        Services
-
-                    </div>
-
-                </a>
-
-            </li>
-            <li>
-
-                <a href="{% url 'issue_list' %}"
-                   class="{% if request.resolver_match.url_name == 'issue_list' %}active{% endif %}">
-
-                    <div class="left">
-
-                        <i class="fas fa-clipboard-list"></i>
-
-                        Public Issues
-
-                    </div>
-
-                    <span class="badge bg-danger">
-
-                        {{ issue_count|default:"0" }}
-
-                    </span>
-
-                </a>
-
-            </li>
-
-            <li>
-
-                <a href="{% url 'contact_list' %}"
-                   class="{% if request.resolver_match.url_name == 'contact_list' %}active{% endif %}">
-
-                    <div class="left">
-
-                        <i class="fas fa-envelope-open-text"></i>
-
-                        Contact Messages
-
-                    </div>
-
-                    <span class="badge bg-primary">
-
-                        {{ contact_count|default:"0" }}
-
-                    </span>
-
-                </a>
-
-            </li>
-
-            <li class="menu-title">
-
-                CONTENT MANAGEMENT
-
-            </li>
-
-            <li>
-
-                <a data-bs-toggle="collapse"
-                   href="#cmsMenu"
-                   role="button">
-
-                    <div class="left">
-
-                        <i class="fas fa-folder-open"></i>
-
-                        CMS Management
-
-                    </div>
-
-                    <i class="fas fa-chevron-down"></i>
-
-                </a>
-
-                <div class="collapse show"
-                     id="cmsMenu">
-
-                    <ul class="list-unstyled">
-
-                        <li>
-
-                            <a href="{% url 'gallery_list' %}"
-                               class="ps-5">
-
-                                <i class="fas fa-angle-right"></i>
-
-                                Gallery
-
-                            </a>
-
-                        </li>
-
-                        <li>
-
-                            <a href="{% url 'service_list' %}"
-                               class="ps-5">
-
-                                <i class="fas fa-angle-right"></i>
-
-                                Services
-
-                            </a>
-
-                        </li>
-
-                    </ul>
-
-                </div>
-
-            </li>
-
-            <li class="menu-title">
-
-                ACCOUNT
-
-            </li>
-
-            <li>
-
-                <a href="/admin/">
-
-                    <div class="left">
-
-                        <i class="fas fa-user-shield"></i>
-
-                        Django Admin
-
-                    </div>
-
-                </a>
-
-            </li>
-
-            <li>
-
-                <a href="{% url 'logout' %}">
-
-                    <div class="left">
-
-                        <i class="fas fa-right-from-bracket"></i>
-
-                        Logout
-
-                    </div>
-
-                </a>
-
-            </li>
-
-        </ul>
-
-    </aside>
-
-    <!-- ===========================
-            MAIN CONTENT
-    ============================ -->
-
-    <div class="main-content">
-
-        <!-- Topbar -->
-
-        <header class="topbar">
-
-            <div class="top-left">
-
-                <button class="menu-btn"
-                        id="menuBtn">
-
-                    <i class="fas fa-bars"></i>
-
-                </button>
-
-                <h4>
-
-                    {% block page_title %}
-
-                    Dashboard
-
-                    {% endblock %}
-
-                </h4>
-
-            </div>
-
-            <div class="top-right">
-
-                <div class="search-box">
-
-                    <i class="fas fa-search"></i>
-
-                    <input type="text"
-                           placeholder="Search dashboard...">
-
-                </div>
-
-                <button class="icon-btn">
-
-                    <i class="fas fa-bell"></i>
-
-                    <span class="notify">
-
-                        5
-
-                    </span>
-
-                </button>
-
-                <button class="icon-btn">
-
-                    <i class="fas fa-envelope"></i>
-
-                    <span class="notify">
-
-                        3
-
-                    </span>
-
-                </button>
-
-                <div class="profile-box dropdown">
-
-                    <a class="dropdown-toggle text-decoration-none text-dark"
-                       data-bs-toggle="dropdown"
-                       href="#">
-
-                        <img src="{% static 'images/admin.png' %}"
-                             width="45"
-                             height="45"
-                             class="rounded-circle">
-
-                        <span class="fw-semibold ms-2">
-
-                            {{ request.user.username }}
-
-                        </span>
-
-                    </a>
-
-                    <ul class="dropdown-menu dropdown-menu-end shadow">
-
-                        <li>
-
-                            <a class="dropdown-item"
-                               href="#">
-
-                                <i class="fas fa-user me-2"></i>
-
-                                Profile
-
-                            </a>
-
-                        </li>
-
-                        <li>
-
-                            <a class="dropdown-item"
-                               href="#">
-
-                                <i class="fas fa-cog me-2"></i>
-
-                                Settings
-
-                            </a>
-
-                        </li>
-
-                        <li>
-
-                            <hr class="dropdown-divider">
-
-                        </li>
-
-                        <li>
-
-                            <a class="dropdown-item text-danger"
-                               href="{% url 'logout' %}">
-
-                                <i class="fas fa-sign-out-alt me-2"></i>
-
-                                Logout
-
-                            </a>
-
-                        </li>
-
-                    </ul>
-
-                </div>
-
-            </div>
-
-        </header>
-
-        <!-- Breadcrumb -->
-
-        <div class="page-header">
-
-            <div>
-
-                <h2>
-
-                    {% block page_heading %}
-
-                    Dashboard
-
-                    {% endblock %}
-
-                </h2>
-
-                <p>
-
-                    {% block page_subtitle %}
-
-                    Welcome to the administration panel.
-
-                    {% endblock %}
-
-                </p>
-
-            </div>
-
-            <div>
-
-                <a href="{% url 'dashboard_home' %}"
-                   class="btn btn-warning">
-
-                    <i class="fas fa-house me-2"></i>
-
-                    Dashboard
-
-                </a>
-
-            </div>
-
-        </div>
-
-        <!-- Page Content -->
-
-        <div class="content-wrapper">
-
-            {% block content %}
-
-            {% endblock %}
-
-        </div>
-
+<aside class="admin-sidebar" id="adminSidebar">
+    <a class="brand text-decoration-none" href="{% url 'dashboard_home' %}">
+        <span class="brand-mark"><i class="fa-solid fa-landmark"></i></span>
+        <span>
+            <span class="brand-title d-block">Sachin Kalyanshetti</span>
+            <span class="brand-caption d-block">Administration</span>
+        </span>
+    </a>
+
+    <div class="sidebar-user">
+        <span class="user-initial">{{ request.user.username|first|upper }}</span>
+        <span>
+            <strong>{{ request.user.username }}</strong>
+            <small>{% if request.user.is_superuser %}Superuser{% else %}Administrator{% endif %}</small>
+        </span>
     </div>
 
+    <nav class="sidebar-nav" aria-label="Dashboard navigation">
+        <p class="nav-label">Workspace</p>
+        <a class="nav-link {% if request.resolver_match.url_name == 'dashboard_home' %}active{% endif %}" href="{% url 'dashboard_home' %}">
+            <i class="fa-solid fa-chart-pie"></i><span>Overview</span>
+        </a>
+        <a class="nav-link {% if request.resolver_match.url_name == 'visitor_analytics' %}active{% endif %}" href="{% url 'visitor_analytics' %}">
+            <i class="fa-solid fa-chart-line"></i><span>Visitor analytics</span>
+        </a>
+
+        <p class="nav-label">Citizen management</p>
+        <a class="nav-link {% if request.resolver_match.url_name == 'issue_list' or request.resolver_match.url_name == 'issue_add' or request.resolver_match.url_name == 'issue_detail' or request.resolver_match.url_name == 'issue_edit' or request.resolver_match.url_name == 'issue_delete' %}active{% endif %}" href="{% url 'issue_list' %}">
+            <i class="fa-solid fa-clipboard-list"></i><span>Public issues</span>
+        </a>
+        <a class="nav-link {% if request.resolver_match.url_name == 'contact_list' or request.resolver_match.url_name == 'contact_detail' or request.resolver_match.url_name == 'contact_edit' or request.resolver_match.url_name == 'contact_delete' %}active{% endif %}" href="{% url 'contact_list' %}">
+            <i class="fa-solid fa-envelope"></i><span>Contact messages</span>
+        </a>
+        <a class="nav-link {% if request.resolver_match.url_name == 'join_list' or request.resolver_match.url_name == 'join_detail' or request.resolver_match.url_name == 'join_toggle_review' or request.resolver_match.url_name == 'join_delete' %}active{% endif %}" href="{% url 'join_list' %}">
+            <i class="fa-solid fa-users"></i><span>Join registrations</span>
+        </a>
+
+        <p class="nav-label">Website content</p>
+        <a class="nav-link {% if request.resolver_match.url_name == 'service_list' or request.resolver_match.url_name == 'service_add' or request.resolver_match.url_name == 'service_edit' or request.resolver_match.url_name == 'service_delete' %}active{% endif %}" href="{% url 'service_list' %}">
+            <i class="fa-solid fa-layer-group"></i><span>Services</span>
+        </a>
+        <a class="nav-link {% if request.resolver_match.url_name == 'gallery_list' or request.resolver_match.url_name == 'gallery_add' or request.resolver_match.url_name == 'gallery_edit' or request.resolver_match.url_name == 'gallery_delete' %}active{% endif %}" href="{% url 'gallery_list' %}">
+            <i class="fa-solid fa-images"></i><span>Gallery</span>
+        </a>
+        <a class="nav-link {% if request.resolver_match.url_name == 'news_list' or request.resolver_match.url_name == 'news_add' or request.resolver_match.url_name == 'news_edit' or request.resolver_match.url_name == 'news_delete' %}active{% endif %}" href="{% url 'news_list' %}">
+            <i class="fa-solid fa-newspaper"></i><span>News</span>
+        </a>
+
+        <p class="nav-label">Account</p>
+        <a class="nav-link" href="{% url 'home' %}" target="_blank" rel="noopener">
+            <i class="fa-solid fa-arrow-up-right-from-square"></i><span>View website</span>
+        </a>
+        <a class="nav-link" href="/admin/">
+            <i class="fa-solid fa-user-shield"></i><span>Django admin</span>
+        </a>
+    </nav>
+</aside>
+<div id="sidebarOverlay" aria-hidden="true"></div>
+
+<div class="main-panel">
+    <header class="admin-topbar">
+        <div class="topbar-left">
+            <button class="menu-toggle" id="menuToggle" type="button" aria-label="Open navigation" aria-expanded="false">
+                <i class="fa-solid fa-bars"></i>
+            </button>
+            <div>
+                <p class="topbar-heading">Admin workspace</p>
+                <span class="topbar-date" id="dashboardDate"></span>
+            </div>
+        </div>
+        <div class="topbar-right">
+            <span class="signed-in">Signed in as <strong>{{ request.user.username }}</strong></span>
+            <a class="logout-link" href="{% url 'logout' %}"><i class="fa-solid fa-right-from-bracket"></i><span>Logout</span></a>
+        </div>
+    </header>
+
+    <main class="content-wrapper">
+        {% if messages %}
+            {% for message in messages %}
+                <div class="alert {% if message.tags == 'error' %}alert-danger{% else %}alert-{{ message.tags|default:'info' }}{% endif %} alert-dismissible fade show" role="status">
+                    {{ message }}
+                    <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                </div>
+            {% endfor %}
+        {% endif %}
+        <section class="page-intro">
+            <h1>{% block page_title %}Admin workspace{% endblock %}</h1>
+            <p>{% block page_subtitle %}Manage citizen requests and website content.{% endblock %}</p>
+        </section>
+        {% block content %}{% endblock %}
+    </main>
 </div>
-<style>
-
-/*====================================
-        MAIN CONTENT
-====================================*/
-
-.main-content{
-
-    margin-left:280px;
-
-    width:calc(100% - 280px);
-
-    min-height:100vh;
-
-    background:#f5f7fb;
-
-    transition:.35s;
-
-}
-
-/*====================================
-        TOPBAR
-====================================*/
-
-.topbar{
-
-    height:80px;
-
-    background:#ffffff;
-
-    display:flex;
-
-    align-items:center;
-
-    justify-content:space-between;
-
-    padding:0 35px;
-
-    box-shadow:0 5px 20px rgba(0,0,0,.05);
-
-    position:sticky;
-
-    top:0;
-
-    z-index:100;
-
-}
-
-.top-left{
-
-    display:flex;
-
-    align-items:center;
-
-    gap:20px;
-
-}
-
-.menu-btn{
-
-    border:none;
-
-    background:#f3f4f6;
-
-    width:45px;
-
-    height:45px;
-
-    border-radius:12px;
-
-    transition:.3s;
-
-}
-
-.menu-btn:hover{
-
-    background:#f37021;
-
-    color:#fff;
-
-}
-
-.top-left h4{
-
-    margin:0;
-
-    font-size:24px;
-
-    font-weight:700;
-
-}
-
-.top-right{
-
-    display:flex;
-
-    align-items:center;
-
-    gap:18px;
-
-}
-
-/*====================================
-        SEARCH
-====================================*/
-
-.search-box{
-
-    width:320px;
-
-    position:relative;
-
-}
-
-.search-box input{
-
-    width:100%;
-
-    border:none;
-
-    background:#f4f6fb;
-
-    border-radius:30px;
-
-    padding:12px 20px 12px 48px;
-
-    outline:none;
-
-}
-
-.search-box i{
-
-    position:absolute;
-
-    left:18px;
-
-    top:15px;
-
-    color:#888;
-
-}
-
-/*====================================
-        ICONS
-====================================*/
-
-.icon-btn{
-
-    width:48px;
-
-    height:48px;
-
-    border:none;
-
-    border-radius:50%;
-
-    background:#f6f7fb;
-
-    position:relative;
-
-    transition:.35s;
-
-}
-
-.icon-btn:hover{
-
-    background:#f37021;
-
-    color:#fff;
-
-    transform:translateY(-3px);
-
-}
-
-.notify{
-
-    position:absolute;
-
-    top:-4px;
-
-    right:-2px;
-
-    width:20px;
-
-    height:20px;
-
-    border-radius:50%;
-
-    background:#ff3b30;
-
-    color:#fff;
-
-    font-size:11px;
-
-    display:flex;
-
-    align-items:center;
-
-    justify-content:center;
-
-}
-
-/*====================================
-        PROFILE
-====================================*/
-
-.profile-box{
-
-    display:flex;
-
-    align-items:center;
-
-    gap:12px;
-
-}
-
-.profile-box img{
-
-    border:3px solid #f37021;
-
-}
-
-.profile-box span{
-
-    font-weight:600;
-
-}
-
-/*====================================
-        PAGE HEADER
-====================================*/
-
-.page-header{
-
-    margin:30px;
-
-    background:#fff;
-
-    border-radius:20px;
-
-    padding:30px;
-
-    display:flex;
-
-    justify-content:space-between;
-
-    align-items:center;
-
-    box-shadow:0 10px 30px rgba(0,0,0,.05);
-
-}
-
-.page-header h2{
-
-    font-size:30px;
-
-    font-weight:700;
-
-    margin-bottom:8px;
-
-}
-
-.page-header p{
-
-    margin:0;
-
-    color:#777;
-
-}
-
-/*====================================
-        CONTENT
-====================================*/
-
-.content-wrapper{
-
-    padding:0 30px 30px;
-
-}
-
-/*====================================
-        PREMIUM CARDS
-====================================*/
-
-.dashboard-card{
-
-    background:#fff;
-
-    border-radius:22px;
-
-    padding:28px;
-
-    box-shadow:0 10px 25px rgba(0,0,0,.05);
-
-    transition:.35s;
-
-    border:none;
-
-}
-
-.dashboard-card:hover{
-
-    transform:translateY(-8px);
-
-    box-shadow:0 18px 45px rgba(243,112,33,.18);
-
-}
-
-.dashboard-card .icon{
-
-    width:65px;
-
-    height:65px;
-
-    border-radius:18px;
-
-    background:linear-gradient(135deg,#f37021,#ff9800);
-
-    display:flex;
-
-    align-items:center;
-
-    justify-content:center;
-
-    color:#fff;
-
-    font-size:28px;
-
-    margin-bottom:20px;
-
-}
-
-.dashboard-card h3{
-
-    font-size:34px;
-
-    font-weight:700;
-
-    margin-bottom:5px;
-
-}
-
-.dashboard-card p{
-
-    color:#777;
-
-    margin:0;
-
-}
-/*====================================
-        TABLES
-====================================*/
-
-.table{
-
-    background:#fff;
-
-    border-radius:20px;
-
-    overflow:hidden;
-
-    box-shadow:0 10px 25px rgba(0,0,0,.05);
-
-}
-
-.table thead{
-
-    background:linear-gradient(90deg,#f37021,#ff9800);
-
-    color:#fff;
-
-}
-
-.table th{
-
-    border:none;
-
-    padding:18px;
-
-    font-weight:600;
-
-}
-
-.table td{
-
-    padding:16px;
-
-    vertical-align:middle;
-
-}
-
-.table tbody tr{
-
-    transition:.3s;
-
-}
-
-.table tbody tr:hover{
-
-    background:#fff8f3;
-
-}
-
-/*====================================
-        BUTTONS
-====================================*/
-
-.btn-primary{
-
-    background:#f37021;
-
-    border:none;
-
-    border-radius:12px;
-
-    padding:10px 24px;
-
-}
-
-.btn-primary:hover{
-
-    background:#df5c10;
-
-}
-
-.btn-warning{
-
-    border-radius:12px;
-
-    padding:10px 22px;
-
-    font-weight:600;
-
-}
-
-/*====================================
-        FORMS
-====================================*/
-
-.form-control,
-
-.form-select{
-
-    border-radius:12px;
-
-    padding:12px 15px;
-
-    border:1px solid #ddd;
-
-    box-shadow:none;
-
-}
-
-.form-control:focus,
-
-.form-select:focus{
-
-    border-color:#f37021;
-
-    box-shadow:0 0 0 .2rem rgba(243,112,33,.15);
-
-}
-
-/*====================================
-        DROPDOWN
-====================================*/
-
-.dropdown-menu{
-
-    border:none;
-
-    border-radius:15px;
-
-    overflow:hidden;
-
-}
-
-.dropdown-item{
-
-    padding:12px 18px;
-
-}
-
-.dropdown-item:hover{
-
-    background:#fff4eb;
-
-}
-
-/*====================================
-        SCROLLBAR
-====================================*/
-
-.sidebar::-webkit-scrollbar{
-
-    width:8px;
-
-}
-
-.sidebar::-webkit-scrollbar-thumb{
-
-    background:#f37021;
-
-    border-radius:20px;
-
-}
-
-/*====================================
-        ANIMATIONS
-====================================*/
-
-.dashboard-card,
-
-.page-header,
-
-.table{
-
-    animation:fadeUp .7s ease;
-
-}
-
-@keyframes fadeUp{
-
-    from{
-
-        opacity:0;
-
-        transform:translateY(30px);
-
-    }
-
-    to{
-
-        opacity:1;
-
-        transform:translateY(0);
-
-    }
-
-}
-
-.sidebar-menu li a{
-
-    transition:.35s ease;
-
-}
-
-.sidebar-menu li a:hover i{
-
-    transform:translateX(4px);
-
-}
-
-/*====================================
-        MOBILE
-====================================*/
-
-@media(max-width:992px){
-
-    .sidebar{
-
-        left:-280px;
-
-    }
-
-    .sidebar.show{
-
-        left:0;
-
-    }
-
-    .main-content{
-
-        margin-left:0;
-
-        width:100%;
-
-    }
-
-    .search-box{
-
-        display:none;
-
-    }
-
-    .page-header{
-
-        flex-direction:column;
-
-        align-items:flex-start;
-
-        gap:15px;
-
-    }
-
-}
-
-@media(max-width:768px){
-
-    .topbar{
-
-        padding:15px;
-
-    }
-
-    .content-wrapper{
-
-        padding:15px;
-
-    }
-
-    .page-header{
-
-        margin:15px;
-
-    }
-
-}
-
-/*====================================
-        BJP THEME
-====================================*/
-
-.bg-saffron{
-
-    background:#f37021;
-
-}
-
-.text-saffron{
-
-    color:#f37021;
-
-}
-
-.border-saffron{
-
-    border-color:#f37021;
-
-}
-
-.shadow-saffron{
-
-    box-shadow:0 10px 35px rgba(243,112,33,.25);
-
-}
-
-</style>
 
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
-
 <script>
+    const sidebar = document.getElementById("adminSidebar");
+    const menuToggle = document.getElementById("menuToggle");
+    const sidebarOverlay = document.getElementById("sidebarOverlay");
 
-const menuBtn=document.getElementById("menuBtn");
-
-const sidebar=document.getElementById("sidebar");
-
-if(menuBtn){
-
-    menuBtn.onclick=function(){
-
-        sidebar.classList.toggle("show");
-
+    function closeSidebar() {
+        sidebar.classList.remove("is-open");
+        sidebarOverlay.classList.remove("is-visible");
+        menuToggle.setAttribute("aria-expanded", "false");
     }
 
-}
-
-document.querySelectorAll(".sidebar-menu a").forEach(link=>{
-
-    link.addEventListener("click",function(){
-
-        document.querySelectorAll(".sidebar-menu a").forEach(a=>a.classList.remove("active"));
-
-        this.classList.add("active");
-
+    menuToggle.addEventListener("click", function () {
+        const isOpen = sidebar.classList.toggle("is-open");
+        sidebarOverlay.classList.toggle("is-visible", isOpen);
+        menuToggle.setAttribute("aria-expanded", String(isOpen));
+    });
+    sidebarOverlay.addEventListener("click", closeSidebar);
+    sidebar.querySelectorAll("a").forEach(function (link) {
+        link.addEventListener("click", closeSidebar);
+    });
+    document.addEventListener("keydown", function (event) {
+        if (event.key === "Escape") closeSidebar();
+    });
+    document.querySelectorAll("[data-auto-submit]").forEach(function (field) {
+        field.addEventListener("change", function () {
+            field.form.requestSubmit();
+        });
     });
 
-});
-
-document.querySelectorAll(".dashboard-card").forEach((card,index)=>{
-
-    card.style.opacity="0";
-
-    card.style.transform="translateY(35px)";
-
-    setTimeout(()=>{
-
-        card.style.transition=".6s";
-
-        card.style.opacity="1";
-
-        card.style.transform="translateY(0)";
-
-    },index*120);
-
-});
-
+    document.getElementById("dashboardDate").textContent = new Intl.DateTimeFormat("en-IN", {
+        weekday: "short",
+        day: "numeric",
+        month: "short",
+        year: "numeric"
+    }).format(new Date());
 </script>
-
 </body>
-
 </html>

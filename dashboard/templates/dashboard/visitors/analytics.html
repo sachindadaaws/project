@@ -1,0 +1,656 @@
+{% extends 'dashboard/base.html' %}
+
+{% block title %}Visitor analytics{% endblock %}
+{% block page_title %}Visitor analytics{% endblock %}
+{% block page_subtitle %}Understand overall website visits and content interest. Counts represent browsers, not verified individuals.{% endblock %}
+
+{% block content %}
+<div class="analytics-page">
+<section class="admin-card analytics-filter p-3 p-lg-4 mb-4">
+    <div class="analytics-section-heading">
+        <div>
+            <h2>Choose a report</h2>
+            <p>Compare a day or review a full month.</p>
+        </div>
+        <span class="analytics-period-badge"><i class="fa-regular fa-calendar me-1"></i> {{ range_start|date:"d M Y" }}{% if range_start != range_end %} – {{ range_end|date:"d M Y" }}{% endif %}</span>
+    </div>
+    <form method="get" class="row g-3 align-items-end" id="visitorFilter">
+        <div class="col-sm-4 col-lg-3" id="periodFilter">
+            <label class="form-label small fw-bold" for="period">Report period</label>
+            <select class="form-select" name="period" id="period">
+                <option value="day" {% if period == 'day' %}selected{% endif %}>Single day</option>
+                <option value="month" {% if period == 'month' %}selected{% endif %}>Month</option>
+            </select>
+        </div>
+        <div class="col-sm-5 col-lg-3" id="dayFilter">
+            <label class="form-label small fw-bold" for="date">Day</label>
+            <input class="form-control" type="date" name="date" id="date" value="{{ selected_date|date:'Y-m-d' }}">
+        </div>
+        <div class="col-sm-5 col-lg-3" id="monthFilter">
+            <label class="form-label small fw-bold" for="month">Month</label>
+            <input class="form-control" type="month" name="month" id="month" value="{{ selected_month }}">
+        </div>
+        <div class="col-sm-3 col-lg-2">
+            <button class="btn btn-warning w-100 analytics-filter-button" type="submit"><i class="fa-solid fa-filter me-1"></i> Apply filter</button>
+        </div>
+    </form>
+</section>
+
+<div class="row g-3 mb-4">
+    <div class="col-sm-6 col-xl-3">
+        <div class="metric-card analytics-kpi analytics-kpi-visitors h-100">
+            <span class="metric-icon"><i class="fa-solid fa-users"></i></span>
+            <span><span class="metric-value d-block">{{ totals.visitors }}</span><span class="metric-label d-block">Unique visitors</span></span>
+        </div>
+    </div>
+    <div class="col-sm-6 col-xl-3">
+        <div class="metric-card analytics-kpi analytics-kpi-returning h-100">
+            <span class="metric-icon"><i class="fa-solid fa-rotate"></i></span>
+            <span><span class="metric-value d-block">{{ totals.returning_visitors }}</span><span class="metric-label d-block">Returning visitors</span><span class="metric-note d-block">{{ totals.new_visitors }} first-time in this period</span></span>
+        </div>
+    </div>
+    <div class="col-sm-6 col-xl-3">
+        <div class="metric-card analytics-kpi analytics-kpi-views h-100">
+            <span class="metric-icon"><i class="fa-solid fa-eye"></i></span>
+            <span><span class="metric-value d-block">{{ totals.page_views }}</span><span class="metric-label d-block">Page views</span></span>
+        </div>
+    </div>
+    <div class="col-sm-6 col-xl-3">
+        <div class="metric-card analytics-kpi analytics-kpi-pages h-100">
+            <span class="metric-icon"><i class="fa-solid fa-book-open"></i></span>
+            <span><span class="metric-value d-block">{{ totals.pages_per_visitor }}</span><span class="metric-label d-block">Views per visitor</span></span>
+        </div>
+    </div>
+</div>
+
+<div class="row g-3 mb-4">
+    <div class="col-sm-6 col-xl-3">
+        <div class="metric-card analytics-kpi analytics-kpi-sessions h-100">
+            <span class="metric-icon"><i class="fa-solid fa-person-walking"></i></span>
+            <span><span class="metric-value d-block">{{ session_count }}</span><span class="metric-label d-block">Sessions</span><span class="metric-note d-block">{{ average_session_pages }} pages per session</span></span>
+        </div>
+    </div>
+    <div class="col-sm-6 col-xl-3">
+        <div class="metric-card analytics-kpi analytics-kpi-live h-100">
+            <span class="metric-icon"><i class="fa-solid fa-signal"></i></span>
+            <span><span class="metric-value d-block">{{ active_sessions }}</span><span class="metric-label d-block"><span class="live-dot"></span> Active in last 5 minutes</span></span>
+        </div>
+    </div>
+    <div class="col-sm-6 col-xl-3">
+        <div class="metric-card analytics-kpi analytics-kpi-bounce h-100">
+            <span class="metric-icon"><i class="fa-solid fa-arrow-right-from-bracket"></i></span>
+            <span><span class="metric-value d-block">{{ bounce_rate }}%</span><span class="metric-label d-block">Single-page sessions</span><span class="metric-note d-block">{{ single_page_sessions }} sessions</span></span>
+        </div>
+    </div>
+    <div class="col-sm-6 col-xl-3">
+        <div class="metric-card analytics-kpi analytics-kpi-conversion h-100">
+            <span class="metric-icon"><i class="fa-solid fa-bullseye"></i></span>
+            <span><span class="metric-value d-block">{{ conversion_rate }}%</span><span class="metric-label d-block">Sessions with a key action</span><span class="metric-note d-block">{{ converted_sessions }} sessions</span></span>
+        </div>
+    </div>
+</div>
+
+<section class="admin-card analytics-panel p-3 p-lg-4 mb-4">
+    <div class="analytics-section-heading">
+        <div>
+            <h2>Visitor trend</h2>
+            <p>Daily unique browsers for the selected period.</p>
+        </div>
+        <span class="analytics-refresh"><span class="live-dot"></span> Live · <time id="analyticsUpdated"></time></span>
+    </div>
+    <div class="visitor-chart" aria-label="Daily unique visitors">
+        {% for day in trend %}
+            <div class="visitor-chart-day" title="{{ day.date|date:'d M Y' }}: {{ day.visitors }} visitors, {{ day.page_views }} page views">
+                {% if max_daily_visitors %}
+                    <div class="visitor-bar" style="height: {% widthratio day.visitors max_daily_visitors 110 %}px"></div>
+                {% else %}
+                    <div class="visitor-bar" style="height: 3px"></div>
+                {% endif %}
+                <span class="visitor-chart-value">{{ day.visitors }}</span>
+                <span class="visitor-chart-label">{{ day.date|date:"d" }}</span>
+            </div>
+        {% endfor %}
+    </div>
+    <div class="small text-secondary mt-2">Bar height shows unique visitors. The number below each bar is the visitor count.</div>
+</section>
+
+{% if period == 'day' %}
+<section class="admin-card analytics-panel p-3 p-lg-4 mb-4">
+    <div class="analytics-section-heading">
+        <div>
+            <h2>Hourly activity</h2>
+            <p>Sessions throughout the day · local time.</p>
+        </div>
+    </div>
+    <div class="hourly-chart" aria-label="Hourly sessions">
+        {% for hour in hourly_rows %}
+            <div class="hourly-chart-column" title="{{ hour.hour|stringformat:'02d' }}:00 — {{ hour.sessions }} sessions, {{ hour.page_views }} page views">
+                {% if max_hourly_sessions %}
+                    <div class="hourly-chart-bar" style="height: {% widthratio hour.sessions max_hourly_sessions 72 %}px"></div>
+                {% else %}
+                    <div class="hourly-chart-bar" style="height: 3px"></div>
+                {% endif %}
+                <span>{{ hour.hour|stringformat:"02d" }}</span>
+            </div>
+        {% endfor %}
+    </div>
+</section>
+{% endif %}
+
+<div class="row g-3 mb-4">
+    <div class="col-lg-4">
+        <section class="admin-card analytics-list-card h-100">
+            <div class="queue-card-header"><h2><i class="fa-solid fa-arrow-trend-up text-warning me-2"></i>Most viewed pages</h2></div>
+            {% if top_pages %}
+                <ul class="queue-list">
+                    {% for page in top_pages %}
+                        <li class="analytics-list-item">
+                            <span class="analytics-list-label">{{ page.page_name }}</span>
+                            <span class="analytics-list-detail">{{ page.views }} views</span>
+                            <span class="analytics-progress"><span style="width: {% widthratio page.views max_top_page_views 100 %}%"></span></span>
+                        </li>
+                    {% endfor %}
+                </ul>
+            {% else %}
+                <p class="queue-empty mb-0">No page views for this period yet.</p>
+            {% endif %}
+        </section>
+    </div>
+    <div class="col-lg-4">
+        <section class="admin-card analytics-list-card h-100">
+            <div class="queue-card-header"><h2><i class="fa-solid fa-right-to-bracket text-warning me-2"></i>Top entry pages</h2></div>
+            {% if landing_pages %}
+                <ul class="queue-list">
+                    {% for page in landing_pages %}
+                        <li class="analytics-list-item analytics-list-item-plain">
+                            <span class="analytics-list-label">{{ page.landing_page }}</span>
+                            <span class="analytics-list-detail">{{ page.visitors }} visitors</span>
+                        </li>
+                    {% endfor %}
+                </ul>
+            {% else %}
+                <p class="queue-empty mb-0">No entry page data for this period yet.</p>
+            {% endif %}
+        </section>
+    </div>
+    <div class="col-lg-4">
+        <section class="admin-card analytics-list-card h-100">
+            <div class="queue-card-header"><h2><i class="fa-solid fa-share-nodes text-warning me-2"></i>Traffic sources</h2></div>
+            {% if sources %}
+                <ul class="queue-list">
+                    {% for source in sources %}
+                        <li class="analytics-list-item analytics-list-item-plain">
+                            <span class="analytics-list-label">{{ source.source }}</span>
+                            <span class="analytics-list-detail">{{ source.visitors }} visitors</span>
+                        </li>
+                    {% endfor %}
+                </ul>
+            {% else %}
+                <p class="queue-empty mb-0">No source data for this period yet.</p>
+            {% endif %}
+        </section>
+    </div>
+</div>
+
+<div class="row g-3 mb-4">
+    <div class="col-lg-7">
+        <section class="admin-card analytics-list-card h-100">
+            <div class="queue-card-header"><h2><i class="fa-solid fa-route text-warning me-2"></i>Common page flows</h2></div>
+            {% if flows %}
+                <ul class="queue-list">
+                    {% for flow in flows %}
+                        <li class="analytics-list-item analytics-flow-item">
+                            <span class="analytics-flow-step">{{ flow.previous_page }}</span>
+                            <i class="fa-solid fa-arrow-right analytics-flow-arrow" aria-hidden="true"></i>
+                            <span class="analytics-flow-step">{{ flow.page_name }}</span>
+                            <span class="analytics-list-detail">{{ flow.transitions }}</span>
+                        </li>
+                    {% endfor %}
+                </ul>
+            {% else %}
+                <p class="queue-empty mb-0">Page-flow data will appear after visitors open more than one page in a session.</p>
+            {% endif %}
+        </section>
+    </div>
+    <div class="col-lg-5">
+        <section class="admin-card analytics-list-card h-100">
+            <div class="queue-card-header"><h2><i class="fa-solid fa-bullseye text-warning me-2"></i>Key actions</h2></div>
+            {% if conversions %}
+                <ul class="queue-list">
+                    {% for conversion in conversions %}
+                        <li class="analytics-list-item analytics-conversion-item">
+                            <span class="analytics-list-label">{{ conversion.label }}</span>
+                            <span class="analytics-conversion-count">{{ conversion.events }}</span>
+                            <span class="analytics-list-detail">{{ conversion.sessions }} sessions</span>
+                        </li>
+                    {% endfor %}
+                </ul>
+            {% else %}
+                <p class="queue-empty mb-0">No key actions recorded for this period yet.</p>
+            {% endif %}
+        </section>
+    </div>
+</div>
+
+<section class="admin-card analytics-panel analytics-audience p-3 p-lg-4">
+    <div class="analytics-section-heading">
+        <div>
+            <h2>Audience overview</h2>
+            <p>Broad device and language groups only.</p>
+        </div>
+    </div>
+    <div class="row g-4">
+        <div class="col-sm-6">
+            <div class="analytics-breakdown-card">
+                <h3><i class="fa-solid fa-mobile-screen-button"></i> Device type</h3>
+                {% for device in devices %}
+                    <div class="analytics-breakdown-row"><span>{{ device.device_type|title }}</span><strong>{{ device.visitors }}</strong></div>
+                {% empty %}
+                    <p class="analytics-empty">No data yet.</p>
+                {% endfor %}
+                </div>
+            </div>
+        </div>
+        <div class="col-sm-6">
+            <div class="analytics-breakdown-card">
+                <h3><i class="fa-solid fa-language"></i> Website language</h3>
+                {% for language in languages %}
+                    <div class="analytics-breakdown-row"><span>{% if language.language == 'mr' %}Marathi{% else %}English{% endif %}</span><strong>{{ language.visitors }}</strong></div>
+                {% empty %}
+                    <p class="analytics-empty">No data yet.</p>
+                {% endfor %}
+        </div>
+    </div>
+    <p class="small text-secondary border-top pt-3 mt-3 mb-0">
+        Analytics use a random first-party cookie to recognize repeat visits for up to 400 days.
+        A random session identifier groups page order for up to 30 minutes of inactivity. Reports show aggregated flows and key actions, not individual journeys.
+        One person using multiple browsers may be counted more than once. No IP address, personal identity, or full referrer URL is stored.
+        Analytics records older than 400 days are removed when this report is opened.
+    </p>
+</section>
+</div>
+
+<style>
+    .analytics-page {
+        --analytics-accent: #ed6b24;
+        --analytics-ink: #1d2b37;
+        --analytics-muted: #71818c;
+        --analytics-line: #e8edf1;
+    }
+    .analytics-page .admin-card {
+        border-color: var(--analytics-line);
+        border-radius: 17px;
+        box-shadow: 0 5px 18px rgba(27, 48, 62, .045);
+        transition: border-color .2s ease, box-shadow .2s ease, transform .2s ease;
+    }
+    .analytics-page .admin-card:hover {
+        border-color: #dce5eb;
+        box-shadow: 0 9px 24px rgba(27, 48, 62, .075);
+    }
+    .analytics-filter {
+        background: linear-gradient(120deg, #fff 0%, #fffaf6 100%);
+    }
+    .analytics-section-heading {
+        display: flex;
+        align-items: flex-start;
+        justify-content: space-between;
+        gap: 16px;
+        margin-bottom: 18px;
+    }
+    .analytics-section-heading h2 {
+        margin: 0;
+        color: var(--analytics-ink);
+        font-size: 15px;
+        font-weight: 750;
+        letter-spacing: -.01em;
+    }
+    .analytics-section-heading p {
+        margin: 5px 0 0;
+        color: var(--analytics-muted);
+        font-size: 12px;
+    }
+    .analytics-period-badge {
+        flex: 0 0 auto;
+        padding: 8px 11px;
+        border: 1px solid #f1e4da;
+        border-radius: 999px;
+        background: #fff;
+        color: #825338;
+        font-size: 11px;
+        font-weight: 700;
+    }
+    .analytics-filter-button {
+        min-height: 42px;
+        box-shadow: 0 5px 12px rgba(237, 107, 36, .17);
+        transition: transform .18s ease, box-shadow .18s ease;
+    }
+    .analytics-filter-button:hover {
+        transform: translateY(-1px);
+        box-shadow: 0 7px 16px rgba(237, 107, 36, .22);
+    }
+    #visitorFilter [hidden] {
+        display: none !important;
+    }
+    .analytics-kpi {
+        position: relative;
+        min-height: 126px;
+        align-items: center;
+        overflow: hidden;
+        border-radius: 16px !important;
+        animation: analytics-rise .38s ease both;
+    }
+    .analytics-kpi::after {
+        position: absolute;
+        top: -34px;
+        right: -28px;
+        width: 100px;
+        height: 100px;
+        border-radius: 50%;
+        background: var(--kpi-tint, rgba(237, 107, 36, .07));
+        content: "";
+        pointer-events: none;
+    }
+    .analytics-kpi:nth-child(1) { animation-delay: 20ms; }
+    .analytics-kpi:nth-child(2) { animation-delay: 55ms; }
+    .analytics-kpi:nth-child(3) { animation-delay: 90ms; }
+    .analytics-kpi:nth-child(4) { animation-delay: 125ms; }
+    .analytics-kpi .metric-icon {
+        z-index: 1;
+        width: 46px;
+        height: 46px;
+        flex-basis: 46px;
+        border-radius: 14px;
+        background: var(--kpi-tint, #fff1e8);
+        color: var(--kpi-color, var(--analytics-accent));
+    }
+    .analytics-kpi .metric-value {
+        color: var(--analytics-ink);
+        font-size: clamp(24px, 2.2vw, 30px);
+        letter-spacing: -.04em;
+    }
+    .analytics-kpi .metric-label {
+        color: #5f707b;
+        font-size: 11px;
+        font-weight: 650;
+    }
+    .analytics-kpi .metric-note {
+        margin-top: 6px;
+        color: #89969e;
+        font-size: 10px;
+    }
+    .analytics-kpi-visitors { --kpi-color: #cf651f; --kpi-tint: #fff1e7; }
+    .analytics-kpi-returning { --kpi-color: #368b6c; --kpi-tint: #eaf6f0; }
+    .analytics-kpi-views { --kpi-color: #4775aa; --kpi-tint: #edf3fa; }
+    .analytics-kpi-pages { --kpi-color: #7667a9; --kpi-tint: #f1eff9; }
+    .analytics-kpi-sessions { --kpi-color: #527d98; --kpi-tint: #edf4f7; }
+    .analytics-kpi-live { --kpi-color: #23885c; --kpi-tint: #eaf6f0; }
+    .analytics-kpi-bounce { --kpi-color: #aa7551; --kpi-tint: #f8f1eb; }
+    .analytics-kpi-conversion { --kpi-color: #b25d43; --kpi-tint: #fbefeb; }
+    .live-dot {
+        display: inline-block;
+        width: 7px;
+        height: 7px;
+        margin-right: 5px;
+        border-radius: 50%;
+        background: #31a56f;
+        box-shadow: 0 0 0 3px rgba(49, 165, 111, .12);
+        vertical-align: 1px;
+    }
+    .analytics-refresh {
+        flex: 0 0 auto;
+        padding: 7px 10px;
+        border: 1px solid #e8f1eb;
+        border-radius: 999px;
+        background: #f8fcf9;
+        color: #577264;
+        font-size: 10px;
+        font-weight: 650;
+    }
+    .visitor-chart {
+        display: flex;
+        align-items: flex-end;
+        gap: 7px;
+        min-height: 180px;
+        overflow-x: auto;
+        padding: 12px 4px 0;
+        border-bottom: 1px solid var(--analytics-line);
+        scrollbar-color: #d9e1e6 transparent;
+        scrollbar-width: thin;
+    }
+    .visitor-chart-day {
+        display: flex;
+        min-width: 24px;
+        height: 160px;
+        flex: 1 0 24px;
+        flex-direction: column;
+        align-items: center;
+        justify-content: flex-end;
+        gap: 5px;
+    }
+    .visitor-bar {
+        width: min(100%, 24px);
+        min-height: 3px;
+        border-radius: 7px 7px 2px 2px;
+        background: linear-gradient(180deg, #f5a46f, #ed6b24);
+        box-shadow: 0 3px 8px rgba(237, 107, 36, .13);
+        transition: filter .18s ease, transform .18s ease;
+    }
+    .visitor-chart-day:hover .visitor-bar { filter: saturate(1.2); transform: scaleX(1.08); }
+    .visitor-chart-value, .visitor-chart-label { color: #74838e; font-size: 10px; line-height: 1; }
+    .visitor-chart-value { font-weight: 700; }
+    .visitor-chart-label { padding-bottom: 6px; }
+    .hourly-chart {
+        display: flex;
+        align-items: flex-end;
+        gap: 7px;
+        overflow-x: auto;
+        padding: 12px 3px 0;
+        border-bottom: 1px solid var(--analytics-line);
+    }
+    .hourly-chart-column {
+        display: flex;
+        min-width: 24px;
+        height: 102px;
+        flex: 1 0 24px;
+        flex-direction: column;
+        align-items: center;
+        justify-content: flex-end;
+        gap: 7px;
+        color: #788791;
+        font-size: 9px;
+    }
+    .hourly-chart-bar {
+        width: min(100%, 22px);
+        min-height: 3px;
+        border-radius: 6px 6px 2px 2px;
+        background: linear-gradient(180deg, #8cb8cf, #547f9b);
+        transition: filter .18s ease, transform .18s ease;
+    }
+    .hourly-chart-column:hover .hourly-chart-bar { filter: saturate(1.2); transform: scaleX(1.1); }
+    .analytics-list-card {
+        overflow: hidden;
+        border-radius: 16px !important;
+    }
+    .analytics-list-card .queue-card-header {
+        min-height: 54px;
+        padding: 15px 17px;
+        border-bottom-color: #edf1f3;
+    }
+    .analytics-list-card .queue-card-header h2 {
+        color: var(--analytics-ink);
+        font-size: 12px;
+        font-weight: 750;
+    }
+    .analytics-list-card .queue-card-header h2 i { color: var(--analytics-accent) !important; }
+    .analytics-list-item {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) auto;
+        gap: 6px 12px;
+        align-items: center;
+        padding: 12px 17px;
+        border-bottom: 1px solid #f0f3f5;
+        transition: background-color .16s ease;
+    }
+    .analytics-list-item:last-child { border-bottom: 0; }
+    .analytics-list-item:hover { background: #fbfcfd; }
+    .analytics-list-label {
+        overflow: hidden;
+        color: #384b57;
+        font-size: 11px;
+        font-weight: 650;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+    }
+    .analytics-list-detail {
+        color: #84919a;
+        font-size: 10px;
+        white-space: nowrap;
+    }
+    .analytics-progress {
+        grid-column: 1 / -1;
+        height: 4px;
+        overflow: hidden;
+        border-radius: 99px;
+        background: #f0f3f5;
+    }
+    .analytics-progress span {
+        display: block;
+        height: 100%;
+        border-radius: inherit;
+        background: linear-gradient(90deg, #f2a271, #ed6b24);
+    }
+    .analytics-flow-item {
+        grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr) auto;
+        gap: 8px;
+    }
+    .analytics-flow-step {
+        overflow: hidden;
+        color: #445762;
+        font-size: 10px;
+        font-weight: 650;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+    }
+    .analytics-flow-arrow { color: #a7b2b9; font-size: 10px; }
+    .analytics-conversion-count {
+        display: inline-grid;
+        min-width: 28px;
+        min-height: 25px;
+        place-items: center;
+        border-radius: 8px;
+        background: #fff2e9;
+        color: #bd5b20;
+        font-size: 11px;
+        font-weight: 750;
+    }
+    .analytics-breakdown-card {
+        height: 100%;
+        padding: 16px 18px;
+        border: 1px solid #edf1f3;
+        border-radius: 13px;
+        background: #fbfcfd;
+    }
+    .analytics-breakdown-card h3 {
+        margin: 0 0 12px;
+        color: #536571;
+        font-size: 11px;
+        font-weight: 750;
+    }
+    .analytics-breakdown-card h3 i { margin-right: 6px; color: var(--analytics-accent); }
+    .analytics-breakdown-row {
+        display: flex;
+        justify-content: space-between;
+        padding: 7px 0;
+        border-top: 1px solid #edf1f3;
+        color: #61727d;
+        font-size: 11px;
+    }
+    .analytics-breakdown-row strong { color: var(--analytics-ink); }
+    .analytics-empty { margin: 0; color: #87949c; font-size: 11px; }
+    .analytics-audience > p {
+        max-width: 900px;
+        color: #84919a !important;
+        font-size: 10px !important;
+        line-height: 1.7;
+    }
+    @keyframes analytics-rise {
+        from { opacity: 0; transform: translateY(7px); }
+        to { opacity: 1; transform: translateY(0); }
+    }
+    @media (max-width: 575.98px) {
+        .analytics-section-heading { align-items: flex-start; }
+        .analytics-period-badge { max-width: 45%; font-size: 9px; text-align: right; }
+        .analytics-refresh { font-size: 9px; }
+        .analytics-flow-item { grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr) auto; gap: 5px; }
+        .analytics-flow-step { font-size: 9px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+        .analytics-page *,
+        .analytics-page *::before,
+        .analytics-page *::after {
+            animation-duration: .01ms !important;
+            animation-iteration-count: 1 !important;
+            scroll-behavior: auto !important;
+            transition-duration: .01ms !important;
+        }
+    }
+</style>
+<script>
+    (function () {
+        function initializeAnalyticsPage() {
+            const period = document.getElementById("period");
+            const dayFilter = document.getElementById("dayFilter");
+            const monthFilter = document.getElementById("monthFilter");
+            const dayInput = document.getElementById("date");
+            const monthInput = document.getElementById("month");
+            const isDay = period.value === "day";
+            dayFilter.hidden = !isDay;
+            monthFilter.hidden = isDay;
+            dayInput.disabled = !isDay;
+            monthInput.disabled = isDay;
+
+            document.getElementById("analyticsUpdated").textContent =
+                new Intl.DateTimeFormat("en-IN", {
+                    hour: "numeric",
+                    minute: "2-digit",
+                    second: "2-digit"
+                }).format(new Date());
+        }
+
+        async function refreshAnalytics() {
+            if (document.hidden || document.querySelector("#visitorFilter :focus")) return;
+
+            try {
+                const response = await fetch(window.location.href, {
+                    cache: "no-store",
+                    headers: { "X-Requested-With": "XMLHttpRequest" }
+                });
+                if (!response.ok) {
+                    throw new Error("Visitor analytics refresh returned " + response.status);
+                }
+
+                const responseDocument = new DOMParser().parseFromString(
+                    await response.text(),
+                    "text/html"
+                );
+                const updatedPage = responseDocument.querySelector(".analytics-page");
+                const currentPage = document.querySelector(".analytics-page");
+                if (!updatedPage || !currentPage) {
+                    throw new Error("Visitor analytics content was missing from the refresh response.");
+                }
+                if (document.querySelector("#visitorFilter :focus")) return;
+
+                const scrollPosition = window.scrollY;
+                currentPage.replaceWith(updatedPage);
+                initializeAnalyticsPage();
+                window.scrollTo(0, scrollPosition);
+            } catch (error) {
+                console.error("Could not refresh visitor analytics.", error);
+            }
+        }
+
+        initializeAnalyticsPage();
+        window.setInterval(refreshAnalytics, 30000);
+    })();
+</script>
+{% endblock %}
